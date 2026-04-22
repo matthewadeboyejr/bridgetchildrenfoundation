@@ -45,12 +45,6 @@ export const Hero = () => {
               transition={{ delay: 0.3 }}
               className="flex flex-wrap items-center gap-6"
             >
-              <Link
-                href="/apply"
-                className="px-10 py-5 bg-primary-500 hover:bg-white hover:text-primary-800 text-white rounded-xl font-black uppercase tracking-widest transition-all shadow-xl shadow-black/20"
-              >
-                Register for Quiz
-              </Link>
               <button className="flex items-center gap-4 group">
                 <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-primary-800 text-white transition-all">
                   <Play size={20} className="fill-current" />

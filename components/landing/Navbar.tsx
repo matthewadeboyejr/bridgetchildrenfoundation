@@ -73,16 +73,6 @@ export const Navbar = () => {
             <Search size={20} />
           </button>
 
-          <Link
-            href="/apply"
-            className={cn(
-              "flex items-center gap-2 px-6 py-3 bg-primary-800 hover:bg-primary-900 text-white text-xs font-black uppercase tracking-[0.2em] rounded-xl transition-all shadow-lg shadow-primary-900/10",
-              isScrolled ? "" : ""
-            )}
-          >
-            <ClipboardCheck size={16} />
-            Register for Quiz
-          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -115,14 +105,6 @@ export const Navbar = () => {
                 </Link>
               ))}
               <hr className="border-primary-100 dark:border-primary-800" />
-              <Link
-                href="/apply"
-                className="bg-primary-800 text-white text-center font-black uppercase tracking-widest py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3"
-                onClick={() => setIsOpen(false)}
-              >
-                <ClipboardCheck size={18} />
-                Register for Quiz
-              </Link>
             </div>
           </motion.div>
         )}

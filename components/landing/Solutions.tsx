@@ -8,7 +8,7 @@ import Link from 'next/link'
 const steps = [
   {
     title: "Registration",
-    desc: "Interested students from disadvantaged backgrounds register via our secure student portal and provide initial academic markers.",
+    desc: "Targeted students from disadvantaged backgrounds are manually registered by our foundation administrators based on academic markers.",
     icon: <ClipboardList size={24} />,
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=610"
   },
@@ -76,10 +76,6 @@ export const Solutions = () => {
                 <p className="text-primary-700/60 dark:text-primary-300/60 text-xs font-medium leading-relaxed mb-8 italic">
                   {item.desc}
                 </p>
-                <Link href="/apply" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary-800 dark:text-primary-300 hover:text-primary-500 transition-all group-hover:gap-4">
-                  Get Started
-                  <ArrowRight size={14} />
-                </Link>
               </div>
             </motion.div>
           ))}

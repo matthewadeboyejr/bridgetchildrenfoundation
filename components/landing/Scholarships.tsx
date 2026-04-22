@@ -60,17 +60,9 @@ export const Scholarships = () => {
               </p>
 
               <div className="flex flex-wrap items-center gap-8">
-                <Link
-                  href="/apply"
-                  className="px-10 py-5 bg-white text-primary-900 hover:bg-primary-500 hover:text-white rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-xl flex items-center gap-3"
-                >
-                  Register for Quiz
-                  <ArrowRight size={18} />
-                </Link>
-
                 <div className="flex items-center gap-3 text-primary-400">
                   <GraduationCap size={24} />
-                  <span className="text-[10px] font-black uppercase tracking-widest">Applications Open</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest">Ongoing Selection</span>
                 </div>
               </div>
             </div>

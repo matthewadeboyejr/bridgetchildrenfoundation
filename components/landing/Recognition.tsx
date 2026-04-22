@@ -29,12 +29,12 @@ const honorees = [
     role: 'Notable Contributor'
   },
   {
-    name: 'Theophilus Sambe',
+    name: 'Mr. Theophilus Sambe',
     image: null, // Placeholder
     role: 'Notable Contributor'
   },
   {
-    name: 'Terna John Sule',
+    name: 'Mr. Terna John Sule',
     image: '/terna.jpeg',
     role: 'Notable Contributor'
   }

@@ -12,13 +12,18 @@ import {
   Phone,
   School,
   GraduationCap,
-  ChevronRight
+  ChevronRight,
+  UserPlus,
+  Mail,
+  ClipboardCheck,
+  User
 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
 import { acceptStudent, rejectStudent } from '@/app/actions/admin'
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import ConfirmModal from '@/components/ui/ConfirmModal'
+import { toast } from 'sonner'
 
 export default function AdminApplications() {
   const [registrations, setRegistrations] = useState<any[]>([])
@@ -26,6 +31,20 @@ export default function AdminApplications() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedStudent, setSelectedStudent] = useState<any>(null)
   const [processingId, setProcessingId] = useState<string | null>(null)
+  const [isRegistering, setIsRegistering] = useState(false)
+  const [showRegisterModal, setShowRegisterModal] = useState(false)
+
+  // Registration Form State
+  const [formData, setFormData] = useState({
+    full_name: '',
+    email: '',
+    phone: '',
+    school_name: '',
+    current_class: '',
+    interest_in_science: '',
+    number_of_student_in_class: '',
+    last_class_position: ''
+  })
 
   // Modal State
   const [confirmModal, setConfirmModal] = useState<{
@@ -47,6 +66,10 @@ export default function AdminApplications() {
   })
 
   const supabase = createClient()
+
+  const classes = ['JSS1', 'JSS2', 'JSS3', 'SS1', 'SS2', 'SS3']
+  const interestInScience = ['Yes', 'No']
+  const classPositions = ['1st', '2nd', '3rd', 'Top 5', 'Top 10', 'Top 20', 'Others']
 
   const fetchRegistrations = async () => {
     setLoading(true)
@@ -95,6 +118,44 @@ export default function AdminApplications() {
     }
   }
 
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsRegistering(true)
+
+    try {
+      const { error: submitError } = await supabase
+        .from('quiz_registrations')
+        .insert([formData])
+
+      if (submitError) throw submitError
+
+      toast.success('Student registered successfully!')
+      setShowRegisterModal(false)
+      setFormData({
+        full_name: '',
+        email: '',
+        phone: '',
+        school_name: '',
+        current_class: '',
+        interest_in_science: '',
+        number_of_student_in_class: '',
+        last_class_position: ''
+      })
+      await fetchRegistrations()
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to register student')
+    } finally {
+      setIsRegistering(false)
+    }
+  }
+
+  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setFormData(prev => ({
+      ...prev,
+      [e.target.name]: e.target.value
+    }))
+  }
+
   const filtered = registrations.filter(r =>
     r.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     r.school_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -109,6 +170,13 @@ export default function AdminApplications() {
           <p className="text-primary-700/60 dark:text-primary-300/60">Review and manage students registered for the qualifying quiz.</p>
         </div>
         <div className="flex gap-3">
+          <button
+            onClick={() => setShowRegisterModal(true)}
+            className="flex items-center gap-2 px-6 py-3 bg-primary-800 text-white rounded-xl font-bold shadow-xl hover:bg-primary-900 transition-all"
+          >
+            <UserPlus size={18} />
+            Register Student
+          </button>
           <button className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-xl text-primary-700 dark:text-primary-300 font-bold shadow-sm hover:bg-primary-50 transition-all">
             <Download size={18} />
             Export Registry
@@ -228,6 +296,193 @@ export default function AdminApplications() {
           </div>
         )}
       </div>
+
+      {/* Manual Registration Modal */}
+      <AnimatePresence>
+        {showRegisterModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => !isRegistering && setShowRegisterModal(false)}
+              className="absolute inset-0 bg-primary-950/40 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative bg-white dark:bg-primary-900 w-full max-w-4xl rounded-[3rem] overflow-hidden shadow-2xl border border-white/20 max-h-[90vh] overflow-y-auto"
+            >
+              <div className="p-10 space-y-8">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h2 className="text-3xl font-black text-primary-900 dark:text-white tracking-tighter uppercase italic">Register New Student</h2>
+                    <p className="text-primary-700/60 dark:text-primary-300/60 text-sm font-medium italic">Manually add a student to the quiz registry.</p>
+                  </div>
+                  <button
+                    onClick={() => setShowRegisterModal(false)}
+                    className="p-2 bg-primary-50 dark:bg-primary-950 text-primary-400 rounded-full hover:bg-primary-100"
+                  >
+                    <XCircle size={24} />
+                  </button>
+                </div>
+
+                <form onSubmit={handleRegisterSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Full Name</label>
+                    <div className="relative">
+                      <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <input
+                        required
+                        type="text"
+                        name="full_name"
+                        value={formData.full_name}
+                        onChange={handleFormChange}
+                        placeholder="John Doe"
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Email Address</label>
+                    <div className="relative">
+                      <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <input
+                        required
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleFormChange}
+                        placeholder="john@example.com"
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Phone Number</label>
+                    <div className="relative">
+                      <Phone size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <input
+                        required
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleFormChange}
+                        placeholder="+234 ..."
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">School Name</label>
+                    <div className="relative">
+                      <School size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <input
+                        required
+                        type="text"
+                        name="school_name"
+                        value={formData.school_name}
+                        onChange={handleFormChange}
+                        placeholder="School Name"
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Current Class</label>
+                    <div className="relative">
+                      <GraduationCap size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <select
+                        required
+                        name="current_class"
+                        value={formData.current_class}
+                        onChange={handleFormChange}
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm appearance-none"
+                      >
+                        <option value="">Select Class</option>
+                        {classes.map(c => <option key={c} value={c}>{c}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Last Class Position</label>
+                    <div className="relative">
+                      <ClipboardCheck size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <select
+                        required
+                        name="last_class_position"
+                        value={formData.last_class_position}
+                        onChange={handleFormChange}
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm appearance-none"
+                      >
+                        <option value="">Select Position</option>
+                        {classPositions.map(p => <option key={p} value={p}>{p}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Total Students</label>
+                    <div className="relative">
+                      <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <input
+                        required
+                        type="text"
+                        name="number_of_student_in_class"
+                        value={formData.number_of_student_in_class}
+                        onChange={handleFormChange}
+                        placeholder="e.g. 45"
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Interested in Science</label>
+                    <div className="relative">
+                      <GraduationCap size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" />
+                      <select
+                        required
+                        name="interest_in_science"
+                        value={formData.interest_in_science}
+                        onChange={handleFormChange}
+                        className="w-full bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm appearance-none"
+                      >
+                        <option value="">Select Level</option>
+                        {interestInScience.map(c => <option key={c} value={c}>{c}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="md:col-span-2 pt-6 flex gap-4">
+                    <button
+                      type="button"
+                      disabled={isRegistering}
+                      onClick={() => setShowRegisterModal(false)}
+                      className="grow py-4 bg-primary-50 dark:bg-primary-950 text-primary-800 font-bold rounded-2xl hover:bg-primary-100 transition-all border border-primary-100 dark:border-primary-800"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isRegistering}
+                      className="grow py-4 bg-primary-800 text-white font-bold rounded-2xl hover:bg-primary-900 shadow-xl shadow-primary-900/10 transition-all flex items-center justify-center gap-2"
+                    >
+                      {isRegistering ? <Loader2 size={20} className="animate-spin" /> : <><UserPlus size={18} /> Register Student</>}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Student Detail Modal */}
       {selectedStudent && (
