@@ -89,8 +89,8 @@ export default function FinancialsPage() {
     <div className="max-w-6xl mx-auto space-y-10 pb-20">
       <OnboardingTour steps={studentMasterTour} tourKey="student-tour" />
       <div>
-        <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Financials</h1>
-        <p className="text-primary-700/60 dark:text-primary-300/60 font-medium">Manage your bank information and track your stipend history.</p>
+        <h1 className="text-3xl font-bold text-primary-900  mb-2 uppercase tracking-tighter italic">Financials</h1>
+        <p className="text-primary-700/60  font-medium">Manage your bank information and track your stipend history.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -99,24 +99,24 @@ export default function FinancialsPage() {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border-2 border-primary-100 dark:border-primary-800 p-8 md:p-10 shadow-xl relative overflow-hidden"
+            className="bg-white  rounded-[2.5rem] border-2 border-primary-100  p-8 md:p-10 shadow-xl relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary-100 dark:bg-primary-800/20 rounded-full blur-3xl -mr-16 -mt-16" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary-100  rounded-full blur-3xl -mr-16 -mt-16" />
             
             <form onSubmit={handleSaveBank} className="relative z-10 space-y-8">
               <div className="flex items-center gap-4 mb-2">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-800 rounded-2xl flex items-center justify-center text-primary-800 dark:text-primary-300">
+                <div className="w-12 h-12 bg-primary-100  rounded-2xl flex items-center justify-center text-primary-800 ">
                   <Building2 size={24} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight leading-none">Bank Account Details</h3>
-                  <p className="text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest mt-1 italic">Used for stipend disbursements</p>
+                  <h3 className="text-lg font-black text-primary-900  uppercase tracking-tight leading-none">Bank Account Details</h3>
+                  <p className="text-xs font-bold text-primary-700/50  uppercase tracking-widest mt-1 italic">Used for stipend disbursements</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Account Name</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Account Name</label>
                   <div className="relative">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
                     <input 
@@ -124,13 +124,13 @@ export default function FinancialsPage() {
                       value={bankDetails.accountName}
                       onChange={(e) => setBankDetails({...bankDetails, accountName: e.target.value})}
                       placeholder="e.g. JOHN DOE"
-                      className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold uppercase transition-all"
+                      className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold uppercase transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Account Number</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Account Number</label>
                   <div className="relative">
                     <CreditCard className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
                     <input 
@@ -139,13 +139,13 @@ export default function FinancialsPage() {
                       value={bankDetails.accountNumber}
                       onChange={(e) => setBankDetails({...bankDetails, accountNumber: e.target.value})}
                       placeholder="10 Digits"
-                      className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold transition-all"
+                      className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="md:col-span-2 space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Bank Name</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Bank Name</label>
                   <div className="relative">
                     <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
                     <input 
@@ -153,7 +153,7 @@ export default function FinancialsPage() {
                       value={bankDetails.bankName}
                       onChange={(e) => setBankDetails({...bankDetails, bankName: e.target.value})}
                       placeholder="e.g. GTBANK, FIRST BANK"
-                      className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold uppercase transition-all"
+                      className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold uppercase transition-all"
                     />
                   </div>
                 </div>
@@ -189,27 +189,27 @@ export default function FinancialsPage() {
           </motion.div>
 
           <div id="tour-payment-history" className="space-y-6">
-            <h3 className="text-xl font-bold text-primary-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold text-primary-900  flex items-center gap-2">
               <History size={24} className="text-primary-800" />
               Payment History
             </h3>
             
             {history.length === 0 ? (
-              <div className="p-12 text-center bg-white dark:bg-primary-900/20 rounded-[2rem] border border-primary-100 dark:border-primary-800">
+              <div className="p-12 text-center bg-white  rounded-[2rem] border border-primary-100 ">
                 <Wallet size={48} className="mx-auto text-primary-100 mb-4" />
                 <p className="font-bold text-primary-700/50 uppercase tracking-widest text-sm">No payment records found yet.</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {history.map((payment) => (
-                  <div key={payment.id} className="bg-white dark:bg-primary-900/20 rounded-[1.5rem] border border-primary-50 dark:border-primary-800 p-6 flex items-center justify-between group hover:shadow-md transition-all">
+                  <div key={payment.id} className="bg-white  rounded-[1.5rem] border border-primary-50  p-6 flex items-center justify-between group hover:shadow-md transition-all">
                     <div className="flex items-center gap-6">
                       <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black">
                         <DollarSign size={24} />
                       </div>
                       <div>
-                        <h4 className="text-base font-bold text-primary-900 dark:text-white uppercase tracking-tight">{payment.term} - {payment.session}</h4>
-                        <p className="text-xs font-bold text-primary-700/50 dark:text-primary-300/50">{new Date(payment.payment_date).toLocaleDateString()}</p>
+                        <h4 className="text-base font-bold text-primary-900  uppercase tracking-tight">{payment.term} - {payment.session}</h4>
+                        <p className="text-xs font-bold text-primary-700/50 ">{new Date(payment.payment_date).toLocaleDateString()}</p>
                       </div>
                     </div>
                     

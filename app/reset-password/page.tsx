@@ -58,19 +58,19 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-primary-950 pt-32 pb-24">
+    <main className="min-h-screen bg-white  pt-32 pb-24">
       <Navbar />
 
       <div className="container mx-auto px-6 max-w-xl">
         <div className="text-center mb-12">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="w-16 h-16 bg-primary-100  rounded-2xl flex items-center justify-center mx-auto mb-6">
               <ShieldCheck size={32} className="text-primary-600" />
             </div>
-            <h1 className="text-4xl font-bold text-primary-900 dark:text-white mb-4 uppercase tracking-tighter italic">
+            <h1 className="text-4xl font-bold text-primary-900  mb-4 uppercase tracking-tighter italic">
               Secure Your <span className="text-primary-500 not-italic font-black">Account.</span>
             </h1>
-            <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">
+            <p className="text-primary-700/60  font-medium italic">
               For your security, you must update your temporary password before accessing the dashboard.
             </p>
           </motion.div>
@@ -79,9 +79,9 @@ export default function ResetPasswordPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-primary-50 dark:bg-primary-900/10 rounded-[3rem] p-8 md:p-12 border border-primary-100 dark:border-primary-800 shadow-2xl relative overflow-hidden"
+          className="bg-primary-50  rounded-[3rem] p-8 md:p-12 border border-primary-100  shadow-2xl relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-primary-100 dark:bg-primary-800/20 rounded-full blur-3xl -mr-16 -mt-16" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary-100  rounded-full blur-3xl -mr-16 -mt-16" />
 
           {success ? (
             <div className="text-center py-8">
@@ -95,7 +95,7 @@ export default function ResetPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">New Secure Password</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">New Secure Password</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
                   <input
@@ -104,7 +104,7 @@ export default function ResetPasswordPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min. 8 characters"
-                    className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-12 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
+                    className="w-full bg-white  border border-primary-100  rounded-2xl py-4 pl-12 pr-12 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
                   />
                   <button
                     type="button"
@@ -117,7 +117,7 @@ export default function ResetPasswordPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Confirm New Password</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Confirm New Password</label>
                 <div className="relative">
                   <CheckCircle2 className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
                   <input
@@ -126,7 +126,7 @@ export default function ResetPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
+                    className="w-full bg-white  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
                   />
                 </div>
               </div>

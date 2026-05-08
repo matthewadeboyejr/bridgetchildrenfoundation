@@ -54,7 +54,7 @@ export const Solutions = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-white dark:bg-primary-900 rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-black/20 transition-all border border-white/5"
+              className="bg-white  rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-black/20 transition-all border border-white/5"
             >
               <div className="relative aspect-video overflow-hidden">
                 <div
@@ -70,10 +70,10 @@ export const Solutions = () => {
               <div className="p-10 pt-12 text-left">
                 <div className="flex items-center gap-3 mb-4">
                   <span className="text-xs font-black text-primary-500">Step 0{i + 1}</span>
-                  <div className="h-px w-8 bg-primary-100 dark:bg-primary-800" />
+                  <div className="h-px w-8 bg-primary-100 " />
                 </div>
-                <h3 className="text-xl font-bold text-primary-900 dark:text-white mb-4 uppercase tracking-tighter">{item.title}</h3>
-                <p className="text-primary-700/60 dark:text-primary-300/60 text-xs font-medium leading-relaxed mb-8 italic">
+                <h3 className="text-xl font-bold text-primary-900  mb-4 uppercase tracking-tighter">{item.title}</h3>
+                <p className="text-primary-700/60  text-xs font-medium leading-relaxed mb-8 italic">
                   {item.desc}
                 </p>
               </div>

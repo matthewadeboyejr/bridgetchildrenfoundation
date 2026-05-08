@@ -65,7 +65,7 @@ const itemVariants: Variants = {
 
 export const Recognition = () => {
   return (
-    <section className="py-24 bg-white dark:bg-primary-950 overflow-hidden">
+    <section className="py-24 bg-white  overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <motion.span
@@ -80,7 +80,7 @@ export const Recognition = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-bold text-primary-900 dark:text-white mb-8 tracking-tighter uppercase leading-[0.95] italic"
+            className="text-4xl md:text-6xl font-bold text-primary-900  mb-8 tracking-tighter uppercase leading-[0.95] italic"
           >
             Special <span className="text-primary-500 not-italic font-black">Recognition.</span>
           </motion.h2>
@@ -88,7 +88,7 @@ export const Recognition = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-primary-700/60 dark:text-primary-300/60 font-medium leading-relaxed italic"
+            className="text-primary-700/60  font-medium leading-relaxed italic"
           >
             We honor the leadership and the community members whose dedication has shaped the foundation&apos;s journey towards creating lasting impact through education.
           </motion.p>
@@ -102,7 +102,7 @@ export const Recognition = () => {
             viewport={{ once: true }}
             className="max-w-5xl mx-auto"
           >
-            <div className="bg-primary-50 dark:bg-primary-900/10 border border-primary-100 dark:border-primary-800 rounded-[4rem] overflow-hidden group">
+            <div className="bg-primary-50  border border-primary-100  rounded-[4rem] overflow-hidden group">
               <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
                 <div className="lg:w-1/2 relative aspect-[4/5] lg:aspect-square overflow-hidden">
                   <Image
@@ -119,16 +119,16 @@ export const Recognition = () => {
                     <span className="text-xs font-black uppercase tracking-widest text-primary-500">Foundation Founder</span>
                   </div>
                   <div>
-                    <h3 className="text-4xl lg:text-5xl font-black text-primary-900 dark:text-white tracking-tighter uppercase italic leading-none mb-4">
+                    <h3 className="text-4xl lg:text-5xl font-black text-primary-900  tracking-tighter uppercase italic leading-none mb-4">
                       {founder.name}
                     </h3>
-                    <p className="text-primary-800/70 dark:text-primary-100/40 text-lg italic leading-relaxed font-medium">
+                    <p className="text-primary-800/70  text-lg italic leading-relaxed font-medium">
                       {founder.description}
                     </p>
                   </div>
-                  <div className="pt-8 border-t border-primary-100 dark:border-primary-800">
+                  <div className="pt-8 border-t border-primary-100 ">
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary-500 mb-2">Primary Recognition</p>
-                    <p className="text-primary-900 dark:text-white font-bold">{founder.role}</p>
+                    <p className="text-primary-900  font-bold">{founder.role}</p>
                   </div>
                 </div>
               </div>
@@ -138,7 +138,7 @@ export const Recognition = () => {
 
         {/* Secondary Contributors Grid */}
         <div className="text-center mb-16">
-          <h4 className="text-sm font-black uppercase tracking-[0.4em] text-primary-900 dark:text-white/40 mb-12">Notable Contributors</h4>
+          <h4 className="text-sm font-black uppercase tracking-[0.4em] text-primary-900  mb-12">Notable Contributors</h4>
 
           <motion.div
             variants={containerVariants}
@@ -153,7 +153,7 @@ export const Recognition = () => {
                 variants={itemVariants}
                 className="group relative"
               >
-                <div className="aspect-[3/4] rounded-[2.5rem] overflow-hidden bg-primary-50 dark:bg-primary-900/10 border border-primary-100 dark:border-primary-800 transition-all hover:-translate-y-2 hover:shadow-xl active:scale-95">
+                <div className="aspect-[3/4] rounded-[2.5rem] overflow-hidden bg-primary-50  border border-primary-100  transition-all hover:-translate-y-2 hover:shadow-xl active:scale-95">
                   {person.image ? (
                     <div className="relative w-full h-full">
                       <Image
@@ -165,7 +165,7 @@ export const Recognition = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-primary-950/40 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
                     </div>
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-primary-100/50 dark:bg-primary-800/20 text-primary-300 dark:text-primary-700 p-8 text-center">
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-primary-100/50  text-primary-300  p-8 text-center">
                       <User size={60} strokeWidth={1} className="mb-4 opacity-50" />
                       <p className="text-[10px] font-black uppercase tracking-widest leading-tight">Image<br />Pending</p>
                     </div>
@@ -176,7 +176,7 @@ export const Recognition = () => {
                       <Award size={12} className="text-primary-500" />
                       <span className="text-[9px] font-black tracking-widest text-primary-500 uppercase">{person.role}</span>
                     </div>
-                    <h3 className="text-base font-bold text-white dark:text-white leading-tight mb-1 group-hover:text-primary-200 transition-colors">
+                    <h3 className="text-base font-bold text-white  leading-tight mb-1 group-hover:text-primary-200 transition-colors">
                       {person.name}
                     </h3>
                   </div>

@@ -29,17 +29,17 @@ export default function ConfirmModal({
   const themes = {
     success: {
       icon: <CheckCircle2 className="text-emerald-500" size={32} />,
-      bg: 'bg-emerald-50 dark:bg-emerald-950/30',
+      bg: 'bg-emerald-50',
       button: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-900/10'
     },
     danger: {
       icon: <XCircle className="text-red-500" size={32} />,
-      bg: 'bg-red-50 dark:bg-red-950/30',
+      bg: 'bg-red-50',
       button: 'bg-red-600 hover:bg-red-700 shadow-red-900/10'
     },
     info: {
       icon: <AlertCircle className="text-primary-500" size={32} />,
-      bg: 'bg-primary-50 dark:bg-primary-950/30',
+      bg: 'bg-primary-50',
       button: 'bg-primary-800 hover:bg-primary-900 shadow-primary-900/10'
     }
   }
@@ -64,7 +64,7 @@ export default function ConfirmModal({
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-md bg-white dark:bg-primary-900 rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
+            className="relative w-full max-w-md bg-white  rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
           >
             <div className="p-10 text-center space-y-6">
               <div className={`mx-auto w-20 h-20 rounded-3xl ${theme.bg} flex items-center justify-center shadow-inner`}>
@@ -72,10 +72,10 @@ export default function ConfirmModal({
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-2xl font-black text-primary-900 dark:text-white uppercase tracking-tighter">
+                <h3 className="text-2xl font-black text-primary-900  uppercase tracking-tighter">
                   {title}
                 </h3>
-                <p className="text-primary-700/60 dark:text-primary-300/60 text-sm font-medium leading-relaxed">
+                <p className="text-primary-700/60  text-sm font-medium leading-relaxed">
                   {description}
                 </p>
               </div>
@@ -84,7 +84,7 @@ export default function ConfirmModal({
                 <button
                   disabled={isLoading}
                   onClick={onClose}
-                  className="flex-1 py-4 bg-primary-50 dark:bg-primary-950 text-primary-800 dark:text-primary-300 font-bold rounded-2xl hover:bg-primary-100 transition-all disabled:opacity-50"
+                  className="flex-1 py-4 bg-primary-50  text-primary-800  font-bold rounded-2xl hover:bg-primary-100 transition-all disabled:opacity-50"
                 >
                   {cancelText}
                 </button>

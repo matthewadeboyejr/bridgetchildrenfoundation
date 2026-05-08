@@ -11,10 +11,10 @@ import { Recognition } from '@/components/landing/Recognition'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white dark:bg-primary-950">
+    <main className="min-h-screen bg-white ">
       <Navbar />
       <div id="about">
-        <section className="py-24 bg-white dark:bg-primary-950 overflow-hidden">
+        <section className="py-24 bg-white  overflow-hidden">
           <div className="container mx-auto px-6">
             <div className="flex flex-col lg:flex-row items-center gap-24">
               {/* Left: Image Side */}
@@ -53,13 +53,13 @@ export default function Home() {
               <div className="lg:w-1/2 space-y-12">
                 <div>
                   <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-400 mb-6 block">Our Identity & Mission</span>
-                  <h2 className="text-4xl md:text-6xl font-bold text-primary-900 dark:text-white mb-8 tracking-tighter uppercase leading-[0.9] italic">
+                  <h2 className="text-4xl md:text-6xl font-bold text-primary-900  mb-8 tracking-tighter uppercase leading-[0.9] italic">
                     Bridging the Gap <br />
                     For Future <span className="text-primary-500 not-italic font-black">Leaders.</span>
                   </h2>
-                  <div className="space-y-6 text-primary-800/80 dark:text-primary-100/60 font-medium leading-relaxed">
+                  <div className="space-y-6 text-primary-800/80  font-medium leading-relaxed">
                     <p>
-                      Bridget Foundation is a philanthropic initiative conceived and funded by <span className="text-primary-900 dark:text-white font-bold underline decoration-primary-500/30">Dr. Isah Usman</span>, driven by a strong commitment to expanding educational opportunities for talented students from disadvantaged backgrounds.
+                      Bridget Foundation is a philanthropic initiative conceived and funded by <span className="text-primary-900  font-bold underline decoration-primary-500/30">Dr. Isah Usman</span>, driven by a strong commitment to expanding educational opportunities for talented students from disadvantaged backgrounds.
                     </p>
                     <p>
                       Established in 2023, the foundation was created with a clear mission: to support academically gifted students who lack the financial means to pursue their educational aspirations.
@@ -88,21 +88,21 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-4 italic">The Goal</h4>
-              <p className="text-sm text-primary-800/70 dark:text-primary-100/40 leading-relaxed italic font-medium">
+              <p className="text-sm text-primary-800/70  leading-relaxed italic font-medium">
                 Goes beyond recognizing academic excellence; it also seeks to reward resilience, determination, and potential.
               </p>
             </div>
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-4 italic">The Focus</h4>
-              <p className="text-sm text-primary-800/70 dark:text-primary-100/40 leading-relaxed italic font-medium">
+              <p className="text-sm text-primary-800/70  leading-relaxed italic font-medium">
                 Scholarship support from secondary through tertiary education, emphasizing science and related disciplines.
               </p>
             </div>
           </div>
 
           {/* Impact Promise Card */}
-          <div className="p-10 bg-primary-50 dark:bg-primary-900/40 rounded-[2.5rem] border border-primary-100 dark:border-primary-800">
-            <p className="text-primary-800 dark:text-primary-100 italic font-medium leading-relaxed text-sm">
+          <div className="p-10 bg-primary-50  rounded-[2.5rem] border border-primary-100 ">
+            <p className="text-primary-800  italic font-medium leading-relaxed text-sm">
               &quot;Her legacy lives on through the opportunities created for young people whose dreams might otherwise remain out of reach.&quot;
             </p>
           </div>

@@ -173,12 +173,12 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <Link href="/admin/students" className="p-3 bg-white dark:bg-primary-900 border border-primary-100 dark:border-primary-800 rounded-2xl text-primary-400 hover:text-primary-800 transition-all shadow-sm">
+          <Link href="/admin/students" className="p-3 bg-white  border border-primary-100  rounded-2xl text-primary-400 hover:text-primary-800 transition-all shadow-sm">
             <ChevronLeft size={20} />
           </Link>
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">
+              <h1 className="text-2xl font-black text-primary-900  uppercase tracking-tight italic">
                 {student.full_name}
               </h1>
               <span className={cn(
@@ -190,7 +190,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                 {student.scholarship_status || 'Active'}
               </span>
             </div>
-            <p className="text-xs text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest mt-1">
+            <p className="text-xs text-primary-700/50  font-bold uppercase tracking-widest mt-1">
               {student.school_name} • {student.current_class}
             </p>
           </div>
@@ -231,7 +231,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
       </AnimatePresence>
 
       {/* Tabs Navigation */}
-      <div className="flex gap-2 p-1 bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-2xl w-fit">
+      <div className="flex gap-2 p-1 bg-white  border border-primary-100  rounded-2xl w-fit">
         {tabs.map((tab) => {
           const Icon = tab.icon
           const isActive = activeTab === tab.id
@@ -241,7 +241,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
               onClick={() => setActiveTab(tab.id)}
               className={cn(
                 "flex items-center gap-2 px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
-                isActive ? "bg-primary-800 text-white shadow-lg shadow-primary-900/20" : "text-primary-700/50 hover:bg-primary-50 dark:hover:bg-primary-800"
+                isActive ? "bg-primary-800 text-white shadow-lg shadow-primary-900/20" : "text-primary-700/50 hover:bg-primary-50 "
               )}
             >
               <Icon size={16} />
@@ -256,13 +256,13 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
         {activeTab === 'overview' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Basic Info Card */}
-            <div className="md:col-span-2 bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-[2.5rem] p-10 space-y-10">
-              <div className="flex items-center gap-4 border-b border-primary-50 dark:border-primary-800 pb-6">
-                <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 shadow-sm">
+            <div className="md:col-span-2 bg-white  border border-primary-100  rounded-[2.5rem] p-10 space-y-10">
+              <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+                <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
                   <User size={24} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Basic Profile</h3>
+                  <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Basic Profile</h3>
                   <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-widest">Core account identity</p>
                 </div>
               </div>
@@ -270,19 +270,19 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Full Legal Name</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.full_name}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.full_name}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Email Address</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.email}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.email}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Phone Number</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.phone}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.phone}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Admission Year</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.admission_year}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.admission_year}</p>
                 </div>
               </div>
             </div>
@@ -298,7 +298,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-[2.5rem] p-8 space-y-6">
+              <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-8 space-y-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <TrendingUp className="text-primary-800" size={20} />
@@ -306,8 +306,8 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-primary-50 dark:bg-primary-800/50 rounded-2xl border border-primary-100 dark:border-primary-800">
-                    <p className="text-xs font-bold text-primary-900 dark:text-white uppercase tracking-tight">Active Since</p>
+                  <div className="flex items-center justify-between p-4 bg-primary-50  rounded-2xl border border-primary-100 ">
+                    <p className="text-xs font-bold text-primary-900  uppercase tracking-tight">Active Since</p>
                     <p className="text-xs font-black text-primary-800">{new Date(student.created_at).getFullYear()}</p>
                   </div>
                 </div>
@@ -319,30 +319,30 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
         {activeTab === 'biodata' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Personal Details */}
-            <div className="bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-[2.5rem] p-10 space-y-8">
-              <div className="flex items-center gap-4 border-b border-primary-50 dark:border-primary-800 pb-6">
-                <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 shadow-sm">
+            <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10 space-y-8">
+              <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+                <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
                   <User size={24} />
                 </div>
-                <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Personal Background</h3>
+                <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Personal Background</h3>
               </div>
               <div className="grid grid-cols-2 gap-8">
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Reg No</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white uppercase">{student.reg_no || 'N/A'}</p>
+                  <p className="text-sm font-bold text-primary-900  uppercase">{student.reg_no || 'N/A'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Date of Birth</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.dob || 'N/A'}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.dob || 'N/A'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Gender</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.gender || 'N/A'}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.gender || 'N/A'}</p>
                 </div>
 
                 <div className="md:col-span-2 space-y-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Home Address</p>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white">{student.contact_address || 'N/A'}</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.contact_address || 'N/A'}</p>
                 </div>
               </div>
             </div>
@@ -350,10 +350,10 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
             {/* Guardian */}
             <div className="space-y-8">
 
-              <div className="bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-[2.5rem] p-8 space-y-6">
+              <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-8 space-y-6">
                 <div className="flex items-center gap-4">
                   <Users className="text-amber-500" size={20} />
-                  <h4 className="text-sm font-black uppercase tracking-widest text-primary-900 dark:text-white">Guardian Contact</h4>
+                  <h4 className="text-sm font-black uppercase tracking-widest text-primary-900 ">Guardian Contact</h4>
                 </div>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
@@ -372,14 +372,14 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
         {activeTab === 'performance' && (
           <div className="space-y-8">
             {/* Academic Summary Card */}
-            <div className="bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-[2.5rem] p-10">
+            <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10">
               <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
                     <GraduationCap size={24} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Academic Status</h3>
+                    <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Academic Status</h3>
                     <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-widest">Performance tracking per {student.school_type === 'University' ? 'Semester' : 'Term'}</p>
                   </div>
                 </div>
@@ -388,14 +388,14 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
               {academicRecords.length > 0 ? (
                 <div className="space-y-6">
                   {academicRecords.map((record) => (
-                    <div key={record.id} className="p-6 bg-primary-50 dark:bg-primary-800/30 rounded-3xl border border-primary-100 dark:border-primary-800 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary-300 transition-all group">
+                    <div key={record.id} className="p-6 bg-primary-50  rounded-3xl border border-primary-100  flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary-300 transition-all group">
                       <div className="flex items-center gap-6">
-                        <div className="w-14 h-14 rounded-2xl bg-white dark:bg-primary-900 flex flex-col items-center justify-center border border-primary-100 dark:border-primary-800 shadow-sm">
+                        <div className="w-14 h-14 rounded-2xl bg-white  flex flex-col items-center justify-center border border-primary-100  shadow-sm">
                           <span className="text-[10px] font-black text-primary-400 uppercase tracking-tighter">GPA</span>
-                          <span className="text-lg font-black text-primary-900 dark:text-white italic">{record.gpa}</span>
+                          <span className="text-lg font-black text-primary-900  italic">{record.gpa}</span>
                         </div>
                         <div>
-                          <p className="text-sm font-black text-primary-900 dark:text-white uppercase tracking-tight">
+                          <p className="text-sm font-black text-primary-900  uppercase tracking-tight">
                             {record.session} • {record.term}
                           </p>
                           <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-widest mt-1">Submitted on {new Date(record.created_at).toLocaleDateString()}</p>
@@ -403,7 +403,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                       </div>
                       <div className="flex items-center gap-3">
                         {record.documents_url?.[0] && (
-                          <a href={record.documents_url[0]} target="_blank" className="flex items-center gap-2 px-5 py-2 bg-white dark:bg-primary-900 border border-primary-100 dark:border-primary-800 rounded-xl text-[10px] font-black uppercase tracking-widest text-primary-700 hover:text-primary-900 transition-all">
+                          <a href={record.documents_url[0]} target="_blank" className="flex items-center gap-2 px-5 py-2 bg-white  border border-primary-100  rounded-xl text-[10px] font-black uppercase tracking-widest text-primary-700 hover:text-primary-900 transition-all">
                             <Eye size={14} /> View Result
                           </a>
                         )}
@@ -413,11 +413,11 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                   ))}
                 </div>
               ) : (
-                <div className="p-16 text-center bg-primary-50/50 dark:bg-primary-900/50 rounded-[2rem] border-2 border-dashed border-primary-100 dark:border-primary-800">
-                  <div className="w-16 h-16 rounded-full bg-white dark:bg-primary-800 flex items-center justify-center mx-auto mb-4 text-primary-300 shadow-sm">
+                <div className="p-16 text-center bg-primary-50/50  rounded-[2rem] border-2 border-dashed border-primary-100 ">
+                  <div className="w-16 h-16 rounded-full bg-white  flex items-center justify-center mx-auto mb-4 text-primary-300 shadow-sm">
                     <TrendingUp size={32} />
                   </div>
-                  <h4 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight italic">No Performance Records</h4>
+                  <h4 className="text-lg font-black text-primary-900  uppercase tracking-tight italic">No Performance Records</h4>
                   <p className="text-xs text-primary-700/50 font-bold uppercase tracking-widest mt-2 max-w-xs mx-auto leading-relaxed">
                     This student hasn't submitted any results for {student.school_type === 'University' ? 'semesters' : 'terms'} yet.
                   </p>
@@ -429,14 +429,14 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
 
         {activeTab === 'financials' && (
           <div className="space-y-8">
-            <div className="bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-[2.5rem] p-10">
+            <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10">
               <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
                     <DollarSign size={24} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Financial Records</h3>
+                    <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Financial Records</h3>
                     <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-widest">Stipend disbursement history</p>
                   </div>
                 </div>
@@ -448,19 +448,19 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
               {disbursements.length > 0 ? (
                 <div className="space-y-4">
                   {disbursements.map((payment) => (
-                    <div key={payment.id} className="p-6 bg-primary-50 dark:bg-primary-800/30 rounded-3xl border border-primary-100 dark:border-primary-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div key={payment.id} className="p-6 bg-primary-50  rounded-3xl border border-primary-100  flex flex-col md:flex-row md:items-center justify-between gap-6">
                       <div className="flex items-center gap-6">
-                        <div className="w-12 h-12 rounded-2xl bg-white dark:bg-primary-900 flex items-center justify-center text-emerald-600 border border-primary-100 dark:border-primary-800 shadow-sm">
+                        <div className="w-12 h-12 rounded-2xl bg-white  flex items-center justify-center text-emerald-600 border border-primary-100  shadow-sm">
                           <CreditCard size={20} />
                         </div>
                         <div>
-                          <p className="text-sm font-black text-primary-900 dark:text-white uppercase tracking-tight italic">₦{payment.amount.toLocaleString()}</p>
+                          <p className="text-sm font-black text-primary-900  uppercase tracking-tight italic">₦{payment.amount.toLocaleString()}</p>
                           <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-widest mt-1">{payment.term} • {payment.session}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-6">
                         <div className="text-right">
-                          <p className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-tighter italic">Disbursed on</p>
+                          <p className="text-[10px] font-black text-primary-900  uppercase tracking-tighter italic">Disbursed on</p>
                           <p className="text-[10px] font-bold text-primary-400">{new Date(payment.payment_date).toLocaleDateString()}</p>
                         </div>
                         <span className="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-[9px] font-black uppercase tracking-widest border border-emerald-100">Paid</span>
@@ -469,7 +469,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                   ))}
                 </div>
               ) : (
-                <div className="p-16 text-center bg-primary-50/50 dark:bg-primary-900/50 rounded-[2rem] border-2 border-dashed border-primary-100 dark:border-primary-800">
+                <div className="p-16 text-center bg-primary-50/50  rounded-[2rem] border-2 border-dashed border-primary-100 ">
                   <DollarSign size={32} className="mx-auto text-primary-300 mb-4" />
                   <p className="text-xs text-primary-700/50 font-bold uppercase tracking-widest">No disbursements yet.</p>
                 </div>
@@ -482,7 +482,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
       {/* Disbursement Modal */}
       {showDisburseModal && (
         <div className="fixed inset-0 bg-primary-950/40 backdrop-blur-sm flex items-center justify-center z-50 p-6">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-primary-950 rounded-[2.5rem] w-full max-w-md overflow-hidden shadow-2xl border border-primary-100 dark:border-primary-800">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-white  rounded-[2.5rem] w-full max-w-md overflow-hidden shadow-2xl border border-primary-100 ">
             <div className="p-8 bg-primary-800 text-white relative">
               <button onClick={() => setShowDisburseModal(false)} className="absolute top-6 right-6 p-2 hover:bg-white/10 rounded-xl transition-all">
                 <ChevronLeft className="rotate-90" />
@@ -494,12 +494,12 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
             <div className="p-8 space-y-6">
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">Amount (₦)</label>
-                <input type="number" value={disburseAmount} onChange={(e) => setDisburseAmount(e.target.value)} className="w-full px-5 py-4 bg-primary-50 dark:bg-primary-900/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm font-black italic" />
+                <input type="number" value={disburseAmount} onChange={(e) => setDisburseAmount(e.target.value)} className="w-full px-5 py-4 bg-primary-50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm font-black italic" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">{student.school_type === 'University' ? 'Semester' : 'Term'}</label>
-                  <select value={disburseTerm} onChange={(e) => setDisburseTerm(e.target.value)} className="w-full px-4 py-4 bg-primary-50 dark:bg-primary-900/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-[10px] font-black uppercase tracking-widest appearance-none">
+                  <select value={disburseTerm} onChange={(e) => setDisburseTerm(e.target.value)} className="w-full px-4 py-4 bg-primary-50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-[10px] font-black uppercase tracking-widest appearance-none">
                     {student.school_type === 'University' ? (
                       <>
                         <option value="Semester 1">Semester 1</option>
@@ -516,7 +516,7 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">Session</label>
-                  <input type="text" value={disburseSession} onChange={(e) => setDisburseSession(e.target.value)} className="w-full px-4 py-4 bg-primary-50 dark:bg-primary-900/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-[10px] font-black uppercase tracking-widest" placeholder="2023/2024" />
+                  <input type="text" value={disburseSession} onChange={(e) => setDisburseSession(e.target.value)} className="w-full px-4 py-4 bg-primary-50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-[10px] font-black uppercase tracking-widest" placeholder="2023/2024" />
                 </div>
               </div>
               <div className="pt-4 space-y-3">

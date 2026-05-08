@@ -81,8 +81,8 @@ export default function BroadcastPage() {
       <OnboardingTour steps={fullMasterTour} tourKey="admin-tour" />
 
       <div className="mb-10">
-        <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter">Broadcast Center</h1>
-        <p className="text-primary-700/60 dark:text-primary-300/60">Send official announcements to your scholars via email.</p>
+        <h1 className="text-3xl font-bold text-primary-900  mb-2 uppercase tracking-tighter">Broadcast Center</h1>
+        <p className="text-primary-700/60 ">Send official announcements to your scholars via email.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -92,7 +92,7 @@ export default function BroadcastPage() {
             id="tour-broadcast-form"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white dark:bg-primary-900/20 rounded-[3rem] border border-primary-100 dark:border-primary-800 p-8 md:p-12 shadow-xl"
+            className="bg-white  rounded-[3rem] border border-primary-100  p-8 md:p-12 shadow-xl"
           >
             <form onSubmit={handleSend} className="space-y-8">
               <div className="space-y-2">
@@ -125,7 +125,7 @@ export default function BroadcastPage() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Enter email subject..."
-                    className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold transition-all"
+                    className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold transition-all"
                   />
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function BroadcastPage() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Type your announcement here..."
-                    className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-[2rem] py-5 pl-12 pr-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-medium leading-relaxed transition-all resize-none"
+                    className="w-full bg-primary-50/50  border border-primary-100  rounded-[2rem] py-5 pl-12 pr-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-medium leading-relaxed transition-all resize-none"
                   />
                 </div>
               </div>
@@ -178,22 +178,22 @@ export default function BroadcastPage() {
 
         {/* Info / Sidebar */}
         <div className="space-y-8">
-          <div className="bg-primary-50 dark:bg-primary-900/40 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 space-y-6">
-            <h3 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-widest border-b border-primary-100 dark:border-primary-800 pb-2">Target Audience</h3>
+          <div className="bg-primary-50  rounded-[2.5rem] border border-primary-100  p-8 space-y-6">
+            <h3 className="text-xs font-black text-primary-900  uppercase tracking-widest border-b border-primary-100  pb-2">Target Audience</h3>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Users size={18} className="text-primary-500" />
-                <span className="text-sm font-bold text-primary-800 dark:text-primary-300">Total Scholars</span>
+                <span className="text-sm font-bold text-primary-800 ">Total Scholars</span>
               </div>
-              <span className="text-lg font-black text-primary-900 dark:text-white">{filteredRecipients.length}</span>
+              <span className="text-lg font-black text-primary-900 ">{filteredRecipients.length}</span>
             </div>
-            <div className="p-4 bg-white dark:bg-primary-800/50 rounded-2xl space-y-2 border border-primary-50">
+            <div className="p-4 bg-white  rounded-2xl space-y-2 border border-primary-50">
               <p className="text-[10px] font-bold text-primary-700/40 uppercase tracking-tight italic flex items-center gap-2">
                 <Eye size={12} /> Recipients Preview:
               </p>
               <div className="max-h-[200px] overflow-y-auto space-y-1">
                 {filteredRecipients.slice(0, 10).map((s, i) => (
-                  <p key={i} className="text-xs font-medium text-primary-900 dark:text-white truncate">{s.full_name}</p>
+                  <p key={i} className="text-xs font-medium text-primary-900  truncate">{s.full_name}</p>
                 ))}
                 {filteredRecipients.length > 10 && <p className="text-xs text-primary-400">...and {filteredRecipients.length - 10} more</p>}
               </div>

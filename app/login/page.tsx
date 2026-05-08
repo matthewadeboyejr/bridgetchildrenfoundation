@@ -57,16 +57,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-primary-50 dark:bg-primary-950 p-6 selection:bg-primary-200 selection:text-primary-900">
+    <div className="min-h-screen flex items-center justify-center bg-primary-50  p-6 selection:bg-primary-200 selection:text-primary-900">
       <div className="max-w-md w-full">
         <div className="text-center mb-10">
           <div className="inline-flex p-3 bg-primary-800 rounded-2xl mb-4 shadow-xl shadow-primary-900/10">
             < GraduationCap className="text-white" size={32} />
           </div>
-          <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2">
+          <h1 className="text-3xl font-bold text-primary-900  mb-2">
             Bridget<span className="text-primary-500">Foundation</span>
           </h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60">
+          <p className="text-primary-700/60 ">
             {isForgotPassword 
               ? 'Enter your email to receive a password reset link.' 
               : 'Welcome back! Please sign in to your account.'}
@@ -76,11 +76,11 @@ export default function LoginPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-primary-900/20 backdrop-blur-xl rounded-4xl p-8 shadow-xl border border-white/20"
+          className="bg-white  backdrop-blur-xl rounded-4xl p-8 shadow-xl border border-white/20"
         >
           <form onSubmit={handleAuth} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-primary-900 dark:text-primary-100 ml-1">Email Address</label>
+              <label className="text-sm font-semibold text-primary-900  ml-1">Email Address</label>
               <div className="relative">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" size={20} />
                 <input
@@ -89,7 +89,7 @@ export default function LoginPage() {
                   placeholder="john@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 transition-all outline-none"
+                  className="w-full pl-12 pr-4 py-4 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 transition-all outline-none"
                 />
               </div>
             </div>
@@ -97,7 +97,7 @@ export default function LoginPage() {
             {!isForgotPassword && (
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <label className="text-sm font-semibold text-primary-900 dark:text-primary-100 ml-1">Password</label>
+                  <label className="text-sm font-semibold text-primary-900  ml-1">Password</label>
                   <button 
                     type="button" 
                     onClick={() => setIsForgotPassword(true)}
@@ -114,20 +114,20 @@ export default function LoginPage() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-12 pr-4 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 transition-all outline-none"
+                    className="w-full pl-12 pr-4 py-4 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 transition-all outline-none"
                   />
                 </div>
               </div>
             )}
 
             {error && (
-              <div className="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm rounded-xl border border-red-100 dark:border-red-900/30">
+              <div className="p-4 bg-red-50  text-red-600  text-sm rounded-xl border border-red-100 ">
                 {error}
               </div>
             )}
 
             {message && (
-              <div className="p-4 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-sm rounded-xl border border-emerald-100 dark:border-emerald-900/30">
+              <div className="p-4 bg-emerald-50  text-emerald-600  text-sm rounded-xl border border-emerald-100 ">
                 {message}
               </div>
             )}
@@ -152,7 +152,7 @@ export default function LoginPage() {
             <div className="mt-8 text-center">
               <button
                 onClick={() => setIsForgotPassword(false)}
-                className="text-sm font-medium text-primary-700/60 dark:text-primary-300/60 hover:text-primary-800 transition-colors"
+                className="text-sm font-medium text-primary-700/60  hover:text-primary-800 transition-colors"
               >
                 Back to Sign In
               </button>

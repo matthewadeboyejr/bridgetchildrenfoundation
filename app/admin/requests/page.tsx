@@ -79,8 +79,8 @@ export default function AdminRequestsPage() {
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Change Requests</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium text-sm flex items-center gap-2">
+          <h1 className="text-4xl font-black text-primary-900  mb-2 uppercase tracking-tighter italic">Change Requests</h1>
+          <p className="text-primary-700/60  font-medium text-sm flex items-center gap-2">
             <Clock size={16} className="text-primary-400" />
             Review and approve student biodata update requests.
           </p>
@@ -91,18 +91,18 @@ export default function AdminRequestsPage() {
         {/* List side */}
         <div id="tour-requests-list" className="lg:col-span-5 space-y-4">
           {loading ? (
-            <div className="p-20 flex flex-col items-center justify-center gap-4 bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800">
+            <div className="p-20 flex flex-col items-center justify-center gap-4 bg-white  rounded-[2.5rem] border border-primary-100 ">
               <Loader2 size={40} className="text-primary-500 animate-spin" />
               <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest italic">Syncing Requests...</p>
             </div>
           ) : requests.length === 0 ? (
-            <div className="p-20 flex flex-col items-center justify-center gap-6 bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 text-center">
-              <div className="w-16 h-16 bg-primary-50 dark:bg-primary-800 rounded-2xl flex items-center justify-center text-primary-300">
+            <div className="p-20 flex flex-col items-center justify-center gap-6 bg-white  rounded-[2.5rem] border border-primary-100  text-center">
+              <div className="w-16 h-16 bg-primary-50  rounded-2xl flex items-center justify-center text-primary-300">
                 <CheckCircle2 size={32} />
               </div>
               <div>
-                <p className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight">Inbox Clean</p>
-                <p className="text-xs font-medium text-primary-700/60 dark:text-primary-300/60 mt-1 italic">No pending change requests at the moment.</p>
+                <p className="text-lg font-black text-primary-900  uppercase tracking-tight">Inbox Clean</p>
+                <p className="text-xs font-medium text-primary-700/60  mt-1 italic">No pending change requests at the moment.</p>
               </div>
             </div>
           ) : (
@@ -112,24 +112,24 @@ export default function AdminRequestsPage() {
                 layoutId={req.id}
                 onClick={() => setSelectedRequest(req)}
                 className={cn(
-                  "w-full p-6 bg-white dark:bg-primary-900/20 border text-left rounded-[2rem] transition-all hover:shadow-md group flex items-center justify-between",
+                  "w-full p-6 bg-white  border text-left rounded-[2rem] transition-all hover:shadow-md group flex items-center justify-between",
                   selectedRequest?.id === req.id
                     ? "border-primary-800 ring-2 ring-primary-800/10 shadow-lg"
-                    : "border-primary-100 dark:border-primary-800"
+                    : "border-primary-100 "
                 )}
               >
                 <div className="flex items-center gap-4">
                   <div className={cn(
                     "w-12 h-12 rounded-2xl flex items-center justify-center font-black text-lg transition-colors shadow-sm",
-                    selectedRequest?.id === req.id ? "bg-primary-800 text-white" : "bg-primary-50 dark:bg-primary-800 text-primary-800 dark:text-primary-400"
+                    selectedRequest?.id === req.id ? "bg-primary-800 text-white" : "bg-primary-50  text-primary-800 "
                   )}>
                     {req.profiles?.full_name?.charAt(0) || 'S'}
                   </div>
                   <div>
-                    <p className="font-bold text-primary-900 dark:text-white uppercase tracking-tight text-sm">
+                    <p className="font-bold text-primary-900  uppercase tracking-tight text-sm">
                       {req.profiles?.full_name}
                     </p>
-                    <p className="text-[10px] text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest mt-0.5 italic">
+                    <p className="text-[10px] text-primary-700/50  font-bold uppercase tracking-widest mt-0.5 italic">
                       {new Date(req.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
@@ -152,15 +152,15 @@ export default function AdminRequestsPage() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 md:p-12 shadow-sm space-y-10 sticky top-10"
+                className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 md:p-12 shadow-sm space-y-10 sticky top-10"
               >
-                <div className="flex items-center justify-between border-b border-primary-50 dark:border-primary-800 pb-8">
+                <div className="flex items-center justify-between border-b border-primary-50  pb-8">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-2xl bg-primary-800 text-white flex items-center justify-center shadow-lg shadow-primary-900/20">
                       <User size={28} />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic leading-tight">
+                      <h3 className="text-2xl font-black text-primary-900  uppercase tracking-tight italic leading-tight">
                         {selectedRequest.profiles?.full_name}
                       </h3>
                       <p className="text-[10px] font-bold text-primary-500 uppercase tracking-[0.2em] mt-1 italic">
@@ -181,12 +181,12 @@ export default function AdminRequestsPage() {
                     </h4>
                     <div className="grid grid-cols-1 gap-4">
                       {Object.entries(selectedRequest.requested_changes).map(([field, value]: [string, any]) => (
-                        <div key={field} className="bg-primary-50/50 dark:bg-primary-800/30 p-6 rounded-3xl border border-primary-100 dark:border-primary-800 flex items-center justify-between group">
+                        <div key={field} className="bg-primary-50/50  p-6 rounded-3xl border border-primary-100  flex items-center justify-between group">
                           <div>
                             <p className="text-[10px] font-black text-primary-400 uppercase tracking-widest mb-2">{field.replace('_', ' ')}</p>
-                            <p className="text-sm font-bold text-primary-900 dark:text-white uppercase tracking-tight italic">{value}</p>
+                            <p className="text-sm font-bold text-primary-900  uppercase tracking-tight italic">{value}</p>
                           </div>
-                          <div className="w-10 h-10 rounded-full bg-white dark:bg-primary-900 flex items-center justify-center text-primary-200 group-hover:text-primary-800 transition-colors shadow-sm">
+                          <div className="w-10 h-10 rounded-full bg-white  flex items-center justify-center text-primary-200 group-hover:text-primary-800 transition-colors shadow-sm">
                             <ArrowRight size={18} />
                           </div>
                         </div>
@@ -199,7 +199,7 @@ export default function AdminRequestsPage() {
                       <AlertCircle size={14} className="text-primary-300" />
                       Reason Provided
                     </h4>
-                    <div className="p-6 bg-white dark:bg-primary-950 rounded-3xl border border-primary-100 dark:border-primary-800 italic text-sm text-primary-800 dark:text-primary-200 leading-relaxed font-medium">
+                    <div className="p-6 bg-white  rounded-3xl border border-primary-100  italic text-sm text-primary-800  leading-relaxed font-medium">
                       "{selectedRequest.reason}"
                     </div>
                   </section>
@@ -234,7 +234,7 @@ export default function AdminRequestsPage() {
                       value={feedback}
                       onChange={(e) => setFeedback(e.target.value)}
                       placeholder="Add feedback or reason for rejection (optional)..."
-                      className="w-full px-6 py-5 bg-primary-50/50 dark:bg-primary-800/30 border border-primary-100 dark:border-primary-800 rounded-[2rem] focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[120px] resize-none font-medium italic"
+                      className="w-full px-6 py-5 bg-primary-50/50  border border-primary-100  rounded-[2rem] focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[120px] resize-none font-medium italic"
                     />
 
                     <div className="grid grid-cols-2 gap-4">
@@ -263,13 +263,13 @@ export default function AdminRequestsPage() {
                 key="empty"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="h-full flex flex-col items-center justify-center p-20 text-center bg-primary-50/30 dark:bg-primary-900/10 rounded-[3rem] border-2 border-dashed border-primary-100 dark:border-primary-800"
+                className="h-full flex flex-col items-center justify-center p-20 text-center bg-primary-50/30  rounded-[3rem] border-2 border-dashed border-primary-100 "
               >
-                <div className="w-20 h-20 bg-white dark:bg-primary-800 rounded-3xl flex items-center justify-center text-primary-100 mb-6 shadow-sm">
+                <div className="w-20 h-20 bg-white  rounded-3xl flex items-center justify-center text-primary-100 mb-6 shadow-sm">
                   <ArrowRight size={40} className="-rotate-45" />
                 </div>
-                <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">No Request Selected</h3>
-                <p className="text-xs font-medium text-primary-700/60 dark:text-primary-300/60 mt-2 max-w-[280px] italic">
+                <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">No Request Selected</h3>
+                <p className="text-xs font-medium text-primary-700/60  mt-2 max-w-[280px] italic">
                   Select a student from the list on the left to review their requested data changes.
                 </p>
               </motion.div>

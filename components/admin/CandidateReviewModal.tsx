@@ -57,26 +57,26 @@ export default function CandidateReviewModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-6xl max-h-[90vh] bg-white dark:bg-primary-900 rounded-[3rem] shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-6xl max-h-[90vh] bg-white  rounded-[3rem] shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="p-8 border-b border-primary-100 dark:border-primary-800 flex items-center justify-between bg-primary-50/50 dark:bg-primary-950/30">
+            <div className="p-8 border-b border-primary-100  flex items-center justify-between bg-primary-50/50 ">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-primary-800 flex items-center justify-center text-white font-black text-xl shadow-lg">
                   {candidate.full_name?.charAt(0) || 'C'}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-primary-900 dark:text-white uppercase tracking-tighter italic">
+                  <h2 className="text-2xl font-black text-primary-900  uppercase tracking-tighter italic">
                     Candidate Review
                   </h2>
-                  <p className="text-xs text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest">
+                  <p className="text-xs text-primary-700/50  font-bold uppercase tracking-widest">
                     ID: {candidate.id.slice(0, 8)} • Applied {new Date(candidate.created_at).toLocaleDateString()}
                   </p>
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="p-3 hover:bg-primary-100 dark:hover:bg-primary-800 rounded-2xl transition-colors text-primary-400"
+                className="p-3 hover:bg-primary-100  rounded-2xl transition-colors text-primary-400"
               >
                 <X size={24} />
               </button>
@@ -86,34 +86,34 @@ export default function CandidateReviewModal({
             <div className="flex-1 overflow-y-auto p-8 lg:p-12">
               <div className="max-w-3xl mx-auto space-y-12">
                 <section className="space-y-6">
-                  <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-[0.3em] border-b border-primary-100 dark:border-primary-800 pb-3 flex items-center gap-2">
+                  <h4 className="text-xs font-black text-primary-900  uppercase tracking-[0.3em] border-b border-primary-100  pb-3 flex items-center gap-2">
                     <User size={14} className="text-primary-500" />
                     Personal Information
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Full Name</p>
-                      <p className="text-lg font-bold text-primary-900 dark:text-white uppercase italic">{candidate.full_name}</p>
+                      <p className="text-lg font-bold text-primary-900  uppercase italic">{candidate.full_name}</p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Email Address</p>
-                      <p className="text-lg font-bold text-primary-900 dark:text-white lowercase">{candidate.email}</p>
+                      <p className="text-lg font-bold text-primary-900  lowercase">{candidate.email}</p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Phone / Gender / DOB</p>
-                      <p className="font-bold text-primary-900 dark:text-white uppercase">
+                      <p className="font-bold text-primary-900  uppercase">
                         {candidate.contact_number || 'N/A'} • {candidate.gender || 'N/A'} • {candidate.dob || 'N/A'}
                       </p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Origin (LGA, State, Town)</p>
-                      <p className="font-bold text-primary-900 dark:text-white uppercase italic">
+                      <p className="font-bold text-primary-900  uppercase italic">
                         {candidate.lga || 'N/A'}, {candidate.state || 'N/A'} • {candidate.home_town || 'N/A'}
                       </p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Guardian / Relationship</p>
-                      <p className="font-bold text-primary-900 dark:text-white uppercase italic">
+                      <p className="font-bold text-primary-900  uppercase italic">
                         {candidate.parent_guardian_name || 'N/A'} ({candidate.guardian_relationship || 'Guardian'}) • {candidate.parent_guardian_phone || 'N/A'}
                       </p>
                     </div>
@@ -121,28 +121,28 @@ export default function CandidateReviewModal({
                 </section>
 
                 <section className="space-y-6">
-                  <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-[0.3em] border-b border-primary-100 dark:border-primary-800 pb-3 flex items-center gap-2">
+                  <h4 className="text-xs font-black text-primary-900  uppercase tracking-[0.3em] border-b border-primary-100  pb-3 flex items-center gap-2">
                     <Building2 size={14} className="text-primary-500" />
                     Academic Background
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Institution ({candidate.school_type || 'N/A'})</p>
-                      <p className="text-lg font-bold text-primary-900 dark:text-white uppercase italic">{candidate.school_name}</p>
+                      <p className="text-lg font-bold text-primary-900  uppercase italic">{candidate.school_name}</p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest">Current Class/Level</p>
-                      <p className="font-bold text-primary-900 dark:text-white uppercase">{candidate.current_class}</p>
+                      <p className="font-bold text-primary-900  uppercase">{candidate.current_class}</p>
                     </div>
                   </div>
                 </section>
 
                 <section className="space-y-6">
-                  <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-[0.3em] border-b border-primary-100 dark:border-primary-800 pb-3 flex items-center gap-2">
+                  <h4 className="text-xs font-black text-primary-900  uppercase tracking-[0.3em] border-b border-primary-100  pb-3 flex items-center gap-2">
                     <MapPin size={14} className="text-primary-500" />
                     Residential Address
                   </h4>
-                  <p className="text-base font-medium text-primary-800 dark:text-primary-200 leading-relaxed italic">
+                  <p className="text-base font-medium text-primary-800  leading-relaxed italic">
                     {candidate.permanent_address || 'No address provided'}
                   </p>
                 </section>
@@ -150,7 +150,7 @@ export default function CandidateReviewModal({
                 {/* Documents Section - Only shown if documents exist */}
                 {candidate.documents_url && candidate.documents_url.length > 0 && (
                   <section className="space-y-6 pt-4">
-                    <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-[0.3em] border-b border-primary-100 dark:border-primary-800 pb-3 flex items-center gap-2">
+                    <h4 className="text-xs font-black text-primary-900  uppercase tracking-[0.3em] border-b border-primary-100  pb-3 flex items-center gap-2">
                       <FileText size={14} className="text-primary-500" />
                       Submitted Documents ({candidate.documents_url.length})
                     </h4>
@@ -161,7 +161,7 @@ export default function CandidateReviewModal({
                         const publicUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/candidate_documents/${url}`
 
                         return (
-                          <div key={idx} className="group relative bg-white dark:bg-primary-950 rounded-3xl border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm hover:shadow-md transition-all h-[240px]">
+                          <div key={idx} className="group relative bg-white  rounded-3xl border border-primary-100  overflow-hidden shadow-sm hover:shadow-md transition-all h-[240px]">
                             <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-primary-900/80 backdrop-blur-md text-white rounded-lg text-[10px] font-black uppercase tracking-widest">
                               {isPdf ? 'PDF' : 'IMAGE'}
                             </div>
@@ -194,7 +194,7 @@ export default function CandidateReviewModal({
             </div>
 
             {/* Footer */}
-            <div className="p-8 border-t border-primary-100 dark:border-primary-800 bg-primary-50/50 dark:bg-primary-950/30 flex items-center justify-center gap-4">
+            <div className="p-8 border-t border-primary-100  bg-primary-50/50  flex items-center justify-center gap-4">
               {candidate.status === 'pending_review' ? (
                 <>
                   <button

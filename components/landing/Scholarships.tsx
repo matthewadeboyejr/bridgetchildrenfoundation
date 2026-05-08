@@ -34,15 +34,15 @@ const programs = [
 
 export const Scholarships = () => {
   return (
-    <section className="py-24 bg-white dark:bg-primary-950">
+    <section className="py-24 bg-white ">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mb-20">
           <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-500 mb-6 block">Our Programs</span>
-          <h2 className="text-4xl md:text-7xl font-bold text-primary-900 dark:text-white tracking-tighter uppercase leading-[0.8] italic mb-10">
+          <h2 className="text-4xl md:text-7xl font-bold text-primary-900  tracking-tighter uppercase leading-[0.8] italic mb-10">
             Investing in <br />
             Great Minds.
           </h2>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium max-w-xl italic text-lg leading-relaxed">
+          <p className="text-primary-700/60  font-medium max-w-xl italic text-lg leading-relaxed">
             We provide more than just financial support; we invest in the future of individuals who have the potential to change the world.
           </p>
         </div>
@@ -55,7 +55,7 @@ export const Scholarships = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="group relative h-full min-h-[450px] rounded-[3rem] p-10 flex flex-col justify-between overflow-hidden bg-primary-50 dark:bg-primary-900/40 border border-primary-100 dark:border-primary-800 hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-500"
+              className="group relative h-full min-h-[450px] rounded-[3rem] p-10 flex flex-col justify-between overflow-hidden bg-primary-50  border border-primary-100  hover:border-primary-300  transition-all duration-500"
             >
               {/* Background Glow */}
               <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-10 blur-2xl transition-opacity duration-500`} />
@@ -64,21 +64,21 @@ export const Scholarships = () => {
                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-lg mb-8`}>
                   {item.icon}
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-primary-500 dark:text-primary-400 mb-2 block">{item.category}</span>
-                <h3 className="text-2xl font-bold text-primary-900 dark:text-white mb-6 uppercase tracking-tighter italic leading-none">{item.title}</h3>
-                <p className="text-primary-700/70 dark:text-primary-300/60 text-sm font-medium leading-relaxed italic">
+                <span className="text-[10px] font-black uppercase tracking-widest text-primary-500  mb-2 block">{item.category}</span>
+                <h3 className="text-2xl font-bold text-primary-900  mb-6 uppercase tracking-tighter italic leading-none">{item.title}</h3>
+                <p className="text-primary-700/70  text-sm font-medium leading-relaxed italic">
                   {item.desc}
                 </p>
               </div>
 
-              <div className="mt-10 pt-6 border-t border-primary-200/50 dark:border-primary-800/50 flex items-center justify-between">
+              <div className="mt-10 pt-6 border-t border-primary-200/50  flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-black text-primary-400 uppercase tracking-widest">Impact</p>
-                  <p className="text-sm font-black text-primary-900 dark:text-white uppercase italic">{item.stats}</p>
+                  <p className="text-sm font-black text-primary-900  uppercase italic">{item.stats}</p>
                 </div>
                 <Link 
                   href="/register" 
-                  className="w-12 h-12 rounded-full border border-primary-200 dark:border-primary-800 flex items-center justify-center text-primary-900 dark:text-white hover:bg-primary-900 hover:text-white hover:border-primary-900 transition-all"
+                  className="w-12 h-12 rounded-full border border-primary-200  flex items-center justify-center text-primary-900  hover:bg-primary-900 hover:text-white hover:border-primary-900 transition-all"
                 >
                   <ChevronRight size={20} />
                 </Link>

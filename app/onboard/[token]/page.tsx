@@ -173,7 +173,7 @@ export default function OnboardCandidatePage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-white dark:bg-primary-950 flex flex-col items-center justify-center pt-32 pb-24">
+      <main className="min-h-screen bg-white  flex flex-col items-center justify-center pt-32 pb-24">
         <Loader2 size={48} className="text-primary-500 animate-spin mb-4" />
         <p className="text-primary-800 font-bold uppercase tracking-widest text-sm animate-pulse">Verifying Invitation...</p>
       </main>
@@ -182,12 +182,12 @@ export default function OnboardCandidatePage() {
 
   if (error && !isSuccess) {
     return (
-      <main className="min-h-screen bg-white dark:bg-primary-950 pt-32 pb-24">
+      <main className="min-h-screen bg-white  pt-32 pb-24">
         <Navbar />
         <div className="container mx-auto px-6 max-w-2xl mt-20">
-          <div className="bg-red-50 dark:bg-red-950/20 rounded-[3rem] p-16 text-center border border-red-100 dark:border-red-900/30 shadow-2xl">
+          <div className="bg-red-50  rounded-[3rem] p-16 text-center border border-red-100  shadow-2xl">
             <AlertCircle size={64} className="text-red-500 mx-auto mb-6" />
-            <h1 className="text-3xl font-black text-red-900 dark:text-red-100 uppercase tracking-tighter mb-4">Access Denied</h1>
+            <h1 className="text-3xl font-black text-red-900  uppercase tracking-tighter mb-4">Access Denied</h1>
             <p className="text-red-800/70 font-medium mb-8">{error}</p>
             <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary-800 hover:text-primary-500 transition-all">
               Return Home <ArrowRight size={16} />
@@ -199,17 +199,17 @@ export default function OnboardCandidatePage() {
   }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-primary-950 pt-32 pb-24">
+    <main className="min-h-screen bg-white  pt-32 pb-24">
       <Navbar />
 
       <div className="container mx-auto px-6 max-w-4xl mb-20">
         <div className="text-center mb-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-400 mb-6 block">Candidate Portal</span>
-            <h1 className="text-4xl md:text-6xl font-bold text-primary-900 dark:text-white mb-6 uppercase tracking-tighter italic leading-none">
+            <h1 className="text-4xl md:text-6xl font-bold text-primary-900  mb-6 uppercase tracking-tighter italic leading-none">
               Scholarship <span className="text-primary-500 not-italic font-black">Onboarding.</span>
             </h1>
-            <p className="text-primary-700/60 dark:text-primary-300/60 font-medium max-w-xl mx-auto italic">
+            <p className="text-primary-700/60  font-medium max-w-xl mx-auto italic">
               Please complete your profile below. All information provided must be accurate. Ensure you upload clear copies of your recent academic results.
             </p>
           </motion.div>
@@ -223,37 +223,37 @@ export default function OnboardCandidatePage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-primary-50 dark:bg-primary-900/10 rounded-[4rem] p-8 md:p-16 border border-primary-100 dark:border-primary-800 overflow-hidden relative"
+                className="bg-primary-50  rounded-[4rem] p-8 md:p-16 border border-primary-100  overflow-hidden relative"
               >
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-100 dark:bg-primary-800/20 rounded-full blur-3xl -mr-32 -mt-32" />
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-100  rounded-full blur-3xl -mr-32 -mt-32" />
 
                 <form onSubmit={handleSubmit} className="relative z-10 space-y-12">
 
                   {/* Section: Personal Info */}
                   <div className="space-y-6">
-                    <h3 className="font-black uppercase tracking-widest text-primary-400 text-xs border-b border-primary-200 dark:border-primary-800 pb-2 flex items-center gap-2">
+                    <h3 className="font-black uppercase tracking-widest text-primary-400 text-xs border-b border-primary-200  pb-2 flex items-center gap-2">
                       <User size={16} /> Personal & Family Details
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Student Full Name</label>
-                        <input required type="text" name="full_name" value={formData.full_name} onChange={handleChange} placeholder="e.g. John Doe" className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Student Full Name</label>
+                        <input required type="text" name="full_name" value={formData.full_name} onChange={handleChange} placeholder="e.g. John Doe" className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Student Contact Number</label>
-                        <input required type="tel" name="contact_number" value={formData.contact_number} onChange={handleChange} placeholder="+234 ..." className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Student Contact Number</label>
+                        <input required type="tel" name="contact_number" value={formData.contact_number} onChange={handleChange} placeholder="+234 ..." className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Parent / Guardian Name</label>
-                        <input required type="text" name="parent_guardian_name" value={formData.parent_guardian_name} onChange={handleChange} placeholder="e.g. Jane Doe" className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Parent / Guardian Name</label>
+                        <input required type="text" name="parent_guardian_name" value={formData.parent_guardian_name} onChange={handleChange} placeholder="e.g. Jane Doe" className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Parent / Guardian Phone</label>
-                        <input required type="tel" name="parent_guardian_phone" value={formData.parent_guardian_phone} onChange={handleChange} placeholder="+234 ..." className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Parent / Guardian Phone</label>
+                        <input required type="tel" name="parent_guardian_phone" value={formData.parent_guardian_phone} onChange={handleChange} placeholder="+234 ..." className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Guardian Relationship</label>
-                        <select required name="guardian_relationship" value={formData.guardian_relationship} onChange={handleChange} className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Guardian Relationship</label>
+                        <select required name="guardian_relationship" value={formData.guardian_relationship} onChange={handleChange} className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none">
                           <option value="">Select Relationship</option>
                           <option value="Father">Father</option>
                           <option value="Mother">Mother</option>
@@ -265,15 +265,15 @@ export default function OnboardCandidatePage() {
                         </select>
                       </div>
                       <div className="space-y-2 md:col-span-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Permanent Address</label>
-                        <input required type="text" name="permanent_address" value={formData.permanent_address} onChange={handleChange} placeholder="Full residential address" className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Permanent Address</label>
+                        <input required type="text" name="permanent_address" value={formData.permanent_address} onChange={handleChange} placeholder="Full residential address" className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                     </div>
                   </div>
 
                   {/* Section: Academic Info */}
                   <div className="space-y-6">
-                    <h3 className="font-black uppercase tracking-widest text-primary-400 text-xs border-b border-primary-200 dark:border-primary-800 pb-2 flex items-center gap-2">
+                    <h3 className="font-black uppercase tracking-widest text-primary-400 text-xs border-b border-primary-200  pb-2 flex items-center gap-2">
                       <School size={16} /> Academic Profile
                     </h3>
                     <div className="bg-primary-50/50 p-4 rounded-xl border border-primary-100/50 mb-6">
@@ -283,15 +283,15 @@ export default function OnboardCandidatePage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2 md:col-span-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">School Name (Government Owned)</label>
-                        <input required type="text" name="school_name" value={formData.school_name} onChange={handleChange} placeholder="e.g. Government Secondary School, Garki" className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">School Name (Government Owned)</label>
+                        <input required type="text" name="school_name" value={formData.school_name} onChange={handleChange} placeholder="e.g. Government Secondary School, Garki" className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">School Address</label>
-                        <input required type="text" name="school_address" value={formData.school_address} onChange={handleChange} placeholder="School's physical address" className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">School Address</label>
+                        <input required type="text" name="school_address" value={formData.school_address} onChange={handleChange} placeholder="School's physical address" className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2 md:col-span-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2 mb-2 block">School Type</label>
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2 mb-2 block">School Type</label>
                         <div className="grid grid-cols-2 gap-4">
                           <label className={`cursor-pointer border ${formData.school_type === 'Secondary' ? 'border-primary-600 bg-primary-50 text-primary-900' : 'border-primary-100 bg-white text-primary-500'} rounded-2xl py-4 px-6 flex items-center justify-center gap-3 transition-all`}>
                             <input type="radio" name="school_type" value="Secondary" onChange={handleChange} checked={formData.school_type === 'Secondary'} className="hidden" />
@@ -304,12 +304,12 @@ export default function OnboardCandidatePage() {
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">School Contact Number (Optional)</label>
-                        <input type="tel" name="school_contact_number" value={formData.school_contact_number} onChange={handleChange} placeholder="Admin/Principal contact" className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">School Contact Number (Optional)</label>
+                        <input type="tel" name="school_contact_number" value={formData.school_contact_number} onChange={handleChange} placeholder="Admin/Principal contact" className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Current Class/Level</label>
-                        <select required name="current_class" value={formData.current_class} onChange={handleChange} disabled={!formData.school_type} className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none disabled:opacity-50">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Current Class/Level</label>
+                        <select required name="current_class" value={formData.current_class} onChange={handleChange} disabled={!formData.school_type} className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none disabled:opacity-50">
                           <option value="">{formData.school_type ? 'Select Level' : 'Select School Type First'}</option>
                           {availableClasses.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
@@ -319,11 +319,11 @@ export default function OnboardCandidatePage() {
 
                   {/* Section: Document Upload */}
                   <div className="space-y-6">
-                    <h3 className="font-black uppercase tracking-widest text-primary-400 text-xs border-b border-primary-200 dark:border-primary-800 pb-2 flex items-center gap-2">
+                    <h3 className="font-black uppercase tracking-widest text-primary-400 text-xs border-b border-primary-200  pb-2 flex items-center gap-2">
                       <FileText size={16} /> Document Upload
                     </h3>
 
-                    <div className="bg-white dark:bg-primary-950/50 border-2 border-dashed border-primary-200 dark:border-primary-800 rounded-[2rem] p-10 text-center hover:border-primary-500 hover:bg-primary-50 transition-all relative">
+                    <div className="bg-white  border-2 border-dashed border-primary-200  rounded-[2rem] p-10 text-center hover:border-primary-500 hover:bg-primary-50 transition-all relative">
                       <input
                         type="file"
                         multiple
@@ -332,7 +332,7 @@ export default function OnboardCandidatePage() {
                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                       />
                       <Upload size={40} className="mx-auto text-primary-300 mb-4" />
-                      <p className="font-bold text-primary-900 dark:text-white mb-1">Click or drag files to upload</p>
+                      <p className="font-bold text-primary-900  mb-1">Click or drag files to upload</p>
                       <p className="text-xs text-primary-500 font-medium">Upload your admission letter and government ID (PDF or JPEG, max 5MB)</p>
                     </div>
 
@@ -391,7 +391,7 @@ export default function OnboardCandidatePage() {
                 key="success"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-emerald-50 dark:bg-emerald-950/20 rounded-[4rem] p-10 md:p-16 text-center border border-emerald-200 dark:border-emerald-900/50 shadow-2xl max-w-2xl mx-auto"
+                className="bg-emerald-50  rounded-[4rem] p-10 md:p-16 text-center border border-emerald-200  shadow-2xl max-w-2xl mx-auto"
               >
                 <div className="bg-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg border-4 border-emerald-100">
                   <CheckCircle2 size={40} className="text-emerald-600" />

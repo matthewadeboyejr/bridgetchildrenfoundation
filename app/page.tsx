@@ -9,7 +9,7 @@ import { Recognition } from '@/components/landing/Recognition'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white dark:bg-primary-950">
+    <main className="min-h-screen bg-white ">
       <Navbar />
       <Hero />
       <div>

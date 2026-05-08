@@ -76,7 +76,7 @@ export default function BiodataPage() {
         {Icon && <Icon size={12} className="text-primary-300" />}
         {label}
       </div>
-      <p className="text-sm font-bold text-primary-900 dark:text-white bg-primary-50/50 dark:bg-primary-800/30 px-4 py-3 rounded-xl border border-primary-100 dark:border-primary-800/50 min-h-[44px] flex items-center">
+      <p className="text-sm font-bold text-primary-900  bg-primary-50/50  px-4 py-3 rounded-xl border border-primary-100  min-h-[44px] flex items-center">
         {value || 'Not Provided'}
       </p>
     </div>
@@ -87,8 +87,8 @@ export default function BiodataPage() {
       <OnboardingTour steps={studentMasterTour} tourKey="student-tour" />
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-black text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Student Bio Data</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium text-sm flex items-center gap-2">
+          <h1 className="text-3xl font-black text-primary-900  mb-2 uppercase tracking-tighter italic">Student Bio Data</h1>
+          <p className="text-primary-700/60  font-medium text-sm flex items-center gap-2">
             <Info size={16} className="text-primary-400" />
             Verified records submitted during your scholarship onboarding.
           </p>
@@ -115,12 +115,12 @@ export default function BiodataPage() {
 
       <div className="space-y-8">
         {/* Personal Information */}
-        <section className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 md:p-12 shadow-sm space-y-10">
-          <div className="flex items-center gap-4 border-b border-primary-50 dark:border-primary-800 pb-6">
-            <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-300 shadow-sm">
+        <section className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 md:p-12 shadow-sm space-y-10">
+          <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+            <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800  shadow-sm">
               <User size={24} />
             </div>
-            <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Basic Information</h3>
+            <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Basic Information</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -137,12 +137,12 @@ export default function BiodataPage() {
         </section>
 
         {/* Guardian Details */}
-        <section className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 md:p-12 shadow-sm space-y-10">
-          <div className="flex items-center gap-4 border-b border-primary-50 dark:border-primary-800 pb-6">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center text-amber-600 shadow-sm">
+        <section className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 md:p-12 shadow-sm space-y-10">
+          <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50  flex items-center justify-center text-amber-600 shadow-sm">
               <Users size={24} />
             </div>
-            <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Guardian Details</h3>
+            <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Guardian Details</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

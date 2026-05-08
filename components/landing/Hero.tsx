@@ -103,19 +103,19 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 + (i * 0.1) }}
-              className="bg-white dark:bg-primary-900 p-10 rounded-[2.5rem] shadow-2xl shadow-primary-900/5 group cursor-pointer border border-primary-50/50 dark:border-primary-800 hover:-translate-y-2 transition-all"
+              className="bg-white  p-10 rounded-[2.5rem] shadow-2xl shadow-primary-900/5 group cursor-pointer border border-primary-50/50  hover:-translate-y-2 transition-all"
             >
               <div className="flex items-center justify-between mb-8">
                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary-400">{card.label}</span>
-                <div className="w-12 h-12 rounded-xl bg-primary-50 dark:bg-primary-950 flex items-center justify-center text-primary-800 group-hover:bg-primary-800 group-hover:text-white transition-all">
+                <div className="w-12 h-12 rounded-xl bg-primary-50  flex items-center justify-center text-primary-800 group-hover:bg-primary-800 group-hover:text-white transition-all">
                   {card.icon}
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-primary-900 dark:text-white mb-4 uppercase tracking-tighter">{card.title}</h3>
-              <p className="text-primary-700/60 dark:text-primary-300/60 text-sm font-medium leading-relaxed mb-6 italic">
+              <h3 className="text-2xl font-bold text-primary-900  mb-4 uppercase tracking-tighter">{card.title}</h3>
+              <p className="text-primary-700/60  text-sm font-medium leading-relaxed mb-6 italic">
                 {card.desc}
               </p>
-              <Link href={card.href} className="text-xs font-black uppercase tracking-widest text-primary-800 dark:text-primary-300 border-b-2 border-primary-100 dark:border-primary-800 pb-1 group-hover:border-primary-500 transition-all">
+              <Link href={card.href} className="text-xs font-black uppercase tracking-widest text-primary-800  border-b-2 border-primary-100  pb-1 group-hover:border-primary-500 transition-all">
                 Learn More
               </Link>
             </motion.div>

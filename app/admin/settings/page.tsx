@@ -183,27 +183,27 @@ export default function AdminSettingsPage() {
       <OnboardingTour steps={fullMasterTour} tourKey="admin-tour" />
 
       <div id="tour-profile-settings" className="mb-12">
-        <h1 className="text-4xl font-black text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Admin Settings</h1>
-        <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">Manage your account identity and security credentials.</p>
+        <h1 className="text-4xl font-black text-primary-900  mb-2 uppercase tracking-tighter italic">Admin Settings</h1>
+        <p className="text-primary-700/60  font-medium italic">Manage your account identity and security credentials.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="space-y-6">
-          <div className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 text-center relative overflow-hidden group">
+          <div className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 text-center relative overflow-hidden group">
             <div className="relative w-24 h-24 mx-auto mb-6">
               <div className="w-full h-full rounded-3xl bg-primary-800 flex items-center justify-center text-3xl font-black text-white shadow-xl shadow-primary-900/20">
                 {profile?.full_name?.charAt(0)}
               </div>
-              <button className="absolute -bottom-2 -right-2 p-2 bg-white dark:bg-primary-800 rounded-xl shadow-lg border border-primary-100 dark:border-primary-700 text-primary-400 hover:text-primary-800 transition-colors">
+              <button className="absolute -bottom-2 -right-2 p-2 bg-white  rounded-xl shadow-lg border border-primary-100  text-primary-400 hover:text-primary-800 transition-colors">
                 <Camera size={16} />
               </button>
             </div>
-            <h3 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight">{profile?.full_name}</h3>
+            <h3 className="text-lg font-black text-primary-900  uppercase tracking-tight">{profile?.full_name}</h3>
             <p className="text-[10px] font-bold text-primary-500 uppercase tracking-widest mt-1 italic">{profile?.role} Access</p>
           </div>
 
-          <div className="bg-primary-50/50 dark:bg-primary-900/10 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 space-y-4">
-            <div className="flex items-center gap-3 text-primary-800 dark:text-primary-400">
+          <div className="bg-primary-50/50  rounded-[2.5rem] border border-primary-100  p-8 space-y-4">
+            <div className="flex items-center gap-3 text-primary-800 ">
               <Shield size={18} />
               <span className="text-xs font-black uppercase tracking-widest">Platform Status</span>
             </div>
@@ -213,7 +213,7 @@ export default function AdminSettingsPage() {
             </div>
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="text-primary-700/50 uppercase tracking-tight">Login History:</span>
-              <span className="text-primary-900 dark:text-white uppercase italic">View Logs</span>
+              <span className="text-primary-900  uppercase italic">View Logs</span>
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function AdminSettingsPage() {
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-white dark:bg-primary-900/20 rounded-[3rem] border border-primary-100 dark:border-primary-800 p-8 md:p-12 shadow-sm"
+            className="bg-white  rounded-[3rem] border border-primary-100  p-8 md:p-12 shadow-sm"
           >
             <form onSubmit={handleUpdate} className="space-y-8">
               <div className="space-y-2">
@@ -234,7 +234,7 @@ export default function AdminSettingsPage() {
                     required
                     defaultValue={profile?.full_name}
                     placeholder="Your full name..."
-                    className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold transition-all"
+                    className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm font-bold transition-all"
                   />
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function AdminSettingsPage() {
                   <input
                     disabled
                     value={profile?.email}
-                    className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 text-sm font-bold cursor-not-allowed"
+                    className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 text-sm font-bold cursor-not-allowed"
                   />
                 </div>
               </div>
@@ -262,20 +262,20 @@ export default function AdminSettingsPage() {
             </form>
           </motion.div>
 
-          <div className="bg-red-50/30 dark:bg-red-950/10 rounded-[2.5rem] border border-red-100 dark:border-red-900/30 p-8 md:p-12">
+          <div className="bg-red-50/30  rounded-[2.5rem] border border-red-100  p-8 md:p-12">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 shadow-sm">
                 <Lock size={24} />
               </div>
               <div>
-                <h4 className="text-sm font-black text-red-900 dark:text-red-200 uppercase tracking-tight">Security Credentials</h4>
+                <h4 className="text-sm font-black text-red-900  uppercase tracking-tight">Security Credentials</h4>
                 <p className="text-[10px] text-red-700/50 font-bold uppercase tracking-widest mt-0.5">Password & MFA</p>
               </div>
             </div>
-            <p className="text-xs text-red-800/60 dark:text-red-400/60 font-medium italic mb-8">Change your administrative password to maintain high platform security.</p>
+            <p className="text-xs text-red-800/60  font-medium italic mb-8">Change your administrative password to maintain high platform security.</p>
             <button
               onClick={() => setIsPasswordModalOpen(true)}
-              className="px-8 py-3 bg-white dark:bg-primary-900 border border-red-200 dark:border-red-800 text-red-600 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-red-50 transition-all active:scale-95"
+              className="px-8 py-3 bg-white  border border-red-200  text-red-600 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-red-50 transition-all active:scale-95"
             >
               Change Password
             </button>
@@ -298,7 +298,7 @@ export default function AdminSettingsPage() {
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md bg-white dark:bg-primary-900 rounded-[3rem] border border-primary-100 dark:border-primary-800 p-10 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-md bg-white  rounded-[3rem] border border-primary-100  p-10 shadow-2xl overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-full h-2 bg-red-500" />
 
@@ -308,13 +308,13 @@ export default function AdminSettingsPage() {
                     <Lock size={24} />
                   </div>
                   <div>
-                    <h2 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tighter italic">Update Security</h2>
+                    <h2 className="text-xl font-black text-primary-900  uppercase tracking-tighter italic">Update Security</h2>
                     <p className="text-[10px] text-primary-500 font-bold uppercase tracking-widest">Administrative Credentials</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setIsPasswordModalOpen(false)}
-                  className="p-2 hover:bg-primary-50 dark:hover:bg-primary-800 rounded-xl transition-colors"
+                  className="p-2 hover:bg-primary-50  rounded-xl transition-colors"
                 >
                   <X size={20} className="text-primary-400" />
                 </button>
@@ -331,7 +331,7 @@ export default function AdminSettingsPage() {
                       value={oldPassword}
                       onChange={(e) => setOldPassword(e.target.value)}
                       placeholder="Enter current password..."
-                      className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-400 outline-none text-sm font-bold transition-all"
+                      className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-400 outline-none text-sm font-bold transition-all"
                     />
                   </div>
                 </div>
@@ -346,7 +346,7 @@ export default function AdminSettingsPage() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Minimum 6 characters..."
-                      className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-red-500 outline-none text-sm font-bold transition-all"
+                      className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-red-500 outline-none text-sm font-bold transition-all"
                     />
                   </div>
                 </div>
@@ -361,7 +361,7 @@ export default function AdminSettingsPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Repeat new password..."
-                      className="w-full bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-red-500 outline-none text-sm font-bold transition-all"
+                      className="w-full bg-primary-50/50  border border-primary-100  rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-red-500 outline-none text-sm font-bold transition-all"
                     />
                   </div>
                 </div>

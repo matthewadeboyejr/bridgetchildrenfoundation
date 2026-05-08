@@ -150,8 +150,8 @@ export default function AdminCandidates() {
 
       <div id="tour-candidate-db" className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Candidate Database</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">Review scholarship applications and manage the onboarding pipeline.</p>
+          <h1 className="text-3xl font-bold text-primary-900  mb-2 uppercase tracking-tighter italic">Candidate Database</h1>
+          <p className="text-primary-700/60  font-medium italic">Review scholarship applications and manage the onboarding pipeline.</p>
         </div>
         <div className="flex gap-3">
           <button
@@ -162,13 +162,13 @@ export default function AdminCandidates() {
             <Mail size={18} />
             Invite Candidate
           </button>
-          <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-primary-900/40 border border-primary-100 dark:border-primary-800 rounded-xl shadow-sm">
+          <div className="flex items-center gap-2 px-4 py-2 bg-white  border border-primary-100  rounded-xl shadow-sm">
             <Users size={16} className="text-primary-400" />
-            <span className="text-xs font-black text-primary-900 dark:text-white">{stats.total} Total</span>
+            <span className="text-xs font-black text-primary-900 ">{stats.total} Total</span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 rounded-xl shadow-sm">
+          <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50  border border-emerald-100  rounded-xl shadow-sm">
             <CheckCircle2 size={16} className="text-emerald-500" />
-            <span className="text-xs font-black text-emerald-700 dark:text-emerald-400">{stats.approved} Approved</span>
+            <span className="text-xs font-black text-emerald-700 ">{stats.approved} Approved</span>
           </div>
         </div>
       </div>
@@ -181,15 +181,15 @@ export default function AdminCandidates() {
             placeholder="Search by name, email or school..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-12 pr-4 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm font-medium transition-all shadow-sm"
+            className="w-full pl-12 pr-4 py-4 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm font-medium transition-all shadow-sm"
           />
         </div>
-        <div className="flex items-center gap-2 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl px-4 py-2 shadow-sm">
+        <div className="flex items-center gap-2 bg-white  border border-primary-100  rounded-2xl px-4 py-2 shadow-sm">
           <Filter size={18} className="text-primary-400" />
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-transparent border-none outline-none text-sm font-bold text-primary-800 dark:text-primary-200 appearance-none pr-8 py-2"
+            className="bg-transparent border-none outline-none text-sm font-bold text-primary-800  appearance-none pr-8 py-2"
           >
             <option value="All">All Statuses</option>
             <option value="invited">Invited</option>
@@ -200,7 +200,7 @@ export default function AdminCandidates() {
         </div>
       </div>
 
-      <div id="tour-candidate-list" className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm min-h-[400px]">
+      <div id="tour-candidate-list" className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm min-h-[400px]">
         {loading ? (
           <div className="flex flex-col items-center justify-center p-20 gap-4">
             <Loader2 size={40} className="text-primary-500 animate-spin" />
@@ -209,45 +209,45 @@ export default function AdminCandidates() {
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-20 text-center">
             <FileText size={48} className="text-primary-100 mb-4" />
-            <p className="text-primary-900 dark:text-white font-bold text-lg mb-1 italic">No candidates found</p>
-            <p className="text-primary-700/60 dark:text-primary-300/60 text-sm italic font-medium">No applications match your current filters.</p>
+            <p className="text-primary-900  font-bold text-lg mb-1 italic">No candidates found</p>
+            <p className="text-primary-700/60  text-sm italic font-medium">No applications match your current filters.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-primary-100 dark:border-primary-800 bg-primary-50/30 font-bold">
-                  <th className="px-8 py-6 text-xs font-black text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Candidate Info</th>
-                  <th className="px-8 py-6 text-xs font-black text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Institution</th>
-                  <th className="px-8 py-6 text-xs font-black text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-center">Status</th>
-                  <th className="px-8 py-6 text-xs font-black text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-right">Action</th>
+                <tr className="border-b border-primary-100  bg-primary-50/30 font-bold">
+                  <th className="px-8 py-6 text-xs font-black text-primary-700/50  uppercase tracking-widest">Candidate Info</th>
+                  <th className="px-8 py-6 text-xs font-black text-primary-700/50  uppercase tracking-widest">Institution</th>
+                  <th className="px-8 py-6 text-xs font-black text-primary-700/50  uppercase tracking-widest text-center">Status</th>
+                  <th className="px-8 py-6 text-xs font-black text-primary-700/50  uppercase tracking-widest text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-primary-100 dark:divide-primary-800 font-medium">
+              <tbody className="divide-y divide-primary-100  font-medium">
                 {filtered.map((candidate) => (
                   <motion.tr
                     key={candidate.id}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="hover:bg-primary-50/50 dark:hover:bg-primary-900/10 transition-colors group"
+                    className="hover:bg-primary-50/50  transition-colors group"
                   >
                     <td className="px-8 py-6">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-400 font-black shadow-sm group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800  font-black shadow-sm group-hover:scale-110 transition-transform">
                           {candidate.full_name?.charAt(0) || 'C'}
                         </div>
                         <div>
-                          <p className="font-bold text-primary-900 dark:text-white uppercase tracking-tight text-sm">
+                          <p className="font-bold text-primary-900  uppercase tracking-tight text-sm">
                             {candidate.full_name || 'Invited User'}
                           </p>
-                          <p className="text-[10px] text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest mt-0.5">
+                          <p className="text-[10px] text-primary-700/50  font-bold uppercase tracking-widest mt-0.5">
                             {candidate.email}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="px-8 py-6">
-                      <div className="flex items-center gap-2 text-primary-700 dark:text-primary-300">
+                      <div className="flex items-center gap-2 text-primary-700 ">
                         <Building2 size={14} className="text-primary-400" />
                         <span className="text-xs font-bold uppercase italic tracking-tight">{candidate.school_name || 'Not Provided'}</span>
                       </div>
@@ -306,16 +306,16 @@ export default function AdminCandidates() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="relative w-full max-w-lg bg-white dark:bg-primary-900 rounded-[2.5rem] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-lg bg-white  rounded-[2.5rem] shadow-2xl overflow-hidden"
           >
-            <div className="p-8 border-b border-primary-100 dark:border-primary-800 flex items-center justify-between">
+            <div className="p-8 border-b border-primary-100  flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-primary-800 rounded-xl">
                   <Mail className="text-white" size={20} />
                 </div>
-                <h2 className="text-xl font-bold text-primary-900 dark:text-white uppercase tracking-tight italic">New Candidate</h2>
+                <h2 className="text-xl font-bold text-primary-900  uppercase tracking-tight italic">New Candidate</h2>
               </div>
-              <button onClick={() => setIsInviteModalOpen(false)} className="p-2 hover:bg-primary-50 dark:hover:bg-primary-800 rounded-xl transition-colors">
+              <button onClick={() => setIsInviteModalOpen(false)} className="p-2 hover:bg-primary-50  rounded-xl transition-colors">
                 <X size={20} className="text-primary-400" />
               </button>
             </div>
@@ -329,7 +329,7 @@ export default function AdminCandidates() {
                   placeholder="e.g. John Doe"
                   value={inviteForm.fullName}
                   onChange={(e) => setInviteForm(prev => ({ ...prev, fullName: e.target.value }))}
-                  className="w-full px-5 py-4 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium"
+                  className="w-full px-5 py-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium"
                 />
               </div>
               <div className="space-y-2">
@@ -340,7 +340,7 @@ export default function AdminCandidates() {
                   placeholder="john@example.com"
                   value={inviteForm.email}
                   onChange={(e) => setInviteForm(prev => ({ ...prev, email: e.target.value }))}
-                  className="w-full px-5 py-4 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium"
+                  className="w-full px-5 py-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium"
                 />
               </div>
 

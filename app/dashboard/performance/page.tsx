@@ -164,8 +164,8 @@ export default function PerformancePage() {
       <OnboardingTour steps={studentMasterTour} tourKey="student-tour" />
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-black text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Performance Portal</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium">Submit your academic results for review and stipend eligibility.</p>
+          <h1 className="text-3xl font-black text-primary-900  mb-2 uppercase tracking-tighter italic">Performance Portal</h1>
+          <p className="text-primary-700/60  font-medium">Submit your academic results for review and stipend eligibility.</p>
         </div>
         <button
           id="tour-upload-results"
@@ -205,15 +205,15 @@ export default function PerformancePage() {
       <AnimatePresence>
         {isAdding && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-            <div className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 md:p-12 shadow-xl space-y-10">
+            <div className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 md:p-12 shadow-xl space-y-10">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">Academic Level</label>
-                  <input type="text" value={newRecord.level} onChange={(e) => setNewRecord({ ...newRecord, level: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none font-bold text-sm focus:ring-2 focus:ring-primary-800 transition-all" placeholder="e.g. 200L or SS2" />
+                  <input type="text" value={newRecord.level} onChange={(e) => setNewRecord({ ...newRecord, level: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50  border border-primary-100  rounded-2xl outline-none font-bold text-sm focus:ring-2 focus:ring-primary-800 transition-all" placeholder="e.g. 200L or SS2" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">{isUniversity ? 'Semester' : 'Term'}</label>
-                  <select value={newRecord.term_semester} onChange={(e) => setNewRecord({ ...newRecord, term_semester: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none font-bold text-sm appearance-none">
+                  <select value={newRecord.term_semester} onChange={(e) => setNewRecord({ ...newRecord, term_semester: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50  border border-primary-100  rounded-2xl outline-none font-bold text-sm appearance-none">
                     {isUniversity ? (
                       <>
                         <option value="Semester 1">Semester 1</option>
@@ -230,30 +230,30 @@ export default function PerformancePage() {
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">Academic Session</label>
-                  <input type="text" value={newRecord.session} onChange={(e) => setNewRecord({ ...newRecord, session: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none font-bold text-sm" placeholder="2023/2024" />
+                  <input type="text" value={newRecord.session} onChange={(e) => setNewRecord({ ...newRecord, session: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50  border border-primary-100  rounded-2xl outline-none font-bold text-sm" placeholder="2023/2024" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 ml-1">Result (GPA / Average %)</label>
-                  <input type="number" step="0.01" value={newRecord.gpa} onChange={(e) => setNewRecord({ ...newRecord, gpa: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none font-black italic text-sm text-primary-800 placeholder:font-bold" placeholder="3.85 or 75" />
+                  <input type="number" step="0.01" value={newRecord.gpa} onChange={(e) => setNewRecord({ ...newRecord, gpa: e.target.value })} className="w-full px-5 py-3.5 bg-primary-50  border border-primary-100  rounded-2xl outline-none font-black italic text-sm text-primary-800 placeholder:font-bold" placeholder="3.85 or 75" />
                 </div>
               </div>
 
               {/* Course Logging Section */}
-              <div className="space-y-6 pt-4 border-t border-primary-50 dark:border-primary-900/50">
+              <div className="space-y-6 pt-4 border-t border-primary-50 ">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-widest flex items-center gap-2">
+                    <h4 className="text-xs font-black text-primary-900  uppercase tracking-widest flex items-center gap-2">
                       <BookOpen size={14} className="text-primary-500" />
                       Detailed Course Results (Optional)
                     </h4>
-                    <p className="text-[10px] text-primary-700/60 dark:text-primary-300/60 mt-1">Break down your results by course if available on your document.</p>
+                    <p className="text-[10px] text-primary-700/60  mt-1">Break down your results by course if available on your document.</p>
                   </div>
                   <button
                     onClick={() => setNewRecord(prev => ({
                       ...prev,
                       courses: [...prev.courses, { code: '', title: '', grade: '' }]
                     }))}
-                    className="p-2 bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-100 rounded-xl hover:bg-primary-800 hover:text-white transition-all flex items-center gap-2 text-[10px] font-black uppercase tracking-widest"
+                    className="p-2 bg-primary-100  text-primary-800  rounded-xl hover:bg-primary-800 hover:text-white transition-all flex items-center gap-2 text-[10px] font-black uppercase tracking-widest"
                   >
                     <Plus size={14} /> Add Course
                   </button>
@@ -273,7 +273,7 @@ export default function PerformancePage() {
                               setNewRecord({ ...newRecord, courses: newCourses });
                             }}
                             placeholder="Code (e.g. MTH101)"
-                            className="w-full px-4 py-3 bg-white dark:bg-primary-900/30 border border-primary-100 dark:border-primary-800 rounded-xl outline-none font-bold text-xs"
+                            className="w-full px-4 py-3 bg-white  border border-primary-100  rounded-xl outline-none font-bold text-xs"
                           />
                         </div>
                         <div className="md:col-span-6">
@@ -286,7 +286,7 @@ export default function PerformancePage() {
                               setNewRecord({ ...newRecord, courses: newCourses });
                             }}
                             placeholder="Course Title"
-                            className="w-full px-4 py-3 bg-white dark:bg-primary-900/30 border border-primary-100 dark:border-primary-800 rounded-xl outline-none font-bold text-xs"
+                            className="w-full px-4 py-3 bg-white  border border-primary-100  rounded-xl outline-none font-bold text-xs"
                           />
                         </div>
                         <div className="md:col-span-2">
@@ -299,7 +299,7 @@ export default function PerformancePage() {
                               setNewRecord({ ...newRecord, courses: newCourses });
                             }}
                             placeholder="Grade"
-                            className="w-full px-4 py-3 bg-white dark:bg-primary-900/30 border border-primary-100 dark:border-primary-800 rounded-xl outline-none font-black text-xs text-center"
+                            className="w-full px-4 py-3 bg-white  border border-primary-100  rounded-xl outline-none font-black text-xs text-center"
                           />
                         </div>
                         <div className="md:col-span-1 flex justify-center">
@@ -308,7 +308,7 @@ export default function PerformancePage() {
                               const newCourses = newRecord.courses.filter((_, i) => i !== idx);
                               setNewRecord({ ...newRecord, courses: newCourses });
                             }}
-                            className="p-2.5 text-red-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all"
+                            className="p-2.5 text-red-300 hover:text-red-500 hover:bg-red-50  rounded-lg transition-all"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -319,13 +319,13 @@ export default function PerformancePage() {
                 )}
               </div>
 
-              <div className="p-10 rounded-[2rem] bg-primary-50/50 dark:bg-primary-950/50 border-2 border-dashed border-primary-200 dark:border-primary-800 text-center space-y-4 group hover:border-primary-400 transition-all cursor-pointer relative">
-                <div className="w-16 h-16 rounded-[1.5rem] bg-white dark:bg-primary-800 flex items-center justify-center text-primary-400 mx-auto shadow-sm group-hover:scale-110 transition-transform pointer-events-none">
+              <div className="p-10 rounded-[2rem] bg-primary-50/50  border-2 border-dashed border-primary-200  text-center space-y-4 group hover:border-primary-400 transition-all cursor-pointer relative">
+                <div className="w-16 h-16 rounded-[1.5rem] bg-white  flex items-center justify-center text-primary-400 mx-auto shadow-sm group-hover:scale-110 transition-transform pointer-events-none">
                   <FileText size={32} />
                 </div>
                 <div className="pointer-events-none">
-                  <h4 className="text-sm font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Upload Supporting Documents</h4>
-                  <p className="text-xs text-primary-700/60 dark:text-primary-300/60 mt-1 font-medium">Attach one or more result sheets, transcripts, or report cards (PDF/JPEG).</p>
+                  <h4 className="text-sm font-black text-primary-900  uppercase tracking-tight italic">Upload Supporting Documents</h4>
+                  <p className="text-xs text-primary-700/60  mt-1 font-medium">Attach one or more result sheets, transcripts, or report cards (PDF/JPEG).</p>
                 </div>
 
                 {documentFiles.length > 0 && (
@@ -381,14 +381,14 @@ export default function PerformancePage() {
 
       {/* History List */}
       <div id="tour-academic-history" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-primary-50 dark:border-primary-800 pb-4">
+        <div className="flex items-center gap-3 border-b border-primary-50  pb-4">
           <GraduationCap className="text-primary-800" size={24} />
-          <h3 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Submission History</h3>
+          <h3 className="text-lg font-black text-primary-900  uppercase tracking-tight italic">Submission History</h3>
         </div>
 
         {records.length === 0 ? (
-          <div className="p-20 text-center bg-white dark:bg-primary-900/10 rounded-[3rem] border border-primary-100 dark:border-primary-800 space-y-4">
-            <div className="w-16 h-16 bg-primary-50 dark:bg-primary-900 rounded-3xl flex items-center justify-center mx-auto text-primary-200">
+          <div className="p-20 text-center bg-white  rounded-[3rem] border border-primary-100  space-y-4">
+            <div className="w-16 h-16 bg-primary-50  rounded-3xl flex items-center justify-center mx-auto text-primary-200">
               <TrendingUp size={32} />
             </div>
             <p className="font-black text-primary-700/30 uppercase tracking-[0.2em] text-xs">No records found</p>
@@ -396,14 +396,14 @@ export default function PerformancePage() {
         ) : (
           <div className="grid grid-cols-1 gap-6">
             {records.map((record) => (
-              <div key={record.id} className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 p-8 flex flex-col md:flex-row md:items-center justify-between gap-8 group hover:shadow-xl hover:border-primary-300 transition-all">
+              <div key={record.id} className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 flex flex-col md:flex-row md:items-center justify-between gap-8 group hover:shadow-xl hover:border-primary-300 transition-all">
                 <div className="flex items-center gap-8">
                   <div className="w-20 h-20 rounded-[2rem] bg-primary-800 text-white flex flex-col items-center justify-center shadow-lg shadow-primary-900/20">
                     <span className="text-[10px] font-black uppercase tracking-tighter opacity-50">{record.level}</span>
                     <span className="text-2xl font-black italic">{record.gpa}</span>
                   </div>
                   <div>
-                    <h4 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight italic">
+                    <h4 className="text-lg font-black text-primary-900  uppercase tracking-tight italic">
                       {record.term} <span className="mx-2 opacity-20">•</span> {record.session}
                     </h4>
                     <p className="text-[10px] font-black text-primary-400 uppercase tracking-widest mt-1">Submitted on {new Date(record.created_at).toLocaleDateString()}</p>
@@ -422,7 +422,7 @@ export default function PerformancePage() {
                     </span>
                   </div>
                   {record.documents_url?.[0] && (
-                    <a href={record.documents_url[0]} target="_blank" rel="noopener noreferrer" className="p-4 bg-primary-50 dark:bg-primary-800 rounded-2xl text-primary-800 dark:text-primary-300 hover:bg-primary-800 hover:text-white transition-all shadow-sm flex items-center gap-2 text-[10px] font-black uppercase tracking-widest">
+                    <a href={record.documents_url[0]} target="_blank" rel="noopener noreferrer" className="p-4 bg-primary-50  rounded-2xl text-primary-800  hover:bg-primary-800 hover:text-white transition-all shadow-sm flex items-center gap-2 text-[10px] font-black uppercase tracking-widest">
                       <Eye size={18} />
                       View
                     </a>

@@ -31,7 +31,7 @@ export const Navbar = () => {
       animate={{ y: 0 }}
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 py-4',
-        isScrolled ? 'bg-white dark:bg-primary-950 shadow-xl py-3' : 'bg-transparent'
+        isScrolled ? 'bg-white  shadow-xl py-3' : 'bg-transparent'
       )}
     >
       <div className="container mx-auto flex items-center justify-between">
@@ -42,7 +42,7 @@ export const Navbar = () => {
           </div>
           <span className={cn(
             "text-2xl font-black tracking-tighter transition-colors",
-            isScrolled ? "text-primary-900 dark:text-white" : "text-primary-900 dark:text-white"
+            isScrolled ? "text-primary-900 " : "text-primary-900 "
           )}>
             Bridget<span className="text-primary-500">Foundation</span>
           </span>
@@ -56,7 +56,7 @@ export const Navbar = () => {
               href={link.href}
               className={cn(
                 "text-sm font-bold uppercase tracking-widest transition-all hover:text-primary-500",
-                isScrolled ? "text-primary-900 dark:text-primary-100" : "text-primary-900 dark:text-white"
+                isScrolled ? "text-primary-900 " : "text-primary-900 "
               )}
             >
               {link.name}
@@ -67,8 +67,8 @@ export const Navbar = () => {
         {/* Action Icons & Button */}
         <div className="hidden md:flex items-center gap-6">
           <button className={cn(
-            "p-2 hover:bg-primary-50 dark:hover:bg-primary-900 rounded-lg transition-all",
-            isScrolled ? "text-primary-900 dark:text-white" : "text-primary-900 dark:text-white"
+            "p-2 hover:bg-primary-50  rounded-lg transition-all",
+            isScrolled ? "text-primary-900 " : "text-primary-900 "
           )}>
             <Search size={20} />
           </button>
@@ -77,7 +77,7 @@ export const Navbar = () => {
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden p-2 text-primary-900 dark:text-white"
+          className="lg:hidden p-2 text-primary-900 "
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -91,20 +91,20 @@ export const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="lg:hidden absolute top-full left-6 right-6 mt-4 bg-white dark:bg-primary-900 rounded-4xl border border-primary-100 dark:border-primary-800 p-8 shadow-2xl overflow-hidden"
+            className="lg:hidden absolute top-full left-6 right-6 mt-4 bg-white  rounded-4xl border border-primary-100  p-8 shadow-2xl overflow-hidden"
           >
             <div className="flex flex-col gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-primary-900 dark:text-primary-100 text-lg font-black uppercase tracking-widest hover:text-primary-500 transition-all"
+                  className="text-primary-900  text-lg font-black uppercase tracking-widest hover:text-primary-500 transition-all"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.name}
                 </Link>
               ))}
-              <hr className="border-primary-100 dark:border-primary-800" />
+              <hr className="border-primary-100 " />
             </div>
           </motion.div>
         )}

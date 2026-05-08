@@ -59,13 +59,13 @@ export const Sidebar = () => {
   }
 
   return (
-    <aside className="w-72 h-screen fixed left-0 top-0 bg-white dark:bg-primary-950 border-r border-primary-100 dark:border-primary-900 lg:flex hidden flex-col z-40">
+    <aside className="w-72 h-screen fixed left-0 top-0 bg-white  border-r border-primary-100  lg:flex hidden flex-col z-40">
       <div className="p-8">
         <Link href="/" className="flex items-center gap-2 mb-10">
           <div className="p-2 bg-primary-800 rounded-xl">
             <GraduationCap className="text-white" size={20} />
           </div>
-          <span className="text-xl font-bold text-primary-900 dark:text-white tracking-tight">
+          <span className="text-xl font-bold text-primary-900  tracking-tight">
             Bridget<span className="text-primary-500 italic">Foundation</span>
           </span>
         </Link>
@@ -82,7 +82,7 @@ export const Sidebar = () => {
                   'flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all group',
                   isActive
                     ? 'bg-primary-800 text-white shadow-lg shadow-primary-900/20'
-                    : 'text-primary-700/60 dark:text-primary-300/60 hover:bg-primary-50 dark:hover:bg-primary-900/50 hover:text-primary-800'
+                    : 'text-primary-700/60  hover:bg-primary-50  hover:text-primary-800'
                 )}
               >
                 <Icon size={20} className={cn(isActive ? 'text-white' : 'text-primary-400 group-hover:text-primary-800')} />
@@ -95,20 +95,20 @@ export const Sidebar = () => {
 
       <div className="mt-auto p-8 space-y-4">
         {profile && (
-          <div className="p-4 bg-primary-50 dark:bg-primary-900/30 rounded-2xl flex items-center gap-3 border border-primary-100 dark:border-primary-800">
+          <div className="p-4 bg-primary-50  rounded-2xl flex items-center gap-3 border border-primary-100 ">
             <div className="w-10 h-10 rounded-full bg-primary-800 flex items-center justify-center text-white font-bold uppercase shrink-0">
               {getInitials(profile.full_name)}
             </div>
             <div className="overflow-hidden">
-              <p className="text-sm font-bold text-primary-900 dark:text-white truncate">{profile.full_name}</p>
-              <p className="text-xs text-primary-700/50 dark:text-primary-300/50 truncate">{profile.email}</p>
+              <p className="text-sm font-bold text-primary-900  truncate">{profile.full_name}</p>
+              <p className="text-xs text-primary-700/50  truncate">{profile.email}</p>
             </div>
           </div>
         )}
 
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-sm font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all text-left"
+          className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-sm font-bold text-red-500 hover:bg-red-50  transition-all text-left"
         >
           <LogOut size={20} />
           Sign Out

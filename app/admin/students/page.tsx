@@ -153,11 +153,11 @@ export default function AdminStudents() {
 
       <div id="tour-student-db" className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter">Student Database</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium">Verify documents and manage performance records for all scholars.</p>
+          <h1 className="text-3xl font-bold text-primary-900  mb-2 uppercase tracking-tighter">Student Database</h1>
+          <p className="text-primary-700/60  font-medium">Verify documents and manage performance records for all scholars.</p>
         </div>
         <div className="flex gap-3">
-          <button className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-xl text-primary-700 dark:text-primary-300 font-bold shadow-sm hover:bg-primary-50 transition-all">
+          <button className="flex items-center gap-2 px-6 py-3 bg-white  border border-primary-100  rounded-xl text-primary-700  font-bold shadow-sm hover:bg-primary-50 transition-all">
             <Download size={18} />
             Export Data
           </button>
@@ -172,15 +172,15 @@ export default function AdminStudents() {
             placeholder="Search scholars by name or email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-12 pr-4 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+            className="w-full pl-12 pr-4 py-4 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
           />
         </div>
-        <div className="flex items-center gap-2 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl px-4 py-2 shadow-sm">
+        <div className="flex items-center gap-2 bg-white  border border-primary-100  rounded-2xl px-4 py-2 shadow-sm">
           <Filter size={18} className="text-primary-400" />
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(e.target.value)}
-            className="bg-transparent border-none outline-none text-sm font-bold text-primary-800 dark:text-primary-200 appearance-none pr-8 py-2"
+            className="bg-transparent border-none outline-none text-sm font-bold text-primary-800  appearance-none pr-8 py-2"
           >
             {availableYears.map(year => (
               <option key={year} value={year}>{year === 'All' ? 'All Classes' : `Class of ${year}`}</option>
@@ -189,7 +189,7 @@ export default function AdminStudents() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm min-h-[400px]">
+      <div className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm min-h-[400px]">
         {loading ? (
           <div className="flex flex-col items-center justify-center p-20 gap-4">
             <Loader2 size={40} className="text-primary-500 animate-spin" />
@@ -198,47 +198,47 @@ export default function AdminStudents() {
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-20 text-center">
             <Users size={48} className="text-primary-100 mb-4" />
-            <p className="text-primary-900 dark:text-white font-bold text-lg mb-1">Scholar list empty</p>
-            <p className="text-primary-700/60 dark:text-primary-300/60 text-sm italic font-medium">No students match your search filters.</p>
+            <p className="text-primary-900  font-bold text-lg mb-1">Scholar list empty</p>
+            <p className="text-primary-700/60  text-sm italic font-medium">No students match your search filters.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-primary-100 dark:border-primary-800 bg-primary-50/30">
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Scholar Details</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Scholarship</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-center whitespace-nowrap">Verification</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-center whitespace-nowrap">Performance</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-right whitespace-nowrap">Actions Hub</th>
+                <tr className="border-b border-primary-100  bg-primary-50/30">
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50  uppercase tracking-widest">Scholar Details</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50  uppercase tracking-widest">Scholarship</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50  uppercase tracking-widest text-center whitespace-nowrap">Verification</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50  uppercase tracking-widest text-center whitespace-nowrap">Performance</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50  uppercase tracking-widest text-right whitespace-nowrap">Actions Hub</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-primary-100 dark:divide-primary-800 font-medium">
+              <tbody className="divide-y divide-primary-100  font-medium">
                 {filtered.map((student) => (
                   <motion.tr
                     key={student.id}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="hover:bg-primary-50/50 dark:hover:bg-primary-900/10 transition-colors group"
+                    className="hover:bg-primary-50/50  transition-colors group"
                   >
                     <td className="px-8 py-6">
                       <Link
                         href={`/admin/students/${student.id}`}
                         className="flex items-center gap-4 group/name w-fit"
                       >
-                        <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-400 font-black shadow-sm group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800  font-black shadow-sm group-hover:scale-110 transition-transform">
                           {student.full_name?.charAt(0) || 'S'}
                         </div>
                         <div>
-                          <p className="font-bold text-primary-900 dark:text-white uppercase tracking-tight text-sm flex items-center gap-2">
+                          <p className="font-bold text-primary-900  uppercase tracking-tight text-sm flex items-center gap-2">
                             {student.full_name}
                             {student.verification_status === 'verified' && <ShieldCheck size={14} className="text-emerald-500 fill-emerald-500/10" />}
                           </p>
-                          <p className="text-[10px] text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest flex items-center gap-1 mt-0.5">
+                          <p className="text-[10px] text-primary-700/50  font-bold uppercase tracking-widest flex items-center gap-1 mt-0.5">
                             <Mail size={10} /> {student.email}
                           </p>
                           {student.school_name && (
-                            <p className="text-[9px] text-emerald-600 dark:text-emerald-400 font-black uppercase tracking-widest flex items-center gap-1 mt-1 italic">
+                            <p className="text-[9px] text-emerald-600  font-black uppercase tracking-widest flex items-center gap-1 mt-1 italic">
                               <Building2 size={10} /> {student.school_name}
                             </p>
                           )}
@@ -262,10 +262,10 @@ export default function AdminStudents() {
                     <td className="px-8 py-6 text-center">
                       <div className={cn(
                         "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
-                        student.verification_status === 'verified' ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400' :
-                          student.verification_status === 'submitted' ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-800 dark:text-primary-400 animate-pulse' :
-                            student.verification_status === 'rejected' ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' :
-                              'bg-gray-100 dark:bg-gray-800/30 text-gray-500'
+                        student.verification_status === 'verified' ? 'bg-emerald-50  text-emerald-600  :
+                          student.verification_status === 'submitted' ? 'bg-primary-50  text-primary-800  animate-pulse' :
+                            student.verification_status === 'rejected' ? 'bg-red-50  text-red-600  :
+                              'bg-gray-100  text-gray-500'
                       )}>
                         {student.verification_status === 'verified' ? <CheckCircle2 size={12} /> :
                           student.verification_status === 'submitted' ? <Clock size={12} /> :
@@ -324,7 +324,7 @@ export default function AdminStudents() {
                         </button>
                         <Link
                           href={`/admin/students/${student.id}`}
-                          className="p-2.5 bg-primary-50 dark:bg-primary-950 text-primary-800 rounded-xl transition-all hover:bg-primary-800 hover:text-white shadow-sm border border-primary-100 dark:border-primary-800"
+                          className="p-2.5 bg-primary-50  text-primary-800 rounded-xl transition-all hover:bg-primary-800 hover:text-white shadow-sm border border-primary-100 "
                         >
                           <ChevronRight size={14} />
                         </Link>
@@ -373,7 +373,7 @@ export default function AdminStudents() {
         isLoading={verifying}
       />
 
-      <div className="md:hidden p-4 bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-2xl">
+      <div className="md:hidden p-4 bg-primary-50  border border-primary-100  rounded-2xl">
         <p className="text-[10px] font-bold text-primary-700/60 uppercase text-center flex items-center justify-center gap-2 italic">
           <ShieldCheck size={12} />
           Scroll horizontally to access actions hub

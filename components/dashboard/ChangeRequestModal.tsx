@@ -104,31 +104,31 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-2xl bg-white dark:bg-primary-900 rounded-[2.5rem] shadow-2xl overflow-hidden border border-primary-100 dark:border-primary-800"
+            className="relative w-full max-w-2xl bg-white  rounded-[2.5rem] shadow-2xl overflow-hidden border border-primary-100 "
           >
             {/* Header */}
-            <div className="p-8 border-b border-primary-50 dark:border-primary-800 flex items-center justify-between bg-primary-50/30">
+            <div className="p-8 border-b border-primary-50  flex items-center justify-between bg-primary-50/30">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-300">
+                <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 ">
                   <FileText size={24} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic">Request Data Change</h3>
+                  <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Request Data Change</h3>
                   <p className="text-[10px] font-bold text-primary-500 uppercase tracking-widest mt-0.5">Official Record Update Request</p>
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="p-3 hover:bg-primary-100 dark:hover:bg-primary-800 rounded-2xl transition-colors text-primary-400"
+                className="p-3 hover:bg-primary-100  rounded-2xl transition-colors text-primary-400"
               >
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="p-8 space-y-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
-              <div className="bg-amber-50 dark:bg-amber-950/30 p-6 rounded-3xl border border-amber-100 dark:border-amber-900/50 flex gap-4">
+              <div className="bg-amber-50  p-6 rounded-3xl border border-amber-100  flex gap-4">
                 <AlertCircle className="text-amber-600 shrink-0" size={20} />
-                <p className="text-xs font-medium text-amber-800 dark:text-amber-200 leading-relaxed italic">
+                <p className="text-xs font-medium text-amber-800  leading-relaxed italic">
                   Note: Only modify the fields you want to update. Upload supporting documents (ID card, Affidavit, etc.) if changing core identity fields like DOB or Gender.
                 </p>
               </div>
@@ -136,14 +136,14 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Core Identity (New) */}
                 <div className="space-y-6">
-                  <h4 className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h4 className="text-[10px] font-black text-primary-900  uppercase tracking-[0.2em] flex items-center gap-2">
                     <User size={12} className="text-primary-400" />
                     Gender
                   </h4>
                   <select
                     defaultValue={currentBiodata?.gender}
                     onChange={(e) => handleFieldChange('gender', e.target.value)}
-                    className="w-full px-5 py-4 bg-primary-50/50 dark:bg-primary-800/30 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none cursor-pointer"
+                    className="w-full px-5 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none cursor-pointer"
                   >
                     <option value="">Select Gender</option>
                     <option value="Male">Male</option>
@@ -152,7 +152,7 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
                 </div>
 
                 <div className="space-y-6">
-                  <h4 className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h4 className="text-[10px] font-black text-primary-900  uppercase tracking-[0.2em] flex items-center gap-2">
                     <Calendar size={12} className="text-primary-400" />
                     Date of Birth
                   </h4>
@@ -160,12 +160,12 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
                     type="date"
                     defaultValue={currentBiodata?.dob}
                     onChange={(e) => handleFieldChange('dob', e.target.value)}
-                    className="w-full px-5 py-4 bg-primary-50/50 dark:bg-primary-800/30 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
+                    className="w-full px-5 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
                   />
                 </div>
 
                 <div className="space-y-6">
-                  <h4 className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h4 className="text-[10px] font-black text-primary-900  uppercase tracking-[0.2em] flex items-center gap-2">
                     <MapPin size={12} className="text-primary-400" />
                     Residential Address
                   </h4>
@@ -173,12 +173,12 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
                     defaultValue={currentBiodata?.contact_address}
                     onChange={(e) => handleFieldChange('contact_address', e.target.value)}
                     placeholder="Enter new address..."
-                    className="w-full px-5 py-4 bg-primary-50/50 dark:bg-primary-800/30 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[100px] resize-none"
+                    className="w-full px-5 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[100px] resize-none"
                   />
                 </div>
 
                 <div className="space-y-6">
-                  <h4 className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h4 className="text-[10px] font-black text-primary-900  uppercase tracking-[0.2em] flex items-center gap-2">
                     <Phone size={12} className="text-primary-400" />
                     Guardian Phone
                   </h4>
@@ -187,7 +187,7 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
                     defaultValue={currentBiodata?.guardian_phone}
                     onChange={(e) => handleFieldChange('guardian_phone', e.target.value)}
                     placeholder="080..."
-                    className="w-full px-5 py-4 bg-primary-50/50 dark:bg-primary-800/30 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
+                    className="w-full px-5 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
                   />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
               {/* Reason & Proof */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-4">
-                  <h4 className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h4 className="text-[10px] font-black text-primary-900  uppercase tracking-[0.2em] flex items-center gap-2">
                     <FileText size={12} className="text-primary-400" />
                     Reason for Change
                   </h4>
@@ -204,16 +204,16 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
                     onChange={(e) => setReason(e.target.value)}
                     placeholder="Please explain why you need to update these records..."
                     required
-                    className="w-full px-5 py-4 bg-primary-50/50 dark:bg-primary-800/30 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[120px] resize-none"
+                    className="w-full px-5 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[120px] resize-none"
                   />
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="text-[10px] font-black text-primary-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h4 className="text-[10px] font-black text-primary-900  uppercase tracking-[0.2em] flex items-center gap-2">
                     <CheckCircle2 size={12} className="text-primary-400" />
                     Supporting Document (Optional)
                   </h4>
-                  <div className="relative h-[120px] bg-primary-50/50 dark:bg-primary-800/30 border-2 border-dashed border-primary-100 dark:border-primary-800 rounded-2xl flex flex-col items-center justify-center p-4 transition-all hover:border-primary-400 group overflow-hidden">
+                  <div className="relative h-[120px] bg-primary-50/50  border-2 border-dashed border-primary-100  rounded-2xl flex flex-col items-center justify-center p-4 transition-all hover:border-primary-400 group overflow-hidden">
                     <input
                       type="file"
                       onChange={(e) => setFile(e.target.files?.[0] || null)}
@@ -223,11 +223,11 @@ export default function ChangeRequestModal({ isOpen, onClose, currentBiodata }: 
                     {file ? (
                       <div className="text-center">
                         <CheckCircle2 size={24} className="text-emerald-500 mx-auto mb-2" />
-                        <p className="text-[10px] font-bold text-primary-800 dark:text-white truncate max-w-[200px]">{file.name}</p>
+                        <p className="text-[10px] font-bold text-primary-800  truncate max-w-[200px]">{file.name}</p>
                       </div>
                     ) : (
                       <>
-                        <div className="w-10 h-10 rounded-xl bg-white dark:bg-primary-800 flex items-center justify-center text-primary-400 group-hover:text-primary-800 transition-colors mb-2">
+                        <div className="w-10 h-10 rounded-xl bg-white  flex items-center justify-center text-primary-400 group-hover:text-primary-800 transition-colors mb-2">
                           <Send size={20} className="-rotate-45" />
                         </div>
                         <p className="text-[10px] font-black text-primary-400 uppercase tracking-widest">Click to upload proof</p>

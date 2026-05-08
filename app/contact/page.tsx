@@ -69,7 +69,7 @@ export default function ContactPage() {
   ]
 
   return (
-    <main className="min-h-screen bg-white dark:bg-primary-950 overflow-x-hidden pt-20">
+    <main className="min-h-screen bg-white  overflow-x-hidden pt-20">
       <Navbar />
 
       {/* Hero Section */}
@@ -83,7 +83,7 @@ export default function ContactPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 dark:bg-primary-900/20 text-primary-800 dark:text-primary-300 rounded-full text-xs font-black uppercase tracking-widest mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50  text-primary-800  rounded-full text-xs font-black uppercase tracking-widest mb-6"
           >
             <MessageSquare size={14} />
             Contact Our Team
@@ -91,7 +91,7 @@ export default function ContactPage() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-black text-primary-900 dark:text-white uppercase tracking-tighter mb-6 leading-tight"
+            className="text-5xl md:text-7xl font-black text-primary-900  uppercase tracking-tighter mb-6 leading-tight"
           >
             Bridge the Gap.<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-800 to-emerald-600">Connect with Us.</span>
@@ -100,7 +100,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-primary-700/60 dark:text-primary-300/60 text-lg md:text-xl max-w-2xl mx-auto font-medium"
+            className="text-primary-700/60  text-lg md:text-xl max-w-2xl mx-auto font-medium"
           >
             Whether you are a prospective scholar, a potential partner, or just want to learn more about our mission, our team is here to support you.
           </motion.p>
@@ -113,7 +113,7 @@ export default function ContactPage() {
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-12">
             <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-primary-900 dark:text-white uppercase tracking-tight">Direct Support</h3>
+              <h3 className="text-2xl font-bold text-primary-900  uppercase tracking-tight">Direct Support</h3>
               <div className="grid grid-cols-1 gap-4">
                 {contactInfos.map((info, idx) => (
                   <motion.a
@@ -122,14 +122,14 @@ export default function ContactPage() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 + idx * 0.1 }}
-                    className="flex items-center gap-5 p-6 bg-white dark:bg-primary-900/10 border border-primary-100 dark:border-primary-800 rounded-[2rem] hover:bg-primary-50 transition-all group group"
+                    className="flex items-center gap-5 p-6 bg-white  border border-primary-100  rounded-[2rem] hover:bg-primary-50 transition-all group group"
                   >
                     <div className={`w-12 h-12 rounded-2xl ${info.color} flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform`}>
                       {info.icon}
                     </div>
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 mb-1">{info.label}</p>
-                      <p className="text-primary-900 dark:text-white font-bold">{info.value}</p>
+                      <p className="text-primary-900  font-bold">{info.value}</p>
                     </div>
                   </motion.a>
                 ))}
@@ -137,7 +137,7 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-primary-900 dark:text-white uppercase tracking-tight">Connect Socially</h3>
+              <h3 className="text-2xl font-bold text-primary-900  uppercase tracking-tight">Connect Socially</h3>
               <div className="flex gap-4">
                 {socials.map((social, idx) => (
                   <motion.a
@@ -146,7 +146,7 @@ export default function ContactPage() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.5 + idx * 0.1 }}
-                    className="w-14 h-14 bg-white dark:bg-primary-900/10 border border-primary-100 dark:border-primary-800 rounded-2xl flex items-center justify-center text-primary-600 dark:text-primary-400 hover:bg-primary-800 hover:text-white transition-all shadow-sm"
+                    className="w-14 h-14 bg-white  border border-primary-100  rounded-2xl flex items-center justify-center text-primary-600  hover:bg-primary-800 hover:text-white transition-all shadow-sm"
                   >
                     {social.icon}
                   </motion.a>
@@ -160,7 +160,7 @@ export default function ContactPage() {
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white dark:bg-primary-950 p-8 md:p-12 rounded-[3.5rem] border border-primary-100 dark:border-primary-800 shadow-2xl relative overflow-hidden"
+              className="bg-white  p-8 md:p-12 rounded-[3.5rem] border border-primary-100  shadow-2xl relative overflow-hidden"
             >
               <AnimatePresence mode="wait">
                 {formState !== 'success' ? (
@@ -181,7 +181,7 @@ export default function ContactPage() {
                           value={formData.name}
                           onChange={e => setFormData({ ...formData, name: e.target.value })}
                           placeholder="John Doe"
-                          className="w-full p-4 bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm"
+                          className="w-full p-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm"
                         />
                       </div>
                       <div className="space-y-3">
@@ -192,7 +192,7 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={e => setFormData({ ...formData, email: e.target.value })}
                           placeholder="john@example.com"
-                          className="w-full p-4 bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm"
+                          className="w-full p-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm"
                         />
                       </div>
                     </div>
@@ -205,7 +205,7 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={e => setFormData({ ...formData, subject: e.target.value })}
                         placeholder="General Inquiry"
-                        className="w-full p-4 bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm"
+                        className="w-full p-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm"
                       />
                     </div>
 
@@ -217,7 +217,7 @@ export default function ContactPage() {
                         onChange={e => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell us how we can help..."
                         rows={6}
-                        className="w-full p-6 bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 rounded-3xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm resize-none"
+                        className="w-full p-6 bg-primary-50  border border-primary-100  rounded-3xl outline-none focus:ring-2 focus:ring-primary-800 transition-all font-medium text-sm resize-none"
                       />
                     </div>
 
@@ -250,8 +250,8 @@ export default function ContactPage() {
                       <CheckCircle2 size={48} />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-3xl font-black text-primary-900 dark:text-white uppercase tracking-tighter">Transmission Successful!</h3>
-                      <p className="text-primary-700/60 dark:text-primary-300/60 font-medium">Your message has been bridge to our operations team. We will respond shortly.</p>
+                      <h3 className="text-3xl font-black text-primary-900  uppercase tracking-tighter">Transmission Successful!</h3>
+                      <p className="text-primary-700/60  font-medium">Your message has been bridge to our operations team. We will respond shortly.</p>
                     </div>
                     <button
                       onClick={() => setFormState('idle')}

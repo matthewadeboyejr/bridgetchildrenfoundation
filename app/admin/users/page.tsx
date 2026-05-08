@@ -82,8 +82,8 @@ export default function AdminUsers() {
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter">User Management</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">Control administrative access and institutional roles across the platform.</p>
+          <h1 className="text-3xl font-bold text-primary-900  mb-2 uppercase tracking-tighter">User Management</h1>
+          <p className="text-primary-700/60  font-medium italic">Control administrative access and institutional roles across the platform.</p>
         </div>
         <button
           onClick={() => setIsInviteModalOpen(true)}
@@ -101,11 +101,11 @@ export default function AdminUsers() {
           placeholder="Search by name or email..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 pr-4 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+          className="w-full pl-12 pr-4 py-4 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
         />
       </div>
 
-      <div id="tour-users-list" className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm min-h-[400px]">
+      <div id="tour-users-list" className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm min-h-[400px]">
         {loading ? (
           <div className="flex flex-col items-center justify-center p-20 gap-4">
             <Loader2 size={40} className="text-primary-500 animate-spin" />
@@ -114,44 +114,44 @@ export default function AdminUsers() {
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-20 text-center">
             <Users size={48} className="text-primary-100 mb-4" />
-            <p className="text-primary-900 dark:text-white font-bold text-lg mb-1">No users found</p>
-            <p className="text-primary-700/60 dark:text-primary-300/60 text-sm italic font-medium underline underline-offset-4 decoration-primary-200">Start by inviting your first team member or scholar.</p>
+            <p className="text-primary-900  font-bold text-lg mb-1">No users found</p>
+            <p className="text-primary-700/60  text-sm italic font-medium underline underline-offset-4 decoration-primary-200">Start by inviting your first team member or scholar.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-primary-50 dark:border-primary-800/50">
+                <tr className="border-b border-primary-50 ">
                   <th className="px-8 py-6 text-[10px] font-black uppercase text-primary-700/50 tracking-[0.2em]">Member</th>
                   <th className="px-8 py-6 text-[10px] font-black uppercase text-primary-700/50 tracking-[0.2em]">Platform Role</th>
                   <th className="px-8 py-6 text-[10px] font-black uppercase text-primary-700/50 tracking-[0.2em]">Status</th>
                   <th className="px-8 py-6 text-right"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-primary-50/50 dark:divide-primary-800/20">
+              <tbody className="divide-y divide-primary-50/50 ">
                 {filtered.map((user) => (
-                  <tr key={user.id} className="group hover:bg-primary-50/30 dark:hover:bg-primary-800/10 transition-colors">
+                  <tr key={user.id} className="group hover:bg-primary-50/30  transition-colors">
                     <td className="px-8 py-6">
                       <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-200 font-bold group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-primary-100  flex items-center justify-center text-primary-800  font-bold group-hover:scale-110 transition-transform">
                           {user.full_name?.substring(0, 1).toUpperCase()}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-primary-900 dark:text-white">{user.full_name}</p>
-                          <p className="text-xs text-primary-700/50 dark:text-primary-300/50 font-medium italic">{user.email}</p>
+                          <p className="text-sm font-bold text-primary-900 ">{user.full_name}</p>
+                          <p className="text-xs text-primary-700/50  font-medium italic">{user.email}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-8 py-6">
                       <span className={cn(
                         "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border",
-                        user.role === 'admin' ? "bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/30" : "bg-primary-50 text-primary-600 border-primary-100 dark:bg-primary-950/30"
+                        user.role === 'admin' ? "bg-emerald-50 text-emerald-600 border-emerald-100 " : "bg-primary-50 text-primary-600 border-primary-100 "
                       )}>
                         {user.role === 'admin' ? <ShieldCheck size={12} /> : <GraduationCap size={12} />}
                         {user.role}
                       </span>
                     </td>
-                    <td className="px-8 py-6 text-xs text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest italic">
+                    <td className="px-8 py-6 text-xs text-primary-700/50  font-bold uppercase tracking-widest italic">
                       Active
                     </td>
                     <td className="px-8 py-6 text-right">
@@ -183,14 +183,14 @@ export default function AdminUsers() {
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md bg-white dark:bg-primary-900 rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
+              className="relative w-full max-w-md bg-white  rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
             >
               <div className="p-8 md:p-10 text-center">
-                <div className="inline-flex p-4 bg-primary-50 dark:bg-primary-950 rounded-2xl mb-6 text-primary-800 dark:text-primary-400">
+                <div className="inline-flex p-4 bg-primary-50  rounded-2xl mb-6 text-primary-800 ">
                   <UserPlus size={32} />
                 </div>
-                <h3 className="text-2xl font-black text-primary-900 dark:text-white uppercase tracking-tighter mb-2">Secure Invitation</h3>
-                <p className="text-sm text-primary-700/60 dark:text-primary-300/60 mb-8 font-medium">Provision a new account with specific access rights.</p>
+                <h3 className="text-2xl font-black text-primary-900  uppercase tracking-tighter mb-2">Secure Invitation</h3>
+                <p className="text-sm text-primary-700/60  mb-8 font-medium">Provision a new account with specific access rights.</p>
 
                 <form onSubmit={handleInvite} className="space-y-6 text-left">
                   <div className="space-y-2 text-left">
@@ -202,7 +202,7 @@ export default function AdminUsers() {
                         type="text"
                         required
                         placeholder="e.g., Jane Smith"
-                        className="w-full pl-12 pr-4 py-4 bg-primary-50 dark:bg-primary-950 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all text-sm font-medium"
+                        className="w-full pl-12 pr-4 py-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all text-sm font-medium"
                       />
                     </div>
                   </div>
@@ -216,7 +216,7 @@ export default function AdminUsers() {
                         type="email"
                         required
                         placeholder="email@example.com"
-                        className="w-full pl-12 pr-4 py-4 bg-primary-50 dark:bg-primary-950 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all text-sm font-medium"
+                        className="w-full pl-12 pr-4 py-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all text-sm font-medium"
                       />
                     </div>
                   </div>
@@ -227,7 +227,7 @@ export default function AdminUsers() {
                       <Shield className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" size={18} />
                       <select
                         name="role"
-                        className="w-full pl-12 pr-4 py-4 bg-primary-50 dark:bg-primary-950 border border-primary-100 dark:border-primary-800 rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all text-sm font-bold appearance-none text-primary-900 dark:text-primary-100"
+                        className="w-full pl-12 pr-4 py-4 bg-primary-50  border border-primary-100  rounded-2xl outline-none focus:ring-2 focus:ring-primary-800 transition-all text-sm font-bold appearance-none text-primary-900 "
                         defaultValue="student"
                       >
                         <option value="student">Student / Scholar</option>

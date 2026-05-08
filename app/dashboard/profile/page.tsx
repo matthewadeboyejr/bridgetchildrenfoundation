@@ -114,8 +114,8 @@ export default function ProfilePage() {
     <div className="max-w-4xl mx-auto space-y-10 pb-20">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-black text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">Account Settings</h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium">Manage your identity and security protocols.</p>
+          <h1 className="text-3xl font-black text-primary-900  mb-2 uppercase tracking-tighter italic">Account Settings</h1>
+          <p className="text-primary-700/60  font-medium">Manage your identity and security protocols.</p>
         </div>
         <div className="w-16 h-16 rounded-3xl bg-primary-800 flex items-center justify-center text-white shadow-xl shadow-primary-900/20">
           <Settings size={32} />
@@ -141,14 +141,14 @@ export default function ProfilePage() {
 
       <form onSubmit={handleUpdateProfile} className="space-y-8">
         {/* Identity Card */}
-        <div className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm">
+        <div className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm">
           <div className="p-8 md:p-12 space-y-10">
             <div className="flex items-center gap-6">
-              <div className="w-24 h-24 rounded-[2rem] bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-300 text-4xl font-black shadow-inner">
+              <div className="w-24 h-24 rounded-[2rem] bg-primary-100  flex items-center justify-center text-primary-800  text-4xl font-black shadow-inner">
                 {profile?.full_name?.substring(0, 1).toUpperCase() || 'S'}
               </div>
               <div>
-                <h2 className="text-2xl font-black text-primary-900 dark:text-white uppercase tracking-tighter italic">{profile?.full_name}</h2>
+                <h2 className="text-2xl font-black text-primary-900  uppercase tracking-tighter italic">{profile?.full_name}</h2>
                 <p className="text-sm text-primary-700/50 font-bold uppercase tracking-widest flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   Active Scholar Account
@@ -166,7 +166,7 @@ export default function ProfilePage() {
                     type="text"
                     defaultValue={profile?.full_name}
                     required
-                    className="w-full pl-12 pr-4 py-4 bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
+                    className="w-full pl-12 pr-4 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
                   />
                 </div>
               </div>
@@ -180,7 +180,7 @@ export default function ProfilePage() {
                     type="text"
                     defaultValue={profile?.phone}
                     required
-                    className="w-full pl-12 pr-4 py-4 bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
+                    className="w-full pl-12 pr-4 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
                   />
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function ProfilePage() {
                     type="email"
                     defaultValue={profile?.email}
                     disabled
-                    className="w-full pl-12 pr-4 py-4 bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl text-sm transition-all opacity-60 cursor-not-allowed font-bold"
+                    className="w-full pl-12 pr-4 py-4 bg-primary-50  border border-primary-100  rounded-2xl text-sm transition-all opacity-60 cursor-not-allowed font-bold"
                   />
                 </div>
               </div>
@@ -202,15 +202,15 @@ export default function ProfilePage() {
         </div>
 
         {/* Security Section */}
-        <div className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm">
+        <div className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm">
           <div className="p-8 md:p-12 space-y-8">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center text-amber-600">
+                <div className="w-10 h-10 rounded-xl bg-amber-50  flex items-center justify-center text-amber-600">
                   <Lock size={20} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight">Security Credentials</h3>
+                  <h3 className="text-lg font-black text-primary-900  uppercase tracking-tight">Security Credentials</h3>
                   <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-widest">Update your access key</p>
                 </div>
               </div>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
                         <input
                           name="new_password"
                           type={showNewPassword ? "text" : "password"}
-                          className="w-full pl-12 pr-12 py-4 bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
+                          className="w-full pl-12 pr-12 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
                           placeholder="••••••••"
                         />
                         <button
@@ -262,15 +262,15 @@ export default function ProfilePage() {
                         <input
                           name="confirm_password"
                           type={showNewPassword ? "text" : "password"}
-                          className="w-full pl-12 pr-4 py-4 bg-primary-50/50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
+                          className="w-full pl-12 pr-4 py-4 bg-primary-50/50  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all font-bold"
                           placeholder="••••••••"
                         />
                       </div>
                     </div>
                   </div>
-                  <div className="p-4 bg-amber-50 dark:bg-amber-950/20 rounded-2xl border border-amber-100 dark:border-amber-900/50 flex gap-3">
+                  <div className="p-4 bg-amber-50  rounded-2xl border border-amber-100  flex gap-3">
                     <AlertCircle className="text-amber-600 shrink-0" size={18} />
-                    <p className="text-[10px] text-amber-800 dark:text-amber-400 font-bold uppercase tracking-tight leading-relaxed">
+                    <p className="text-[10px] text-amber-800  font-bold uppercase tracking-tight leading-relaxed">
                       Security Protocol: Changing your password will affect all active sessions. Please ensure you remember your new credentials before saving.
                     </p>
                   </div>

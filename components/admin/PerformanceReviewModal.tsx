@@ -65,20 +65,20 @@ export default function PerformanceReviewModal({
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="bg-white dark:bg-primary-900 rounded-[3rem] w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-primary-100 dark:border-primary-800"
+        className="bg-white  rounded-[3rem] w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-primary-100 "
       >
         {/* Header */}
-        <div className="p-8 border-b border-primary-100 dark:border-primary-800 flex items-center justify-between bg-primary-50/50 dark:bg-primary-950/30">
+        <div className="p-8 border-b border-primary-100  flex items-center justify-between bg-primary-50/50 ">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-primary-800 flex items-center justify-center text-white shadow-lg">
               <GraduationCap size={24} />
             </div>
             <div>
-              <h2 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight">Academic Review</h2>
-              <p className="text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">{student?.full_name}</p>
+              <h2 className="text-xl font-black text-primary-900  uppercase tracking-tight">Academic Review</h2>
+              <p className="text-xs font-bold text-primary-700/50  uppercase tracking-widest">{student?.full_name}</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-3 hover:bg-primary-100 dark:hover:bg-primary-800 rounded-2xl transition-colors">
+          <button onClick={onClose} className="p-3 hover:bg-primary-100  rounded-2xl transition-colors">
             <X size={20} className="text-primary-400" />
           </button>
         </div>
@@ -91,9 +91,9 @@ export default function PerformanceReviewModal({
               <p className="text-xs font-bold text-primary-700/40 uppercase tracking-widest">Accessing academic archives...</p>
             </div>
           ) : !record ? (
-            <div className="text-center py-20 bg-primary-50 dark:bg-primary-950/30 rounded-[2rem] border border-primary-100 dark:border-primary-800">
+            <div className="text-center py-20 bg-primary-50  rounded-[2rem] border border-primary-100 ">
               <AlertCircle size={48} className="mx-auto text-primary-100 mb-4" />
-              <p className="font-bold text-primary-900 dark:text-white mb-2">No records found</p>
+              <p className="font-bold text-primary-900  mb-2">No records found</p>
               <p className="text-sm text-primary-700/50 font-medium">The student has not submitted any performance records yet.</p>
             </div>
           ) : (
@@ -101,13 +101,13 @@ export default function PerformanceReviewModal({
               {/* Left Column: Data */}
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-6 rounded-3xl bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800">
-                    <p className="text-[10px] font-black text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest mb-1">Level / Session</p>
-                    <p className="text-xl font-black text-primary-900 dark:text-white">{record.level} <span className="text-xs opacity-50 block">{record.session}</span></p>
+                  <div className="p-6 rounded-3xl bg-primary-50  border border-primary-100 ">
+                    <p className="text-[10px] font-black text-primary-700/50  uppercase tracking-widest mb-1">Level / Session</p>
+                    <p className="text-xl font-black text-primary-900 ">{record.level} <span className="text-xs opacity-50 block">{record.session}</span></p>
                   </div>
-                  <div className="p-6 rounded-3xl bg-primary-50 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800">
-                    <p className="text-[10px] font-black text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest mb-1">Term / Semester</p>
-                    <p className="text-xl font-black text-primary-900 dark:text-white">{record.term}</p>
+                  <div className="p-6 rounded-3xl bg-primary-50  border border-primary-100 ">
+                    <p className="text-[10px] font-black text-primary-700/50  uppercase tracking-widest mb-1">Term / Semester</p>
+                    <p className="text-xl font-black text-primary-900 ">{record.term}</p>
                   </div>
                 </div>
 
@@ -122,25 +122,25 @@ export default function PerformanceReviewModal({
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-widest border-b border-primary-100 dark:border-primary-800 pb-2 flex items-center gap-2">
+                  <h4 className="text-xs font-black text-primary-900  uppercase tracking-widest border-b border-primary-100  pb-2 flex items-center gap-2">
                     <CheckCircle2 size={14} className={record.courses?.length > 0 ? "text-emerald-500" : "text-primary-300"} />
                     Courses Logged
                   </h4>
                   <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2">
                     {record.courses && record.courses.length > 0 ? (
                       record.courses.map((course: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-3 bg-white dark:bg-primary-800/50 rounded-xl border border-primary-50 dark:border-primary-800 group hover:border-primary-200 transition-colors">
+                        <div key={idx} className="flex items-center justify-between p-3 bg-white  rounded-xl border border-primary-50  group hover:border-primary-200 transition-colors">
                           <div>
-                            <p className="text-[10px] font-black text-primary-800 dark:text-primary-300 uppercase leading-none mb-1">{course.code}</p>
-                            <p className="text-xs font-bold text-primary-900 dark:text-white">{course.title}</p>
+                            <p className="text-[10px] font-black text-primary-800  uppercase leading-none mb-1">{course.code}</p>
+                            <p className="text-xs font-bold text-primary-900 ">{course.title}</p>
                           </div>
-                          <div className="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-950 flex items-center justify-center text-xs font-black text-primary-800 dark:text-primary-400">
+                          <div className="w-8 h-8 rounded-lg bg-primary-50  flex items-center justify-center text-xs font-black text-primary-800 ">
                             {course.grade}
                           </div>
                         </div>
                       ))
                     ) : (
-                      <div className="p-4 rounded-xl border border-dashed border-primary-200 dark:border-primary-800 text-center">
+                      <div className="p-4 rounded-xl border border-dashed border-primary-200  text-center">
                         <p className="text-[10px] font-bold text-primary-400 uppercase tracking-widest">No detailed courses logged</p>
                       </div>
                     )}
@@ -150,14 +150,14 @@ export default function PerformanceReviewModal({
 
               {/* Right Column: Documents */}
               <div className="space-y-4 flex flex-col">
-                <h4 className="text-xs font-black text-primary-900 dark:text-white uppercase tracking-widest border-b border-primary-100 dark:border-primary-800 pb-2 flex items-center gap-2">
+                <h4 className="text-xs font-black text-primary-900  uppercase tracking-widest border-b border-primary-100  pb-2 flex items-center gap-2">
                   <FileText size={14} className="text-primary-500" />
                   Supporting Documents {record.documents_url?.length > 0 && <span className="text-primary-400 font-bold">({record.documents_url.length})</span>}
                 </h4>
                 {record.documents_url?.length > 0 ? (
                   <div className="space-y-4 flex-1">
                     {record.documents_url.map((url: string, idx: number) => (
-                      <div key={idx} className="min-h-[200px] bg-primary-50 dark:bg-primary-950/50 rounded-[2rem] border border-primary-100 dark:border-primary-800 relative group overflow-hidden">
+                      <div key={idx} className="min-h-[200px] bg-primary-50  rounded-[2rem] border border-primary-100  relative group overflow-hidden">
                         <div className="absolute top-3 left-3 z-10 px-2 py-1 bg-primary-900/70 text-white rounded-lg text-[9px] font-black uppercase tracking-widest">
                           Doc {idx + 1}
                         </div>
@@ -191,7 +191,7 @@ export default function PerformanceReviewModal({
         </div>
 
         {/* Footer */}
-        <div className="p-8 border-t border-primary-100 dark:border-primary-800 bg-primary-50/50 dark:bg-primary-950/30 flex items-center justify-between">
+        <div className="p-8 border-t border-primary-100  bg-primary-50/50  flex items-center justify-between">
           <button
             onClick={onReject}
             disabled={isLoading || fetching}

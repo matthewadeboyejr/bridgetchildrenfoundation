@@ -126,15 +126,15 @@ export default function StudentDashboard() {
       {/* Header */}
       <div id="tour-welcome" className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-primary-900 dark:text-white mb-2 uppercase tracking-tighter italic">
+          <h1 className="text-4xl font-black text-primary-900  mb-2 uppercase tracking-tighter italic">
             Hi, {profile?.full_name?.split(' ')[0] || 'Scholar'}
           </h1>
-          <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">
+          <p className="text-primary-700/60  font-medium italic">
             {profile?.school_name ? `${profile.school_name} • ${profile.current_class || 'Scholar'}` : 'Your scholarship journey at a glance.'}
           </p>
         </div>
         {profile?.verification_status === 'verified' && (
-          <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-primary-900/40 rounded-2xl border border-primary-100 dark:border-primary-800 shadow-sm">
+          <div className="flex items-center gap-3 px-6 py-3 bg-white  rounded-2xl border border-primary-100  shadow-sm">
             <ShieldCheck size={20} className="text-emerald-500" />
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700">Verified Scholar</span>
           </div>
@@ -144,19 +144,19 @@ export default function StudentDashboard() {
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Financial Status */}
-        <div id="tour-financials" className="md:col-span-2 bg-white dark:bg-primary-900/20 rounded-[3rem] border border-primary-100 dark:border-primary-800 p-10 shadow-sm relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-primary-50 dark:bg-primary-800/20 rounded-full blur-3xl -mr-16 -mt-16" />
+        <div id="tour-financials" className="md:col-span-2 bg-white  rounded-[3rem] border border-primary-100  p-10 shadow-sm relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary-50  rounded-full blur-3xl -mr-16 -mt-16" />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-10">
             <div className="space-y-6">
-              <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
+              <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight flex items-center gap-3">
                 <DollarSign size={24} className="text-emerald-600" />
                 Financial Standing
               </h3>
               <div className="flex items-baseline gap-2">
                 <span className="text-sm font-black text-primary-700/50 uppercase">Assigned Stipend:</span>
-                <span className="text-3xl font-black text-primary-900 dark:text-white italic">₦{profile?.stipend_amount?.toLocaleString() || '0'}</span>
+                <span className="text-3xl font-black text-primary-900  italic">₦{profile?.stipend_amount?.toLocaleString() || '0'}</span>
               </div>
-              <div className="flex items-center gap-6 pt-4 border-t border-primary-50 dark:border-primary-800">
+              <div className="flex items-center gap-6 pt-4 border-t border-primary-50 ">
                 <div>
                   <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest mb-1 italic">Last Received</p>
                   <p className="text-lg font-bold text-emerald-600">{lastPayment ? `₦${lastPayment.amount.toLocaleString()}` : 'No payments yet'}</p>
@@ -164,7 +164,7 @@ export default function StudentDashboard() {
                 {lastPayment && (
                   <div>
                     <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest mb-1 italic">Date</p>
-                    <p className="text-sm font-bold text-primary-900 dark:text-white">{new Date(lastPayment.payment_date).toLocaleDateString()}</p>
+                    <p className="text-sm font-bold text-primary-900 ">{new Date(lastPayment.payment_date).toLocaleDateString()}</p>
                   </div>
                 )}
               </div>
@@ -176,14 +176,14 @@ export default function StudentDashboard() {
         </div>
 
         {/* Academic Standings */}
-        <div id="tour-academic" className="bg-primary-50 dark:bg-primary-950/40 rounded-[3rem] border border-primary-100 dark:border-primary-800 p-10 space-y-8">
-          <h3 className="text-lg font-black text-primary-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
+        <div id="tour-academic" className="bg-primary-50  rounded-[3rem] border border-primary-100  p-10 space-y-8">
+          <h3 className="text-lg font-black text-primary-900  uppercase tracking-tight flex items-center gap-3">
             <TrendingUp size={24} className="text-primary-800" />
             Academic standing
           </h3>
-          <div className="text-center py-6 bg-white dark:bg-primary-900 rounded-[2rem] border border-primary-100 dark:border-primary-800">
+          <div className="text-center py-6 bg-white  rounded-[2rem] border border-primary-100 ">
             <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest mb-2 italic">Current Verified CGPA</p>
-            <p className="text-5xl font-black text-primary-900 dark:text-white tracking-tighter italic">
+            <p className="text-5xl font-black text-primary-900  tracking-tighter italic">
               {latestRecord?.cgpa || '0.00'}
               <span className="text-sm text-primary-400">/{latestRecord?.scale || '5.0'}</span>
             </p>
@@ -191,9 +191,9 @@ export default function StudentDashboard() {
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="text-primary-700/50 uppercase tracking-widest italic">Latest Submission:</span>
-              <span className="text-primary-900 dark:text-white">{latestRecord ? `Level ${latestRecord.level}` : 'N/A'}</span>
+              <span className="text-primary-900 ">{latestRecord ? `Level ${latestRecord.level}` : 'N/A'}</span>
             </div>
-            <Link href="/dashboard/performance" className="block text-center py-3 bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-100 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary-800 hover:text-white transition-all">Detailed History</Link>
+            <Link href="/dashboard/performance" className="block text-center py-3 bg-primary-100  text-primary-800  rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary-800 hover:text-white transition-all">Detailed History</Link>
           </div>
         </div>
       </div>
@@ -201,27 +201,27 @@ export default function StudentDashboard() {
       {/* Timeline / Recent Activity */}
       <div id="tour-activity" className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-6">
-          <h3 className="text-xl font-bold text-primary-900 dark:text-white uppercase tracking-tight italic">Activity Timeline</h3>
+          <h3 className="text-xl font-bold text-primary-900  uppercase tracking-tight italic">Activity Timeline</h3>
           <div className="space-y-4">
             {lastPayment && (
-              <div className="p-6 bg-white dark:bg-primary-900/20 rounded-3xl border border-primary-50 dark:border-primary-800 flex items-center gap-6">
+              <div className="p-6 bg-white  rounded-3xl border border-primary-50  flex items-center gap-6">
                 <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
                   <CheckCircle2 size={24} />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-primary-900 dark:text-white uppercase tracking-tight italic">Stipend Disbursement Received</p>
+                  <p className="text-sm font-bold text-primary-900  uppercase tracking-tight italic">Stipend Disbursement Received</p>
                   <p className="text-xs text-primary-700/50 uppercase tracking-widest font-bold">
                     {formatDistanceToNow(new Date(lastPayment.payment_date), { addSuffix: true })}
                   </p>
                 </div>
               </div>
             )}
-            <div className="p-6 bg-white dark:bg-primary-900/20 rounded-3xl border border-primary-50 dark:border-primary-800 flex items-center gap-6">
+            <div className="p-6 bg-white  rounded-3xl border border-primary-50  flex items-center gap-6">
               <div className="w-12 h-12 bg-primary-100 text-primary-800 rounded-2xl flex items-center justify-center">
                 <Info size={24} />
               </div>
               <div>
-                <p className="text-sm font-bold text-primary-900 dark:text-white uppercase tracking-tight italic">Welcome to the Bridget Dashboard</p>
+                <p className="text-sm font-bold text-primary-900  uppercase tracking-tight italic">Welcome to the Bridget Dashboard</p>
                 <p className="text-xs text-primary-700/50 uppercase tracking-widest font-bold italic">Account Active</p>
               </div>
             </div>

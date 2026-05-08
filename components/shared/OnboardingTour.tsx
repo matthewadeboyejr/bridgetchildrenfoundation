@@ -145,7 +145,7 @@ export default function OnboardingTour({ steps, tourKey, onComplete }: Onboardin
           exit={{ opacity: 0, scale: 0.9, y: -20 }}
           className="fixed z-[101] w-[90vw] max-w-sm pointer-events-auto left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2"
         >
-          <div className="bg-white dark:bg-primary-900 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 shadow-2xl overflow-hidden">
+          <div className="bg-white  rounded-[2.5rem] border border-primary-100  shadow-2xl overflow-hidden">
             <div className="px-8 pt-8 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-primary-800 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-primary-900/20">
@@ -157,17 +157,17 @@ export default function OnboardingTour({ steps, tourKey, onComplete }: Onboardin
               </div>
               <button 
                 onClick={completeTour}
-                className="p-2 text-primary-300 hover:text-primary-900 dark:hover:text-white transition-colors"
+                className="p-2 text-primary-300 hover:text-primary-900  transition-colors"
               >
                 <X size={20} />
               </button>
             </div>
 
             <div className="px-8 py-6">
-              <h3 className="text-xl font-black text-primary-900 dark:text-white uppercase tracking-tight italic mb-3">
+              <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic mb-3">
                 {step.title}
               </h3>
-              <p className="text-sm font-medium text-primary-700/60 dark:text-primary-300/60 leading-relaxed italic">
+              <p className="text-sm font-medium text-primary-700/60  leading-relaxed italic">
                 {step.content}
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function OnboardingTour({ steps, tourKey, onComplete }: Onboardin
                     key={i}
                     className={cn(
                       "h-1 rounded-full transition-all duration-300",
-                      i === currentStep ? "w-6 bg-primary-800" : "w-2 bg-primary-100 dark:bg-primary-800"
+                      i === currentStep ? "w-6 bg-primary-800" : "w-2 bg-primary-100 "
                     )}
                   />
                 ))}
@@ -189,7 +189,7 @@ export default function OnboardingTour({ steps, tourKey, onComplete }: Onboardin
                 {currentStep > 0 && (
                   <button 
                     onClick={handleBack}
-                    className="p-3 bg-primary-50 dark:bg-primary-800 text-primary-800 dark:text-primary-100 rounded-2xl hover:bg-primary-100 transition-all"
+                    className="p-3 bg-primary-50  text-primary-800  rounded-2xl hover:bg-primary-100 transition-all"
                   >
                     <ChevronLeft size={20} />
                   </button>
