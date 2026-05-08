@@ -91,10 +91,10 @@ export default function AdminDashboard() {
   }, [])
 
   const adminStatsCards = [
-    { label: 'Active Scholars', value: stats.activeScholars.toString(), icon: GraduationCap, color: 'text-emerald-600', bg: 'bg-emerald-50  },
-    { label: 'Total Disbursed', value: `₦${stats.totalDisbursed.toLocaleString()}`, icon: DollarSign, color: 'text-primary-800', bg: 'bg-primary-100  },
-    { label: 'Pending Reviews', value: stats.pendingPerformance.toString(), icon: Clock, color: 'text-amber-600', bg: 'bg-amber-50  },
-    { label: 'New Candidates', value: stats.totalCandidates.toString(), icon: Users, color: 'text-primary-500', bg: 'bg-primary-50  },
+    { label: 'Active Scholars', value: stats.activeScholars.toString(), icon: GraduationCap, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+    { label: 'Total Disbursed', value: `₦${stats.totalDisbursed.toLocaleString()}`, icon: DollarSign, color: 'text-primary-800', bg: 'bg-primary-100' },
+    { label: 'Pending Reviews', value: stats.pendingPerformance.toString(), icon: Clock, color: 'text-amber-600', bg: 'bg-amber-50' },
+    { label: 'New Candidates', value: stats.totalCandidates.toString(), icon: Users, color: 'text-primary-500', bg: 'bg-primary-50' },
   ]
 
   return (

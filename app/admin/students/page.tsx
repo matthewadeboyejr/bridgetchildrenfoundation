@@ -262,10 +262,10 @@ export default function AdminStudents() {
                     <td className="px-8 py-6 text-center">
                       <div className={cn(
                         "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
-                        student.verification_status === 'verified' ? 'bg-emerald-50  text-emerald-600  :
-                          student.verification_status === 'submitted' ? 'bg-primary-50  text-primary-800  animate-pulse' :
-                            student.verification_status === 'rejected' ? 'bg-red-50  text-red-600  :
-                              'bg-gray-100  text-gray-500'
+                        student.verification_status === 'verified' ? 'bg-emerald-50 text-emerald-600' :
+                          student.verification_status === 'submitted' ? 'bg-primary-50 text-primary-800 animate-pulse' :
+                            student.verification_status === 'rejected' ? 'bg-red-50 text-red-600' :
+                              'bg-gray-100 text-gray-500'
                       )}>
                         {student.verification_status === 'verified' ? <CheckCircle2 size={12} /> :
                           student.verification_status === 'submitted' ? <Clock size={12} /> :
