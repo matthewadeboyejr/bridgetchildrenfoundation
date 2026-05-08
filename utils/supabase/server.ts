@@ -15,9 +15,7 @@ export async function createClient() {
         setAll(cookiesToSet) {
           try {
             cookiesToSet.forEach(({ name, value, options }) => {
-              // Extract maxAge and expires to make it a session cookie (expires on close)
-              const { maxAge, expires, ...sessionOptions } = options
-              cookieStore.set(name, value, sessionOptions)
+              cookieStore.set(name, value, options)
             })
           } catch {
             // The `setAll` method was called from a Server Component.

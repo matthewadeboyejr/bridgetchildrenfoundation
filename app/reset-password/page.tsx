@@ -1,204 +1,164 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Navbar } from '@/components/landing/Navbar'
+import { Footer } from '@/components/landing/Footer'
 import { 
-  KeyRound, 
-  Eye, 
-  EyeOff, 
+  Lock, 
+  ShieldCheck, 
+  ArrowRight, 
   Loader2, 
   CheckCircle2, 
-  ArrowRight,
-  ShieldCheck
+  AlertCircle,
+  Eye,
+  EyeOff
 } from 'lucide-react'
-import { createClient } from '@/utils/supabase/client'
+import { updatePasswordAndClearFlag } from '@/app/actions/auth'
+import { useRouter } from 'next/navigation'
 
 export default function ResetPasswordPage() {
+  const router = useRouter()
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
-  const [isVerifying, setIsVerifying] = useState(true)
 
-  const router = useRouter()
-  const supabase = createClient()
-
-  useEffect(() => {
-    // Check if the user is authenticated from the link
-    const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (!session) {
-        setError('Invalid or expired invitation link. Please contact the administrator.')
-      }
-      setIsVerifying(false)
-    }
-    checkSession()
-  }, [])
-
-  const handleSetPassword = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError(null)
-
-    if (password.length < 6) {
-       setError('Password must be at least 6 characters long.')
-       return
-    }
-
     if (password !== confirmPassword) {
-      setError('Passwords do not match.')
+      setError('Passwords do not match')
+      return
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long')
       return
     }
 
     setLoading(true)
-    const { error: updateError } = await supabase.auth.updateUser({
-      password: password
-    })
+    setError(null)
 
-    if (updateError) {
-      setError(updateError.message)
-      setLoading(false)
-    } else {
-      // Fetch the role to determine the correct redirect
-      const { data: { user } } = await supabase.auth.getUser()
-      
-      let redirectPath = '/dashboard'
-      if (user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('role')
-          .eq('id', user.id)
-          .single()
-        
-        if (profile?.role === 'admin') {
-          redirectPath = '/admin'
-        }
+    try {
+      const result = await updatePasswordAndClearFlag(password)
+      if (result.success) {
+        setSuccess(true)
+        setTimeout(() => {
+          router.push('/dashboard')
+        }, 2000)
+      } else {
+        setError(result.error || 'Failed to update password')
       }
-
-      setSuccess(true)
-      setTimeout(() => {
-        router.push(redirectPath)
-      }, 2000)
+    } catch (err: any) {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
     }
   }
 
-  if (isVerifying) {
-    return (
-      <div className="min-h-screen bg-primary-50 dark:bg-primary-950 flex items-center justify-center p-6">
-        <div className="flex flex-col items-center gap-4 text-center">
-           <Loader2 className="w-12 h-12 text-primary-800 animate-spin" />
-           <p className="text-sm font-bold text-primary-700/40 uppercase tracking-widest">Verifying Invitation...</p>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="min-h-screen bg-primary-50 dark:bg-primary-950 flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
-         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-800 blur-[120px]" />
-         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary-500 blur-[120px]" />
-      </div>
+    <main className="min-h-screen bg-white dark:bg-primary-950 pt-32 pb-24">
+      <Navbar />
 
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-md relative z-10"
-      >
-        <div className="bg-white/80 dark:bg-primary-900/80 backdrop-blur-2xl border border-white/20 dark:border-primary-800 rounded-[3rem] p-10 shadow-2xl space-y-8">
-          <div className="text-center space-y-2">
-            <div className="mx-auto w-20 h-20 rounded-3xl bg-primary-800 flex items-center justify-center text-white shadow-xl shadow-primary-900/20 mb-6">
-               <ShieldCheck size={40} strokeWidth={1.5} />
+      <div className="container mx-auto px-6 max-w-xl">
+        <div className="text-center mb-12">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <ShieldCheck size={32} className="text-primary-600" />
             </div>
-            <h1 className="text-3xl font-black text-primary-900 dark:text-white tracking-widest uppercase mb-1">Set Your Password</h1>
-            <p className="text-primary-700/60 dark:text-primary-300/60 text-sm font-medium">Welcome to Bridget Foundation! Please secure your account by choosing a password.</p>
-          </div>
+            <h1 className="text-4xl font-bold text-primary-900 dark:text-white mb-4 uppercase tracking-tighter italic">
+              Secure Your <span className="text-primary-500 not-italic font-black">Account.</span>
+            </h1>
+            <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">
+              For your security, you must update your temporary password before accessing the dashboard.
+            </p>
+          </motion.div>
+        </div>
 
-          {!success ? (
-            <form onSubmit={handleSetPassword} className="space-y-6">
-              {error && (
-                <motion.div 
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/50 rounded-2xl text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-tight text-center"
-                >
-                  {error}
-                </motion.div>
-              )}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-primary-50 dark:bg-primary-900/10 rounded-[3rem] p-8 md:p-12 border border-primary-100 dark:border-primary-800 shadow-2xl relative overflow-hidden"
+        >
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary-100 dark:bg-primary-800/20 rounded-full blur-3xl -mr-16 -mt-16" />
 
-              <div className="space-y-4">
-                <div className="relative group">
-                  <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400 group-focus-within:text-primary-800 transition-colors" size={20} />
+          {success ? (
+            <div className="text-center py-8">
+              <div className="bg-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg border-4 border-emerald-50">
+                <CheckCircle2 size={36} className="text-emerald-600" />
+              </div>
+              <h2 className="text-2xl font-black text-emerald-900 mb-4 uppercase tracking-tight">Security Updated!</h2>
+              <p className="text-emerald-800/70 font-medium mb-8">Your password has been securely changed. Redirecting to your dashboard...</p>
+              <Loader2 size={24} className="text-emerald-600 animate-spin mx-auto" />
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">New Secure Password</label>
+                <div className="relative">
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
                   <input
+                    required
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="New Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-12 pr-12 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
-                    required
+                    placeholder="Min. 8 characters"
+                    className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-12 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
                   />
-                  <button 
+                  <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-primary-400 hover:text-primary-800 transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-primary-300 hover:text-primary-600 transition-colors"
                   >
-                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
+              </div>
 
-                <div className="relative group text-sm">
-                   <ShieldCheck className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" size={20} />
-                   <input
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50 dark:text-primary-300/50 ml-2">Confirm New Password</label>
+                <div className="relative">
+                  <CheckCircle2 className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300" size={18} />
+                  <input
+                    required
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="Confirm Password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full pl-12 pr-4 py-4 bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
-                    required
+                    placeholder="Repeat password"
+                    className="w-full bg-white dark:bg-primary-950/50 border border-primary-100 dark:border-primary-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all"
                   />
                 </div>
               </div>
 
+              {error && (
+                <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs font-bold">
+                  <AlertCircle size={16} /> {error}
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 bg-primary-800 text-white font-bold rounded-2xl shadow-xl shadow-primary-900/20 hover:bg-primary-900 transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
+                className="w-full py-5 bg-primary-800 hover:bg-primary-900 disabled:opacity-50 text-white font-black uppercase tracking-widest text-xs rounded-2xl transition-all shadow-xl flex items-center justify-center gap-3"
               >
                 {loading ? (
-                  <Loader2 className="animate-spin" size={20} />
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Updating Security...
+                  </>
                 ) : (
                   <>
-                    Complete Registration
-                    <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
+                    Update Password & Access Dashboard <ArrowRight size={18} />
                   </>
                 )}
               </button>
             </form>
-          ) : (
-            <motion.div 
-               initial={{ opacity: 0, scale: 0.95 }}
-               animate={{ opacity: 1, scale: 1 }}
-               className="text-center py-6 space-y-4"
-            >
-               <div className="mx-auto w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/30 flex items-center justify-center text-emerald-600 mb-2">
-                  <CheckCircle2 size={32} />
-               </div>
-               <h3 className="text-xl font-bold text-primary-900 dark:text-white uppercase tracking-tight">Account Secured!</h3>
-               <p className="text-sm font-medium text-primary-700/60 dark:text-primary-300/60">Success! We are redirecting you to your dashboard.</p>
-            </motion.div>
           )}
+        </motion.div>
+      </div>
 
-          <div className="pt-8 border-t border-primary-100 dark:border-primary-800 text-center">
-            <p className="text-[10px] font-black text-primary-700/40 dark:text-primary-300/40 uppercase tracking-widest leading-loose">
-              Bridget Foundation Scholarship Program <br /> 
-              &copy; {new Date().getFullYear()} Security Protocol
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    </div>
+      <Footer />
+    </main>
   )
 }

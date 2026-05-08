@@ -9,35 +9,35 @@ export const Footer = () => {
     <footer id="contact" className="bg-primary-950 text-white selection:bg-primary-500 selection:text-white pb-12">
       {/* Top CTA Section */}
       <div className="container mx-auto px-6 py-20 relative overflow-hidden">
-         <div className="bg-primary-800 rounded-[4rem] p-12 md:p-24 relative overflow-hidden text-center group">
-            <div className="relative z-10">
-               <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-400 mb-8 block font-medium opacity-80">Empowering The Next Generation</span>
-               <h2 className="text-4xl md:text-7xl font-bold mb-12 tracking-tighter uppercase leading-[0.9] italic">
-                  Nurturing Leaders <br />
-                  Through Scientific <br />
-                  Excellence.
-               </h2>
-               <div className="flex flex-wrap justify-center gap-6">
-                  <Link 
-                    href="/login"
-                    className="px-10 py-5 bg-white text-primary-800 rounded-2xl font-black uppercase tracking-widest transition-all shadow-xl hover:bg-primary-500 hover:text-white flex items-center gap-2"
-                  >
-                    <User size={18} className="fill-current" />
-                    Student Access
-                  </Link>
-                  <Link 
-                    href="#scholarships"
-                    className="px-10 py-5 bg-transparent border-2 border-white/20 text-white rounded-2xl font-black uppercase tracking-widest transition-all hover:border-white flex items-center gap-2"
-                  >
-                    View Programs
-                    <ArrowRight size={18} />
-                  </Link>
-               </div>
+        <div className="bg-primary-800 rounded-[4rem] p-12 md:p-24 relative overflow-hidden text-center group">
+          <div className="relative z-10">
+            <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-400 mb-8 block font-medium opacity-80">Empowering The Next Generation</span>
+            <h2 className="text-4xl md:text-7xl font-bold mb-12 tracking-tighter uppercase leading-[0.9] italic">
+              Nurturing Leaders <br />
+              Through Scientific <br />
+              Excellence.
+            </h2>
+            <div className="flex flex-wrap justify-center gap-6">
+              <Link
+                href="/login"
+                className="px-10 py-5 bg-white text-primary-800 rounded-2xl font-black uppercase tracking-widest transition-all shadow-xl hover:bg-primary-500 hover:text-white flex items-center gap-2"
+              >
+                <User size={18} className="fill-current" />
+                Student Access
+              </Link>
+              <Link
+                href="#scholarships"
+                className="px-10 py-5 bg-transparent border-2 border-white/20 text-white rounded-2xl font-black uppercase tracking-widest transition-all hover:border-white flex items-center gap-2"
+              >
+                View Programs
+                <ArrowRight size={18} />
+              </Link>
             </div>
-            
-            {/* Decorative circles */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl transition-all group-hover:bg-white/10" />
-         </div>
+          </div>
+
+          {/* Decorative circles */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl transition-all group-hover:bg-white/10" />
+        </div>
       </div>
 
       {/* Main Footer Content */}
@@ -91,7 +91,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-4">
                 <Mail size={18} className="text-primary-500 shrink-0" />
-                <span className="font-bold">info@bridgetfoundation.org</span>
+                <span className="font-bold">hello@bridgetchildrenfoundation.org</span>
               </li>
             </ul>
           </div>

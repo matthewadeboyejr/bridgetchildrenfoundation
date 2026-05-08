@@ -10,7 +10,8 @@ import {
   Settings,
   LogOut,
   GraduationCap,
-  Zap
+  Zap,
+  Wallet
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/utils/supabase/client'
@@ -18,9 +19,10 @@ import { useRouter } from 'next/navigation'
 
 export const navItems = [
   { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'My Applications', href: '/dashboard/applications', icon: FileText },
   { name: 'Profile', href: '/dashboard/profile', icon: User },
+  { name: 'Bio Data', href: '/dashboard/biodata', icon: FileText },
   { name: 'Performance', href: '/dashboard/performance', icon: Zap },
+  { name: 'Financials', href: '/dashboard/financials', icon: Wallet },
   //{ name: 'Scholarships', href: '/dashboard/scholarships', icon: GraduationCap },
   //{ name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ]

@@ -1,42 +1,40 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 
-const TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes in milliseconds
+const TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes
 
 export function IdleTimeout() {
   const router = useRouter()
-  const supabase = createClient()
-  const [lastActivity, setLastActivity] = useState<number>(Date.now())
+  const routerRef = useRef(router)
+  routerRef.current = router
+
+  // Memoize to prevent re-creating on every render/navigation
+  const supabase = useMemo(() => createClient(), [])
+  const lastActivity = useRef<number>(Date.now())
 
   useEffect(() => {
-    // Only track once mounted in browser
-    setLastActivity(Date.now())
-
     const updateActivity = () => {
-      setLastActivity(Date.now())
+      lastActivity.current = Date.now()
     }
 
-    // List of events to monitor for user activity
     const events = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart']
-
     events.forEach(event => {
       window.addEventListener(event, updateActivity, { passive: true })
     })
 
     const interval = setInterval(async () => {
-      const isIdle = Date.now() - lastActivity > TIMEOUT_MS
+      const isIdle = Date.now() - lastActivity.current > TIMEOUT_MS
       if (isIdle) {
-        // User has been idle for too long, verify they are logged in before signing out
         const { data: { session } } = await supabase.auth.getSession()
         if (session) {
           await supabase.auth.signOut()
-          router.push('/login?message=Your session has expired due to inactivity.')
+          routerRef.current.push('/login?message=Your session has expired due to inactivity.')
         }
       }
-    }, 60000) // Check every minute
+    }, 30000)
 
     return () => {
       events.forEach(event => {
@@ -44,7 +42,8 @@ export function IdleTimeout() {
       })
       clearInterval(interval)
     }
-  }, [lastActivity, router, supabase])
+  }, [supabase]) // supabase is memoized — this now only runs once on mount
 
-  return null // Render nothing, purely background logic
+  return null
 }
+

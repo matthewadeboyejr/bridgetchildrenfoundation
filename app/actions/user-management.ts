@@ -1,9 +1,20 @@
 'use server'
 
 import { createAdminClient } from '@/utils/supabase/admin'
+import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
 
+async function ensureAdmin() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Unauthorized')
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+  if (profile?.role !== 'admin') throw new Error('Permission denied: Administrator role required')
+}
+
 export async function inviteUser(formData: FormData) {
+  await ensureAdmin()
+
   const email = formData.get('email') as string
   const fullName = formData.get('full_name') as string
   const role = formData.get('role') as string || 'student'

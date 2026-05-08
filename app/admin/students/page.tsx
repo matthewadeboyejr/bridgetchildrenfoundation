@@ -17,13 +17,25 @@ import {
   Clock,
   Eye,
   CheckCircle2,
-  XCircle
+  XCircle,
+  TrendingUp,
+  Building2,
+  Sparkles,
+  Activity,
+  LayoutDashboard,
+  Zap,
+  GraduationCap,
+  Info
 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
 import ConfirmModal from '@/components/ui/ConfirmModal'
 import VerificationModal from '@/components/admin/VerificationModal'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
+import PerformanceReviewModal from '@/components/admin/PerformanceReviewModal'
+import { verifyPerformance, rejectPerformance } from '@/app/actions/admin'
+import OnboardingTour from '@/components/shared/OnboardingTour'
+import { fullMasterTour } from '@/constants/platformTours'
 
 export default function AdminStudents() {
   const [students, setStudents] = useState<any[]>([])
@@ -36,28 +48,51 @@ export default function AdminStudents() {
   const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false)
   const [selectedStudent, setSelectedStudent] = useState<any>(null)
   const [reviewFeedback, setReviewFeedback] = useState('')
-  
+  const [isPerformanceModalOpen, setIsPerformanceModalOpen] = useState(false)
+
   const supabase = createClient()
 
   const fetchStudents = async () => {
     setLoading(true)
-    const { data, error } = await supabase
+
+    // 1. Fetch all student profiles (now includes academic identity columns)
+    const { data: profileData } = await supabase
       .from('profiles')
       .select('*')
       .eq('role', 'student')
       .order('admission_year', { ascending: false })
 
-    if (data) setStudents(data)
+    if (profileData) {
+      // 2. Fetch all biodata for additional details if needed
+      const { data: biodataData } = await supabase
+        .from('student_biodata')
+        .select('*')
+
+      // 3. Merge the data
+      const mergedStudents = profileData.map(profile => {
+        const biodata = biodataData?.find(b => b.user_id === profile.id)
+        return {
+          ...profile,
+          ...biodata,
+          // Prioritize profile columns as they are the source of truth for identity
+          school_name: profile.school_name || biodata?.school_name,
+          current_class: profile.current_class || biodata?.current_class,
+          admission_year: profile.admission_year || biodata?.admission_year
+        }
+      })
+
+      setStudents(mergedStudents)
+    }
     setLoading(false)
   }
 
   const handleRequestPerformance = async () => {
     if (!selectedStudent) return
     setRequesting(true)
-    
+
     const { requestStudentPerformance } = await import('@/app/actions/admin')
     await requestStudentPerformance(selectedStudent.id)
-    
+
     await fetchStudents()
     setRequesting(false)
     setIsRequestModalOpen(false)
@@ -67,20 +102,36 @@ export default function AdminStudents() {
   const handleVerifyAction = async (isApprove: boolean) => {
     if (!selectedStudent) return
     setVerifying(true)
-    
+
     const { verifyStudent, rejectVerification } = await import('@/app/actions/admin')
-    
+
     if (isApprove) {
       await verifyStudent(selectedStudent.id)
     } else {
       await rejectVerification(selectedStudent.id, reviewFeedback)
     }
-    
+
     await fetchStudents()
     setVerifying(false)
     setIsVerifyModalOpen(false)
     setSelectedStudent(null)
     setReviewFeedback('')
+  }
+
+  const handlePerformanceAction = async (isApprove: boolean) => {
+    if (!selectedStudent) return
+    setVerifying(true)
+
+    if (isApprove) {
+      await verifyPerformance(selectedStudent.id)
+    } else {
+      await rejectPerformance(selectedStudent.id)
+    }
+
+    await fetchStudents()
+    setVerifying(false)
+    setIsPerformanceModalOpen(false)
+    setSelectedStudent(null)
   }
 
   useEffect(() => {
@@ -98,7 +149,9 @@ export default function AdminStudents() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <OnboardingTour steps={fullMasterTour} tourKey="admin-tour" />
+
+      <div id="tour-student-db" className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter">Student Database</h1>
           <p className="text-primary-700/60 dark:text-primary-300/60 font-medium">Verify documents and manage performance records for all scholars.</p>
@@ -154,9 +207,9 @@ export default function AdminStudents() {
               <thead>
                 <tr className="border-b border-primary-100 dark:border-primary-800 bg-primary-50/30">
                   <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Scholar Details</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Admission Info</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Verification</th>
-                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Performance</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest">Scholarship</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-center whitespace-nowrap">Verification</th>
+                  <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-center whitespace-nowrap">Performance</th>
                   <th className="px-8 py-6 text-xs font-bold text-primary-700/50 dark:text-primary-300/50 uppercase tracking-widest text-right whitespace-nowrap">Actions Hub</th>
                 </tr>
               </thead>
@@ -169,7 +222,10 @@ export default function AdminStudents() {
                     className="hover:bg-primary-50/50 dark:hover:bg-primary-900/10 transition-colors group"
                   >
                     <td className="px-8 py-6">
-                      <div className="flex items-center gap-4">
+                      <Link
+                        href={`/admin/students/${student.id}`}
+                        className="flex items-center gap-4 group/name w-fit"
+                      >
                         <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-400 font-black shadow-sm group-hover:scale-110 transition-transform">
                           {student.full_name?.charAt(0) || 'S'}
                         </div>
@@ -181,37 +237,50 @@ export default function AdminStudents() {
                           <p className="text-[10px] text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest flex items-center gap-1 mt-0.5">
                             <Mail size={10} /> {student.email}
                           </p>
+                          {student.school_name && (
+                            <p className="text-[9px] text-emerald-600 dark:text-emerald-400 font-black uppercase tracking-widest flex items-center gap-1 mt-1 italic">
+                              <Building2 size={10} /> {student.school_name}
+                            </p>
+                          )}
                         </div>
-                      </div>
+                      </Link>
                     </td>
                     <td className="px-8 py-6">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-50 dark:bg-primary-950 text-primary-800 dark:text-primary-300 border border-primary-100 dark:border-primary-800 rounded-lg text-[10px] font-black uppercase">
-                        <Calendar size={12} />
-                        {student.admission_year || 'N/A'}
+                      <div className="space-y-2">
+                        <div className={cn(
+                          "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border",
+                          student.scholarship_status === 'active' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
+                            student.scholarship_status === 'withdrawn' ? "bg-red-50 text-red-600 border-red-100" :
+                              "bg-amber-50 text-amber-600 border-amber-100"
+                        )}>
+                          <ShieldCheck size={10} />
+                          {student.scholarship_status || 'active'}
+                        </div>
+                        <p className="text-[10px] text-primary-400 font-bold uppercase tracking-widest ml-1">Class of {student.admission_year || 'N/A'}</p>
                       </div>
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="px-8 py-6 text-center">
                       <div className={cn(
                         "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
                         student.verification_status === 'verified' ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400' :
-                        student.verification_status === 'submitted' ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-800 dark:text-primary-400 animate-pulse' :
-                        student.verification_status === 'rejected' ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' :
-                        'bg-gray-100 dark:bg-gray-800/30 text-gray-500'
+                          student.verification_status === 'submitted' ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-800 dark:text-primary-400 animate-pulse' :
+                            student.verification_status === 'rejected' ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' :
+                              'bg-gray-100 dark:bg-gray-800/30 text-gray-500'
                       )}>
-                        {student.verification_status === 'verified' ? <CheckCircle2 size={12} /> : 
-                         student.verification_status === 'submitted' ? <Clock size={12} /> : 
-                         student.verification_status === 'rejected' ? <XCircle size={12} /> : 
-                         <AlertCircle size={12} />}
+                        {student.verification_status === 'verified' ? <CheckCircle2 size={12} /> :
+                          student.verification_status === 'submitted' ? <Clock size={12} /> :
+                            student.verification_status === 'rejected' ? <XCircle size={12} /> :
+                              <AlertCircle size={12} />}
                         {student.verification_status || 'PENDING'}
                       </div>
                     </td>
-                    <td className="px-8 py-6 text-sm">
+                    <td className="px-8 py-6 text-center">
                       <span className={cn(
                         "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
                         student.performance_status === 'verified' ? 'bg-emerald-100/50 text-emerald-700' :
-                        student.performance_status === 'submitted' ? 'bg-primary-100/50 text-primary-900' :
-                        student.performance_status === 'requested' ? 'bg-amber-100/50 text-amber-700 animate-pulse' :
-                        'bg-gray-100/50 text-gray-500'
+                          student.performance_status === 'submitted' ? 'bg-primary-100/50 text-primary-900' :
+                            student.performance_status === 'requested' ? 'bg-amber-100/50 text-amber-700 animate-pulse' :
+                              'bg-gray-100/50 text-gray-500'
                       )}>
                         {student.performance_status || 'NONE'}
                       </span>
@@ -227,10 +296,23 @@ export default function AdminStudents() {
                             className="flex items-center gap-2 px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-xl text-[10px] font-black uppercase hover:bg-emerald-600 hover:text-white transition-all shadow-sm"
                           >
                             <Eye size={12} />
-                            Review
+                            Review Docs
+                          </button>
+                        )}
+                        {student.performance_status === 'submitted' && (
+                          <button
+                            onClick={() => {
+                              setSelectedStudent(student)
+                              setIsPerformanceModalOpen(true)
+                            }}
+                            className="flex items-center gap-2 px-3 py-2 bg-primary-800 text-white border border-primary-900 rounded-xl text-[10px] font-black uppercase hover:bg-primary-900 transition-all shadow-sm"
+                          >
+                            <TrendingUp size={12} />
+                            Review Perf.
                           </button>
                         )}
                         <button
+                          id="tour-perf-req"
                           onClick={() => {
                             setSelectedStudent(student)
                             setIsRequestModalOpen(true)
@@ -240,9 +322,12 @@ export default function AdminStudents() {
                         >
                           Request Perf.
                         </button>
-                        <button className="p-2.5 bg-primary-50 dark:bg-primary-950 text-primary-800 rounded-xl transition-all hover:bg-primary-800 hover:text-white shadow-sm border border-primary-100 dark:border-primary-800">
+                        <Link
+                          href={`/admin/students/${student.id}`}
+                          className="p-2.5 bg-primary-50 dark:bg-primary-950 text-primary-800 rounded-xl transition-all hover:bg-primary-800 hover:text-white shadow-sm border border-primary-100 dark:border-primary-800"
+                        >
                           <ChevronRight size={14} />
-                        </button>
+                        </Link>
                       </div>
                     </td>
                   </motion.tr>
@@ -252,7 +337,7 @@ export default function AdminStudents() {
           </div>
         )}
       </div>
-      
+
       {/* Performance Request Modal */}
       <ConfirmModal
         isOpen={isRequestModalOpen}
@@ -274,6 +359,16 @@ export default function AdminStudents() {
           setReviewFeedback(feedback)
           handleVerifyAction(false)
         }}
+        student={selectedStudent}
+        isLoading={verifying}
+      />
+
+      {/* Performance Review Modal */}
+      <PerformanceReviewModal
+        isOpen={isPerformanceModalOpen}
+        onClose={() => setIsPerformanceModalOpen(false)}
+        onApprove={() => handlePerformanceAction(true)}
+        onReject={() => handlePerformanceAction(false)}
         student={selectedStudent}
         isLoading={verifying}
       />

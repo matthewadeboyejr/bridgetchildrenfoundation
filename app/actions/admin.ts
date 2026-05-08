@@ -21,72 +21,291 @@ async function ensureAdmin() {
   }
 }
 
-export async function acceptStudent(registrationId: string) {
+async function generateRegNo(schoolType: string) {
+  const supabase = createAdminClient()
+  const year = new Date().getFullYear().toString()
+  const prefix = schoolType?.toLowerCase() === 'university' ? 'BFUN' : 'BFSC'
+  
+  let attempts = 0
+  while (attempts < 5) {
+    const randomDigits = Math.floor(1000 + Math.random() * 9000).toString()
+    const regNo = `${prefix}${year}${randomDigits}`
+    
+    // Check uniqueness across existing students
+    const { data } = await supabase
+      .from('student_biodata')
+      .select('reg_no')
+      .eq('reg_no', regNo)
+      .maybeSingle()
+      
+    if (!data) return regNo
+    attempts++
+  }
+  // Fallback if we're extremely unlucky with collisions
+  return `${prefix}${year}${Math.floor(100000 + Math.random() * 900000)}`
+}
+
+export async function approveCandidateToStudent(candidateId: string) {
   await ensureAdmin()
   const supabase = createAdminClient()
 
-  // 1. Get the registration details
-  const { data: registration, error: fetchError } = await supabase
-    .from('quiz_registrations')
+  // 1. Fetch candidate details
+  const { data: candidate, error: fetchError } = await supabase
+    .from('scholarship_candidates')
     .select('*')
-    .eq('id', registrationId)
+    .eq('id', candidateId)
     .single()
 
-  if (fetchError || !registration) {
-    throw new Error('Could not find registration')
+  if (fetchError || !candidate) {
+    throw new Error('Failed to find candidate record')
   }
 
-  // 2. Invite the user to the platform
-  // Using the admission year from the current date
-  const admissionYear = new Date().getFullYear()
-  
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-  
-  const { data: inviteData, error: inviteError } = await supabase.auth.admin.inviteUserByEmail(
-    registration.email,
-    {
-      redirectTo: `${siteUrl}/reset-password`,
-      data: {
-        full_name: registration.full_name,
-        admission_year: admissionYear
-      }
+  if (!candidate.email) {
+    throw new Error('Candidate must have an email address to create an account')
+  }
+
+  // 2. Generate Registration Number
+  const regNo = await generateRegNo(candidate.school_type)
+
+  // 3. Generate cryptographically secure temporary password
+  const array = new Uint8Array(12)
+  crypto.getRandomValues(array)
+  const tempPassword = Buffer.from(array).toString('base64').replace(/[+/=]/g, '') + 'A1!'
+
+  // 4. Create Auth User
+  const { data: authUser, error: authError } = await supabase.auth.admin.createUser({
+    email: candidate.email,
+    password: tempPassword,
+    email_confirm: true,
+    user_metadata: { full_name: candidate.full_name }
+  })
+
+  if (authError) {
+    if (authError.message.includes('already exists')) {
+      throw new Error('An account with this email already exists.')
     }
-  )
-
-  if (inviteError) {
-    throw new Error(`Invitation failed: ${inviteError.message}`)
+    throw new Error(`Failed to create account: ${authError.message}`)
   }
 
-  // 3. Update the registration status
-  const { error: updateError } = await supabase
-    .from('quiz_registrations')
-    .update({ status: 'accepted' })
-    .eq('id', registrationId)
+  const userId = authUser.user.id
+  const currentYear = new Date().getFullYear()
 
-  if (updateError) {
-    throw new Error('Status update failed')
+  // 5. Update/Upsert Profile (Identity/Role)
+  const { error: profileError } = await supabase
+    .from('profiles')
+    .upsert({
+      id: userId,
+      role: 'student',
+      full_name: candidate.full_name,
+      email: candidate.email,
+      admission_year: currentYear,
+      requires_password_reset: true,
+      phone: candidate.phone || candidate.contact_number,
+      school_name: candidate.school_name,
+      school_type: candidate.school_type,
+      current_class: candidate.current_class,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'id' })
+
+  if (profileError) {
+    console.error('Profile upsert error:', profileError)
+    throw new Error(`Failed to initialize student profile: ${profileError.message}`)
   }
 
-  revalidatePath('/admin/applications')
+  // Initialize Biodata (Personal/Guardian)
+  const { error: biodataError } = await supabase
+    .from('student_biodata')
+    .upsert({
+      user_id: userId,
+      reg_no: regNo,
+      dob: candidate.dob || null,
+      home_town: candidate.home_town || null,
+      state: candidate.state || null,
+      lga: candidate.lga || null,
+      contact_address: candidate.permanent_address || null,
+      gender: candidate.gender || null,
+      guardian_name: candidate.parent_guardian_name || null,
+      guardian_phone: candidate.parent_guardian_phone || null,
+      guardian_relationship: candidate.guardian_relationship || null,
+    }, { onConflict: 'user_id' })
+
+  if (biodataError) {
+    console.error('Biodata init error:', biodataError)
+  }
+
+  // 5. Update Candidate Status
+  const { error: statusError } = await supabase
+    .from('scholarship_candidates')
+    .update({ status: 'meets_expectations' })
+    .eq('id', candidateId)
+
+  if (statusError) {
+    throw new Error(`Account created, but failed to update candidate status: ${statusError.message}`)
+  }
+
+  // 6. Send Welcome Email with Password
+  const { sendStatusUpdateEmail } = await import('@/app/actions/email')
+  const emailResult = await sendStatusUpdateEmail(candidate.email, candidate.full_name, 'meets_expectations', tempPassword)
+  
+  if (!emailResult.success) {
+    return { 
+      success: true, 
+      tempPassword,
+      warning: `Account created, but the welcome email failed: ${emailResult.error}.` 
+    }
+  }
+
+  revalidatePath('/admin/candidates')
+  revalidatePath('/admin/students')
+
+  return { success: true, tempPassword }
+}
+
+export async function metExpectations(studentId: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ 
+      performance_status: 'verified',
+      scholarship_status: 'active'
+    })
+    .eq('id', studentId)
+
+  if (error) {
+    throw new Error('Action failed')
+  }
+
+  revalidatePath(`/admin/students/${studentId}`)
   revalidatePath('/admin/students')
   return { success: true }
 }
 
-export async function rejectStudent(registrationId: string) {
+export async function withdrawScholarship(studentId: string) {
   await ensureAdmin()
   const supabase = createAdminClient()
 
-  // Update the registration status to rejected
   const { error } = await supabase
-    .from('quiz_registrations')
-    .update({ status: 'rejected' })
-    .eq('id', registrationId)
+    .from('profiles')
+    .update({ 
+      scholarship_status: 'withdrawn'
+    })
+    .eq('id', studentId)
 
   if (error) {
-    throw new Error('Rejection failed')
+    throw new Error('Action failed')
   }
 
-  revalidatePath('/admin/applications')
+  revalidatePath(`/admin/students/${studentId}`)
+  revalidatePath('/admin/students')
+  return { success: true }
+}
+
+export async function grantGrace(studentId: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ 
+      scholarship_status: 'grace_period'
+    })
+    .eq('id', studentId)
+
+  if (error) {
+    throw new Error('Action failed')
+  }
+
+  revalidatePath(`/admin/students/${studentId}`)
+  revalidatePath('/admin/students')
+  return { success: true }
+}
+
+export async function verifyPerformance(studentId: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ 
+      performance_status: 'verified'
+    })
+    .eq('id', studentId)
+
+  if (error) {
+    throw new Error('Performance verification failed')
+  }
+
+  revalidatePath('/admin/students')
+  revalidatePath('/dashboard/performance')
+  return { success: true }
+}
+
+export async function rejectPerformance(studentId: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ 
+      performance_status: 'requested',
+      is_performance_requested: true
+    })
+    .eq('id', studentId)
+
+  if (error) {
+    throw new Error('Performance rejection failed')
+  }
+
+  revalidatePath('/admin/students')
+  revalidatePath('/dashboard/performance')
+  return { success: true }
+}
+
+export async function updateStipendAmount(studentId: string, amount: number) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ stipend_amount: amount })
+    .eq('id', studentId)
+
+  if (error) throw error
+  revalidatePath(`/admin/students/${studentId}`)
+  return { success: true }
+}
+
+export async function disburseStipend(studentId: string, amount: number, term: string, session: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('stipend_disbursements')
+    .insert({
+      student_id: studentId,
+      amount: amount,
+      term: term,
+      session: session,
+      status: 'disbursed'
+    })
+
+  if (error) throw error
+  
+  // Send Notification Email
+  const { data: student } = await supabase
+    .from('profiles')
+    .select('email, full_name')
+    .eq('id', studentId)
+    .single()
+
+  if (student) {
+    const { sendPaymentNotificationEmail } = await import('@/app/actions/email')
+    await sendPaymentNotificationEmail(student.email, student.full_name, amount, term, session)
+  }
+
+  revalidatePath(`/admin/students/${studentId}`)
   return { success: true }
 }
 
@@ -149,5 +368,87 @@ export async function rejectVerification(studentId: string, feedback: string) {
 
   revalidatePath('/admin/students')
   revalidatePath('/dashboard')
+  return { success: true }
+}
+
+export async function getStudentOnboardingData(email: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { data: candidate, error } = await supabase
+    .from('scholarship_candidates')
+    .select('*')
+    .ilike('email', email)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  if (error) {
+    console.error('Error fetching onboarding data:', error)
+    return null
+  }
+
+  return candidate
+}
+
+export async function updateCandidateStatus(candidateId: string, status: string, feedback?: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('scholarship_candidates')
+    .update({ 
+      status,
+      // We don't have a feedback column yet, but we could add it if needed
+    })
+    .eq('id', candidateId)
+
+  if (error) throw error
+  revalidatePath('/admin/candidates')
+  return { success: true }
+}
+
+export async function inviteCandidate(email: string, fullName: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  // 1. Create candidate record
+  const { data: candidate, error } = await supabase
+    .from('scholarship_candidates')
+    .insert({
+      email,
+      full_name: fullName,
+      status: 'invited'
+    })
+    .select()
+    .single()
+
+  if (error) {
+    if (error.message.includes('unique')) {
+      throw new Error('A candidate with this email already exists.')
+    }
+    throw new Error(`Failed to create candidate: ${error.message}`)
+  }
+
+  // 2. Construct invite link
+  // Dynamically get the host to support localhost and production
+  const { headers } = await import('next/headers')
+  const host = (await headers()).get('host')
+  const protocol = host?.includes('localhost') ? 'http' : 'https'
+  const inviteLink = `${protocol}://${host}/onboard/${candidate.invite_token}`
+
+  // 3. Send email
+  const { sendInviteEmail } = await import('@/app/actions/email')
+  const emailResult = await sendInviteEmail(email, fullName, inviteLink)
+
+  if (!emailResult.success) {
+    // We created the record but email failed
+    return { 
+      success: true, 
+      warning: 'Candidate record created, but invitation email failed to send. Link: ' + inviteLink 
+    }
+  }
+
+  revalidatePath('/admin/candidates')
   return { success: true }
 }

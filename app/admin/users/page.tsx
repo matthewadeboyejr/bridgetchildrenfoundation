@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Users, 
-  Search, 
-  UserPlus, 
-  Mail, 
-  Shield, 
-  Loader2, 
+import {
+  Users,
+  Search,
+  UserPlus,
+  Mail,
+  Shield,
+  Loader2,
   X,
   CheckCircle2,
   AlertCircle,
@@ -20,6 +20,9 @@ import { createClient } from '@/utils/supabase/client'
 import { inviteUser } from '@/app/actions/user-management'
 import { cn } from '@/lib/utils'
 
+import OnboardingTour from '@/components/shared/OnboardingTour'
+import { fullMasterTour } from '@/constants/platformTours'
+
 export default function AdminUsers() {
   const [users, setUsers] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
@@ -28,7 +31,7 @@ export default function AdminUsers() {
   const [inviting, setInviting] = useState(false)
   const [inviteError, setInviteError] = useState<string | null>(null)
   const [inviteSuccess, setInviteSuccess] = useState(false)
-  
+
   const supabase = createClient()
 
   useEffect(() => {
@@ -41,7 +44,7 @@ export default function AdminUsers() {
       .from('profiles')
       .select('*')
       .order('created_at', { ascending: false })
-    
+
     if (data) setUsers(data)
     setLoading(false)
   }
@@ -51,10 +54,10 @@ export default function AdminUsers() {
     setInviting(true)
     setInviteError(null)
     setInviteSuccess(false)
-    
+
     const formData = new FormData(e.currentTarget)
     const result = await inviteUser(formData)
-    
+
     if (result.error) {
       setInviteError(result.error)
     } else {
@@ -68,19 +71,21 @@ export default function AdminUsers() {
     setInviting(false)
   }
 
-  const filtered = users.filter(u => 
+  const filtered = users.filter(u =>
     u.full_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     u.email?.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
   return (
     <div className="space-y-8">
+      <OnboardingTour steps={fullMasterTour} tourKey="admin-tour" />
+
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-bold text-primary-900 dark:text-white mb-2 uppercase tracking-tighter">User Management</h1>
           <p className="text-primary-700/60 dark:text-primary-300/60 font-medium italic">Control administrative access and institutional roles across the platform.</p>
         </div>
-        <button 
+        <button
           onClick={() => setIsInviteModalOpen(true)}
           className="flex items-center gap-2 px-6 py-3 bg-primary-800 text-white rounded-xl font-bold shadow-lg shadow-primary-900/10 hover:bg-primary-900 transition-all border border-primary-700"
         >
@@ -100,7 +105,7 @@ export default function AdminUsers() {
         />
       </div>
 
-      <div className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm min-h-[400px]">
+      <div id="tour-users-list" className="bg-white dark:bg-primary-900/20 rounded-[2.5rem] border border-primary-100 dark:border-primary-800 overflow-hidden shadow-sm min-h-[400px]">
         {loading ? (
           <div className="flex flex-col items-center justify-center p-20 gap-4">
             <Loader2 size={40} className="text-primary-500 animate-spin" />
@@ -138,7 +143,7 @@ export default function AdminUsers() {
                       </div>
                     </td>
                     <td className="px-8 py-6">
-                       <span className={cn(
+                      <span className={cn(
                         "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border",
                         user.role === 'admin' ? "bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/30" : "bg-primary-50 text-primary-600 border-primary-100 dark:bg-primary-950/30"
                       )}>
@@ -147,7 +152,7 @@ export default function AdminUsers() {
                       </span>
                     </td>
                     <td className="px-8 py-6 text-xs text-primary-700/50 dark:text-primary-300/50 font-bold uppercase tracking-widest italic">
-                       Active
+                      Active
                     </td>
                     <td className="px-8 py-6 text-right">
                       <button className="p-2 text-primary-300 hover:text-primary-800 transition-colors">
@@ -173,7 +178,7 @@ export default function AdminUsers() {
               onClick={() => !inviting && setIsInviteModalOpen(false)}
               className="absolute inset-0 bg-primary-950/40 backdrop-blur-md"
             />
-            
+
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}

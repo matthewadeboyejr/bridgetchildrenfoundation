@@ -15,69 +15,76 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll()
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            const { maxAge, expires, ...sessionOptions } = options
+          cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
-          })
+          )
           supabaseResponse = NextResponse.next({
             request,
           })
-          cookiesToSet.forEach(({ name, value, options }) => {
-            const { maxAge, expires, ...sessionOptions } = options
-            supabaseResponse.cookies.set(name, value, sessionOptions)
-          })
+          cookiesToSet.forEach(({ name, value, options }) =>
+            supabaseResponse.cookies.set(name, value, options)
+          )
         },
       },
     }
   )
 
-  // IMPORTANT: Avoid writing any logic between createServerClient and
-  // getUser(). A simple mistake can make it very hard to debug issues with sessions being lost.
+  // IMPORTANT: Do not write any logic between createServerClient and getUser().
+  const { data: { user } } = await supabase.auth.getUser()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // Public routes that don't require auth
+  const publicPaths = ['/login', '/auth', '/about', '/apply', '/onboard', '/reset-password', '/', '/onboard/']
+  const isPublicPath = publicPaths.some(p => {
+    if (p === '/') return request.nextUrl.pathname === '/'
+    return request.nextUrl.pathname.startsWith(p)
+  })
 
-  if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/login') &&
-    !request.nextUrl.pathname.startsWith('/auth') &&
-    !request.nextUrl.pathname.startsWith('/about') &&
-    !request.nextUrl.pathname.startsWith('/apply') &&
-    !request.nextUrl.pathname.startsWith('/reset-password') &&
-    request.nextUrl.pathname !== '/'
-  ) {
-    // no user, potentially respond by redirecting the user to the login page
+  if (!user && !isPublicPath) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
-    return NextResponse.redirect(url)
+    const redirectResponse = NextResponse.redirect(url)
+    // Copy ALL cookies from supabaseResponse to preserve session tokens
+    supabaseResponse.cookies.getAll().forEach(cookie => {
+      redirectResponse.cookies.set(cookie.name, cookie.value, { path: '/' })
+    })
+    return redirectResponse
   }
 
-  // 1. Role-Based Access Control (RBAC) for Admin routes
-  if (user && request.nextUrl.pathname.startsWith('/admin')) {
+  // RBAC checks — always enforce for all authenticated requests
+  if (user) {
     const { data: profile } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, requires_password_reset')
       .eq('id', user.id)
       .single()
 
-    if (profile?.role !== 'admin') {
+    // Force Password Reset
+    if (
+      profile?.requires_password_reset &&
+      !request.nextUrl.pathname.startsWith('/reset-password') &&
+      !request.nextUrl.pathname.startsWith('/auth')
+    ) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/reset-password'
+      const redirectResponse = NextResponse.redirect(url)
+      supabaseResponse.cookies.getAll().forEach(cookie => {
+        redirectResponse.cookies.set(cookie.name, cookie.value, { path: '/' })
+      })
+      return redirectResponse
+    }
+
+    // Block non-admins from all admin routes (GET and POST)
+    if (request.nextUrl.pathname.startsWith('/admin') && profile?.role !== 'admin') {
       const url = request.nextUrl.clone()
       url.pathname = '/dashboard'
-      return NextResponse.redirect(url)
+      const redirectResponse = NextResponse.redirect(url)
+      supabaseResponse.cookies.getAll().forEach(cookie => {
+        redirectResponse.cookies.set(cookie.name, cookie.value, { path: '/' })
+      })
+      return redirectResponse
     }
   }
 
-  // IMPORTANT: You *must* return the supabaseResponse object as it is. If you're creating a
-  // new response object with NextResponse.next() make sure to:
-  // 1. Pass the request in it, like so:
-  //    const myNewResponse = NextResponse.next({ request })
-  // 2. Copy over the cookies, like so:
-  //    myNewResponse.cookies.setAll(supabaseResponse.cookies.getAll())
-  // 3. Change the myNewResponse object to fit your needs, but avoid changing
-  //    the cookies!
-  // 4. Finally: return myNewResponse
-  // If not, you may be unintentionally resetting the cookie used for session handling.
-
+  // IMPORTANT: Always return supabaseResponse to preserve session cookies
   return supabaseResponse
 }

@@ -13,7 +13,9 @@ import {
   LogOut,
   Bell,
   Search,
-  Shield
+  Shield,
+  Send,
+  ClipboardList
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/utils/supabase/client'
@@ -21,10 +23,12 @@ import { useRouter } from 'next/navigation'
 
 const adminNavItems = [
   { name: 'Dashboard', href: '/admin', icon: BarChart3 },
-  { name: 'Applications', href: '/admin/applications', icon: FileCheck },
+  { name: 'Candidates', href: '/admin/candidates', icon: FileCheck },
   { name: 'Students', href: '/admin/students', icon: Users },
+  { name: 'Requests', href: '/admin/requests', icon: ClipboardList },
   { name: 'Users', href: '/admin/users', icon: Shield },
-  { name: 'Scholarships', href: '/admin/scholarships', icon: GraduationCap },
+  //{ name: 'Scholarships', href: '/admin/scholarships', icon: GraduationCap },
+  { name: 'Broadcast', href: '/admin/broadcast', icon: Send },
   { name: 'Settings', href: '/admin/settings', icon: Settings },
 ]
 
