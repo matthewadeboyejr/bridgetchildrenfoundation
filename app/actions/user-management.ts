@@ -3,6 +3,7 @@
 import { createAdminClient } from '@/utils/supabase/admin'
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { sendAdminInvitationEmail } from './email'
 
 async function ensureAdmin() {
   const supabase = await createClient()
@@ -25,42 +26,43 @@ export async function inviteUser(formData: FormData) {
 
   const supabaseAdmin = createAdminClient()
 
-  // 1. Invite the user
-  const { data: authData, error: authError } = await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
-    data: { full_name: fullName },
-    redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/login`
+  // 1. Generate a temporary password
+  const tempPassword = Math.random().toString(36).slice(-10) + 'A1!'
+
+  // 2. Create the user directly (this avoids sending the default Supabase invite email)
+  const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+    email,
+    password: tempPassword,
+    email_confirm: true, // Auto-confirm so they can just log in
+    user_metadata: { full_name: fullName }
   })
 
   if (authError) {
     return { error: authError.message }
   }
 
-  // 2. Pre-provision the profile with the correct role
-  // Supabase Auth usually creates the profile via a trigger, but we want to ensure the role is set correctly immediately
+  // 3. Provision the profile and force password reset
   if (authData.user) {
     const { error: profileError } = await supabaseAdmin
       .from('profiles')
-      .update({ 
-        full_name: fullName, 
+      .upsert({
+        id: authData.user.id,
+        email: email,
+        full_name: fullName,
         role: role,
-        // If it's a student, we might want to set verification_status to 'none'
+        requires_password_reset: true, // Force reset on login
         verification_status: role === 'student' ? 'none' : null
       })
-      .eq('id', authData.user.id)
 
     if (profileError) {
-       // If update fails (maybe profile hasn't been created yet by trigger), we can try to upsert
-       const { error: upsertError } = await supabaseAdmin
-         .from('profiles')
-         .upsert({
-           id: authData.user.id,
-           email: email,
-           full_name: fullName,
-           role: role,
-           verification_status: role === 'student' ? 'none' : null
-         })
-       
-       if (upsertError) return { error: 'User invited but profile role setup failed: ' + upsertError.message }
+       return { error: 'User created but profile setup failed: ' + profileError.message }
+    }
+
+    // 4. Send the branded invitation email via Brevo
+    const emailResult = await sendAdminInvitationEmail(email, fullName, tempPassword, role)
+    
+    if (!emailResult.success) {
+      return { error: 'User created but invitation email failed: ' + emailResult.error }
     }
   }
 

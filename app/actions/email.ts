@@ -283,3 +283,86 @@ export async function sendBroadcastEmail(recipients: {email: string, name: strin
     return { success: response.ok };
   } catch (error) { return { success: false }; }
 }
+export async function sendAdminInvitationEmail(recipientEmail: string, recipientName: string, tempPassword: string, role: string) {
+  try {
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) return { success: false, error: "BREVO_API_KEY missing" };
+
+    const roleName = role === 'admin' ? 'Administrator' : role === 'staff' ? 'Foundation Staff' : 'Student / Scholar';
+    const loginUrl = `${getBaseUrl()}/login`;
+
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'api-key': apiKey
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "Bridget Children Foundation",
+          email: "hello@bridgetchildrenfoundation.org"
+        },
+        to: [
+          {
+            email: recipientEmail,
+            name: recipientName
+          }
+        ],
+        subject: `Invitation to join Bridget Foundation as ${roleName}`,
+        htmlContent: `
+          <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; color: #1e293b; line-height: 1.6; background-color: #ffffff;">
+            <div style="text-align: center; margin-bottom: 40px;">
+              <div style="display: inline-block; padding: 12px; background-color: #f1f5f9; border-radius: 16px; margin-bottom: 16px;">
+                <img src="https://bridgetchildrenfoundation.org/logo.png" alt="Bridget Foundation" style="width: 48px; height: 48px; display: block;" onerror="this.style.display='none'">
+              </div>
+              <h2 style="color: #0f172a; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; text-transform: uppercase; font-style: italic;">Bridget Foundation</h2>
+              <p style="color: #64748b; margin: 4px 0 0 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Secure Platform Access</p>
+            </div>
+            
+            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 24px; padding: 32px; margin-bottom: 32px;">
+              <p style="margin-top: 0; font-size: 16px;">Hello <strong>${recipientName}</strong>,</p>
+              
+              <p style="font-size: 15px; color: #475569;">You have been officially invited to join the <strong>Bridget Children Foundation</strong> as a <strong>${roleName}</strong>. Your account has been pre-provisioned and is ready for use.</p>
+              
+              <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin: 24px 0;">
+                <h3 style="margin-top: 0; color: #0f172a; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; pb: 8px;">Access Credentials</h3>
+                <p style="margin: 8px 0; font-size: 14px; color: #64748b;">Email Identifier:</p>
+                <p style="margin: 0 0 16px 0; font-family: monospace; font-size: 15px; color: #0f172a; font-weight: 600;">${recipientEmail}</p>
+                
+                <p style="margin: 8px 0; font-size: 14px; color: #64748b;">Temporary Password:</p>
+                <p style="margin: 0; font-family: monospace; font-size: 18px; color: #1e3a8a; font-weight: 800; letter-spacing: 0.05em;">${tempPassword}</p>
+              </div>
+              
+              <div style="background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 16px; border-radius: 4px; margin: 24px 0;">
+                <p style="margin: 0; color: #92400e; font-size: 13px; font-weight: 600;"><strong>Security Note:</strong> You will be required to update this temporary password immediately upon your first login to secure your account.</p>
+              </div>
+              
+              <div style="text-align: center; margin-top: 32px;">
+                <a href="${loginUrl}" style="background-color: #1e3a8a; color: #ffffff; padding: 16px 32px; text-decoration: none; border-radius: 14px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.2);">Initialize Access</a>
+              </div>
+            </div>
+            
+            <p style="font-size: 13px; color: #94a3b8; text-align: center;">If you didn't expect this invitation, please ignore this email or contact support.</p>
+            
+            <div style="margin-top: 40px; border-top: 1px solid #f1f5f9; padding-top: 24px; text-align: center;">
+              <p style="font-size: 12px; color: #64748b; margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">&copy; 2024 Bridget Children Foundation</p>
+              <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0 0;">Empowering the next generation through education.</p>
+            </div>
+          </div>
+        `
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error("Brevo API Error:", errorData);
+      return { success: false, error: errorData.message || "Failed to send email." };
+    }
+
+    return { success: true };
+  } catch (error: any) {
+    console.error("Invitation Email Error:", error);
+    return { success: false, error: error.message };
+  }
+}
