@@ -7,15 +7,15 @@ import { revalidatePath } from 'next/cache'
 async function ensureAdmin() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  
+
   if (!user) throw new Error('Unauthorized')
-  
+
   const { data: profile } = await supabase
     .from('profiles')
     .select('role')
     .eq('id', user.id)
     .single()
-    
+
   if (profile?.role !== 'admin') {
     throw new Error('Permission denied: Administrator role required')
   }
@@ -25,19 +25,19 @@ async function generateRegNo(schoolType: string) {
   const supabase = createAdminClient()
   const year = new Date().getFullYear().toString()
   const prefix = schoolType?.toLowerCase() === 'university' ? 'BFUN' : 'BFSC'
-  
+
   let attempts = 0
   while (attempts < 5) {
     const randomDigits = Math.floor(1000 + Math.random() * 9000).toString()
     const regNo = `${prefix}${year}${randomDigits}`
-    
+
     // Check uniqueness across existing students
     const { data } = await supabase
       .from('student_biodata')
       .select('reg_no')
       .eq('reg_no', regNo)
       .maybeSingle()
-      
+
     if (!data) return regNo
     attempts++
   }
@@ -127,6 +127,8 @@ export async function approveCandidateToStudent(candidateId: string) {
       guardian_name: candidate.parent_guardian_name || null,
       guardian_phone: candidate.parent_guardian_phone || null,
       guardian_relationship: candidate.guardian_relationship || null,
+      school_address: candidate.school_address || null,
+      school_contact_number: candidate.school_contact_number || null,
     }, { onConflict: 'user_id' })
 
   if (biodataError) {
@@ -146,12 +148,12 @@ export async function approveCandidateToStudent(candidateId: string) {
   // 6. Send Welcome Email with Password
   const { sendStatusUpdateEmail } = await import('@/app/actions/email')
   const emailResult = await sendStatusUpdateEmail(candidate.email, candidate.full_name, 'meets_expectations', tempPassword)
-  
+
   if (!emailResult.success) {
-    return { 
-      success: true, 
+    return {
+      success: true,
       tempPassword,
-      warning: `Account created, but the welcome email failed: ${emailResult.error}.` 
+      warning: `Account created, but the welcome email failed: ${emailResult.error}.`
     }
   }
 
@@ -164,61 +166,125 @@ export async function approveCandidateToStudent(candidateId: string) {
 export async function metExpectations(studentId: string) {
   await ensureAdmin()
   const supabase = createAdminClient()
+  console.log('metExpectations called for:', studentId)
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       performance_status: 'verified',
       scholarship_status: 'active'
     })
     .eq('id', studentId)
+    .select()
 
   if (error) {
-    throw new Error('Action failed')
+    console.error('metExpectations error:', error)
+    throw new Error(`Action failed: ${error.message}`)
   }
 
+  console.log('metExpectations success:', data)
   revalidatePath(`/admin/students/${studentId}`)
   revalidatePath('/admin/students')
-  return { success: true }
+  return { success: true, data }
 }
 
 export async function withdrawScholarship(studentId: string) {
   await ensureAdmin()
   const supabase = createAdminClient()
+  console.log('withdrawScholarship called for:', studentId)
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       scholarship_status: 'withdrawn'
     })
     .eq('id', studentId)
+    .select()
 
   if (error) {
-    throw new Error('Action failed')
+    console.error('withdrawScholarship error:', error)
+    throw new Error(`Action failed: ${error.message}`)
   }
 
+  console.log('withdrawScholarship success:', data)
   revalidatePath(`/admin/students/${studentId}`)
   revalidatePath('/admin/students')
-  return { success: true }
+  return { success: true, data }
 }
 
 export async function grantGrace(studentId: string) {
   await ensureAdmin()
   const supabase = createAdminClient()
+  console.log('grantGrace called for:', studentId)
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       scholarship_status: 'grace_period'
     })
     .eq('id', studentId)
+    .select()
 
   if (error) {
-    throw new Error('Action failed')
+    console.error('grantGrace error:', error)
+    throw new Error(`Action failed: ${error.message}`)
   }
 
+  console.log('grantGrace success:', data)
   revalidatePath(`/admin/students/${studentId}`)
   revalidatePath('/admin/students')
+  return { success: true, data }
+}
+
+export async function verifyAcademicRecord(recordId: string, studentId: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  // 1. Verify the specific record
+  const { error: recordError } = await supabase
+    .from('performance_records')
+    .update({ status: 'verified' })
+    .eq('id', recordId)
+
+  if (recordError) throw new Error('Failed to verify record')
+
+  // 2. Update overall profile status to 'verified'
+  await supabase
+    .from('profiles')
+    .update({
+      performance_status: 'verified',
+      is_performance_requested: false
+    })
+    .eq('id', studentId)
+
+  revalidatePath(`/admin/students/${studentId}`)
+  revalidatePath('/dashboard/performance')
+  return { success: true }
+}
+
+export async function rejectAcademicRecord(recordId: string, studentId: string, feedback?: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  // 1. Reject the specific record
+  const { error: recordError } = await supabase
+    .from('performance_records')
+    .update({ status: 'rejected' })
+    .eq('id', recordId)
+
+  if (recordError) throw new Error('Failed to reject record')
+
+  // 2. Re-request performance in profile
+  await supabase
+    .from('profiles')
+    .update({
+      performance_status: 'requested',
+      is_performance_requested: true
+    })
+    .eq('id', studentId)
+
+  revalidatePath(`/admin/students/${studentId}`)
+  revalidatePath('/dashboard/performance')
   return { success: true }
 }
 
@@ -228,17 +294,11 @@ export async function verifyPerformance(studentId: string) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ 
-      performance_status: 'verified'
-    })
+    .update({ performance_status: 'verified' })
     .eq('id', studentId)
 
-  if (error) {
-    throw new Error('Performance verification failed')
-  }
-
+  if (error) throw new Error('Verification failed')
   revalidatePath('/admin/students')
-  revalidatePath('/dashboard/performance')
   return { success: true }
 }
 
@@ -248,18 +308,14 @@ export async function rejectPerformance(studentId: string) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       performance_status: 'requested',
       is_performance_requested: true
     })
     .eq('id', studentId)
 
-  if (error) {
-    throw new Error('Performance rejection failed')
-  }
-
+  if (error) throw new Error('Rejection failed')
   revalidatePath('/admin/students')
-  revalidatePath('/dashboard/performance')
   return { success: true }
 }
 
@@ -292,7 +348,7 @@ export async function disburseStipend(studentId: string, amount: number, term: s
     })
 
   if (error) throw error
-  
+
   // Send Notification Email
   const { data: student } = await supabase
     .from('profiles')
@@ -315,7 +371,7 @@ export async function requestStudentPerformance(studentId: string) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       is_performance_requested: true,
       performance_status: 'requested'
     })
@@ -335,7 +391,7 @@ export async function verifyStudent(studentId: string) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       verification_status: 'verified',
       verification_feedback: null
     })
@@ -356,7 +412,7 @@ export async function rejectVerification(studentId: string, feedback: string) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ 
+    .update({
       verification_status: 'rejected',
       verification_feedback: feedback
     })
@@ -391,13 +447,36 @@ export async function getStudentOnboardingData(email: string) {
   return candidate
 }
 
+export async function getStudentSelfOnboardingData() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Unauthorized')
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('email')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile?.email) return null
+
+  const adminSupabase = createAdminClient()
+  const { data: candidate } = await adminSupabase
+    .from('scholarship_candidates')
+    .select('*')
+    .ilike('email', profile.email)
+    .maybeSingle()
+
+  return candidate
+}
+
 export async function updateCandidateStatus(candidateId: string, status: string, feedback?: string) {
   await ensureAdmin()
   const supabase = createAdminClient()
 
   const { error } = await supabase
     .from('scholarship_candidates')
-    .update({ 
+    .update({
       status,
       // We don't have a feedback column yet, but we could add it if needed
     })
@@ -443,9 +522,9 @@ export async function inviteCandidate(email: string, fullName: string) {
 
   if (!emailResult.success) {
     // We created the record but email failed
-    return { 
-      success: true, 
-      warning: 'Candidate record created, but invitation email failed to send. Link: ' + inviteLink 
+    return {
+      success: true,
+      warning: 'Candidate record created, but invitation email failed to send. Link: ' + inviteLink
     }
   }
 

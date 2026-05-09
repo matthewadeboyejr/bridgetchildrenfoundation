@@ -32,14 +32,17 @@ import {
 import { createClient } from '@/utils/supabase/client'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
-import { 
-  updateStipendAmount, 
-  disburseStipend, 
+import {
+  updateStipendAmount,
+  disburseStipend,
   getStudentOnboardingData,
   metExpectations,
   withdrawScholarship,
-  grantGrace
+  grantGrace,
+  verifyAcademicRecord,
+  rejectAcademicRecord
 } from '@/app/actions/admin'
+import ConfirmModal from '@/components/ui/ConfirmModal'
 
 export default function StudentProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
@@ -50,6 +53,21 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
   const [disbursements, setDisbursements] = useState<any[]>([])
   const [isSaving, setIsSaving] = useState(false)
   const [actionMessage, setActionMessage] = useState({ type: '', text: '' })
+
+  // Confirmation Modal State
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    onConfirm: () => void;
+    type: 'info' | 'danger' | 'success';
+  }>({
+    isOpen: false,
+    title: '',
+    description: '',
+    onConfirm: () => {},
+    type: 'info'
+  })
 
   // Disbursement Form
   const [showDisburseModal, setShowDisburseModal] = useState(false)
@@ -89,10 +107,19 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
           school_name: mergedStudent.school_name || candidate.school_name,
           school_type: mergedStudent.school_type || candidate.school_type,
           current_class: mergedStudent.current_class || candidate.current_class,
-          phone: mergedStudent.phone || candidate.phone,
-          permanent_address: mergedStudent.contact_address || candidate.permanent_address,
+          school_address: mergedStudent.school_address || candidate.school_address,
+          school_contact_number: mergedStudent.school_contact_number || candidate.school_contact_number,
+          phone: mergedStudent.phone || candidate.phone || candidate.contact_number,
+          contact_address: mergedStudent.contact_address || candidate.permanent_address,
           guardian_name: mergedStudent.guardian_name || candidate.parent_guardian_name,
           guardian_phone: mergedStudent.guardian_phone || candidate.parent_guardian_phone,
+          guardian_relationship: mergedStudent.guardian_relationship || candidate.guardian_relationship,
+          dob: mergedStudent.dob || candidate.dob,
+          gender: mergedStudent.gender || candidate.gender,
+          home_town: mergedStudent.home_town || candidate.home_town,
+          state: mergedStudent.state || candidate.state,
+          lga: mergedStudent.lga || candidate.lga,
+          reg_no: mergedStudent.reg_no || candidate.reg_no,
           admission_letter_url: candidate.documents_url?.find((u: string) => u.includes('admission')),
           student_id_url: candidate.documents_url?.find((u: string) => u.includes('id_card')),
           candidate_docs: candidate.documents_url
@@ -122,16 +149,18 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
   }
 
   const handleStatusAction = async (action: 'met' | 'withdraw' | 'grace') => {
+    console.log('handleStatusAction called with:', action, 'for ID:', id)
     setIsSaving(true)
     try {
       if (action === 'met') await metExpectations(id)
       if (action === 'withdraw') await withdrawScholarship(id)
       if (action === 'grace') await grantGrace(id)
-      
+
       setActionMessage({ type: 'success', text: `Scholarship status updated successfully!` })
       await fetchStudentData()
-    } catch (err) {
-      setActionMessage({ type: 'error', text: 'Action failed. Please try again.' })
+    } catch (err: any) {
+      console.error('Status action failed:', err)
+      setActionMessage({ type: 'error', text: `Action failed: ${err.message || 'Unknown error'}` })
     }
     setIsSaving(false)
     setTimeout(() => setActionMessage({ type: '', text: '' }), 3000)
@@ -184,8 +213,8 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
               <span className={cn(
                 "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border",
                 student.scholarship_status === 'active' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
-                student.scholarship_status === 'withdrawn' ? "bg-red-50 text-red-600 border-red-100" :
-                "bg-amber-50 text-amber-600 border-amber-100"
+                  student.scholarship_status === 'withdrawn' ? "bg-red-50 text-red-600 border-red-100" :
+                    "bg-amber-50 text-amber-600 border-amber-100"
               )}>
                 {student.scholarship_status || 'Active'}
               </span>
@@ -198,27 +227,60 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
 
         {/* Global Actions */}
         <div className="flex items-center gap-3">
-          <button 
-            onClick={() => handleStatusAction('met')}
-            disabled={isSaving}
-            className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-900/20 transition-all flex items-center gap-2"
-          >
-            <ShieldCheck size={16} /> Met Expectations
-          </button>
-          <button 
-            onClick={() => handleStatusAction('grace')}
-            disabled={isSaving}
-            className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-900/20 transition-all flex items-center gap-2"
-          >
-            <Clock size={16} /> Grant Grace
-          </button>
-          <button 
-            onClick={() => handleStatusAction('withdraw')}
-            disabled={isSaving}
-            className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-red-900/20 transition-all flex items-center gap-2"
-          >
-            <XCircle size={16} /> Withdraw
-          </button>
+            <button
+              onClick={() => {
+                setConfirmModal({
+                  isOpen: true,
+                  title: 'Met Expectations',
+                  description: `Are you sure you want to mark ${student.full_name}'s performance as verified and set their status to active?`,
+                  type: 'success',
+                  onConfirm: () => {
+                    handleStatusAction('met')
+                    setConfirmModal(prev => ({ ...prev, isOpen: false }))
+                  }
+                })
+              }}
+              disabled={isSaving}
+              className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-900/20 transition-all flex items-center gap-2"
+            >
+              <ShieldCheck size={16} /> Met Expectations
+            </button>
+            <button
+              onClick={() => {
+                setConfirmModal({
+                  isOpen: true,
+                  title: 'Grant Grace Period',
+                  description: `Are you sure you want to grant a grace period to ${student.full_name}?`,
+                  type: 'info',
+                  onConfirm: () => {
+                    handleStatusAction('grace')
+                    setConfirmModal(prev => ({ ...prev, isOpen: false }))
+                  }
+                })
+              }}
+              disabled={isSaving}
+              className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-900/20 transition-all flex items-center gap-2"
+            >
+              <Clock size={16} /> Grant Grace
+            </button>
+            <button
+              onClick={() => {
+                setConfirmModal({
+                  isOpen: true,
+                  title: 'Withdraw Scholarship',
+                  description: `Are you sure you want to withdraw the scholarship for ${student.full_name}? This action is serious.`,
+                  type: 'danger',
+                  onConfirm: () => {
+                    handleStatusAction('withdraw')
+                    setConfirmModal(prev => ({ ...prev, isOpen: false }))
+                  }
+                })
+              }}
+              disabled={isSaving}
+              className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-red-900/20 transition-all flex items-center gap-2"
+            >
+              <XCircle size={16} /> Withdraw
+            </button>
         </div>
       </div>
 
@@ -317,52 +379,104 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
         )}
 
         {activeTab === 'biodata' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Personal Details */}
-            <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10 space-y-8">
-              <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
-                <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
-                  <User size={24} />
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Personal Details */}
+              <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10 space-y-8 shadow-sm">
+                <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
+                    <User size={24} />
+                  </div>
+                  <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Personal Information</h3>
                 </div>
-                <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Personal Background</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-8">
-                <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Reg No</p>
-                  <p className="text-sm font-bold text-primary-900  uppercase">{student.reg_no || 'N/A'}</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Date of Birth</p>
-                  <p className="text-sm font-bold text-primary-900 ">{student.dob || 'N/A'}</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Gender</p>
-                  <p className="text-sm font-bold text-primary-900 ">{student.gender || 'N/A'}</p>
-                </div>
+                <div className="grid grid-cols-2 gap-8">
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Reg No</p>
+                    <p className="text-sm font-bold text-primary-900  uppercase tracking-tight">{student.reg_no || 'N/A'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Date of Birth</p>
+                    <p className="text-sm font-bold text-primary-900 ">{student.dob || 'N/A'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Gender</p>
+                    <p className="text-sm font-bold text-primary-900 ">{student.gender || 'N/A'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Home Town</p>
+                    <p className="text-sm font-bold text-primary-900 ">{student.home_town || 'N/A'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">State of Origin</p>
+                    <p className="text-sm font-bold text-primary-900 ">{student.state || 'N/A'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">LGA / City</p>
+                    <p className="text-sm font-bold text-primary-900 ">{student.lga || 'N/A'}</p>
+                  </div>
 
-                <div className="md:col-span-2 space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Home Address</p>
-                  <p className="text-sm font-bold text-primary-900 ">{student.contact_address || 'N/A'}</p>
+                  <div className="md:col-span-2 space-y-1 pt-4 border-t border-primary-50">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Residential Address</p>
+                    <p className="text-sm font-bold text-primary-900  leading-relaxed">{student.contact_address || 'N/A'}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Guardian */}
+              <div className="space-y-8">
+                <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10 space-y-8 shadow-sm">
+                  <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-50  flex items-center justify-center text-amber-600 shadow-sm">
+                      <Users size={24} />
+                    </div>
+                    <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Guardian Details</h3>
+                  </div>
+                  <div className="space-y-6">
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Guardian Name</p>
+                      <p className="text-sm font-bold text-primary-900 ">{student.guardian_name || 'N/A'}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Phone Number</p>
+                      <p className="text-sm font-bold text-primary-900 ">{student.guardian_phone || 'N/A'}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Relationship</p>
+                      <p className="text-sm font-bold text-primary-900 ">{student.guardian_relationship || 'Parent/Guardian'}</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Guardian */}
-            <div className="space-y-8">
-
-              <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-8 space-y-6">
-                <div className="flex items-center gap-4">
-                  <Users className="text-amber-500" size={20} />
-                  <h4 className="text-sm font-black uppercase tracking-widest text-primary-900 ">Guardian Contact</h4>
+            {/* Educational Background */}
+            <div className="bg-white  border border-primary-100  rounded-[2.5rem] p-10 space-y-8 shadow-sm">
+              <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+                <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
+                  <GraduationCap size={24} />
                 </div>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-primary-400 italic">{student.guardian_name || 'N/A'}</p>
-                    <p className="text-xs font-bold text-primary-800">{student.guardian_phone || 'N/A'}</p>
-                  </div>
-                  <p className="text-[10px] text-primary-700/50 font-bold uppercase tracking-tight leading-relaxed">
-                    Relationship: {student.guardian_relationship || 'Parent/Guardian'}
-                  </p>
+                <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Educational Background</h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Institution Name</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.school_name || 'N/A'}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Institution Type</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.school_type || 'N/A'}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Current Level / Class</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.current_class || 'N/A'}</p>
+                </div>
+                <div className="md:col-span-2 space-y-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">School Address</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.school_address || 'N/A'}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">School Contact</p>
+                  <p className="text-sm font-bold text-primary-900 ">{student.school_contact_number || 'N/A'}</p>
                 </div>
               </div>
             </div>
@@ -407,7 +521,57 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
                             <Eye size={14} /> View Result
                           </a>
                         )}
-                        <span className="px-4 py-2 bg-primary-800 text-white rounded-xl text-[9px] font-black uppercase tracking-widest shadow-lg shadow-primary-900/20">Verified</span>
+                        {record.status === 'pending' ? (
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => {
+                                setConfirmModal({
+                                  isOpen: true,
+                                  title: 'Approve Academic Record',
+                                  description: `Approve this record for ${record.term} ${record.session}?`,
+                                  type: 'success',
+                                  onConfirm: async () => {
+                                    setIsSaving(true)
+                                    await verifyAcademicRecord(record.id, student.id)
+                                    await fetchStudentData()
+                                    setIsSaving(false)
+                                    setConfirmModal(prev => ({ ...prev, isOpen: false }))
+                                  }
+                                })
+                              }}
+                              className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-[9px] font-black uppercase tracking-widest shadow-lg shadow-emerald-900/20 hover:bg-emerald-700 transition-all"
+                            >
+                              Approve
+                            </button>
+                            <button
+                              onClick={() => {
+                                setConfirmModal({
+                                  isOpen: true,
+                                  title: 'Reject Academic Record',
+                                  description: `Reject this record and request re-submission?`,
+                                  type: 'danger',
+                                  onConfirm: async () => {
+                                    setIsSaving(true)
+                                    await rejectAcademicRecord(record.id, student.id)
+                                    await fetchStudentData()
+                                    setIsSaving(false)
+                                    setConfirmModal(prev => ({ ...prev, isOpen: false }))
+                                  }
+                                })
+                              }}
+                              className="px-4 py-2 bg-red-600 text-white rounded-xl text-[9px] font-black uppercase tracking-widest shadow-lg shadow-red-900/20 hover:bg-red-700 transition-all"
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        ) : (
+                          <span className={cn(
+                            "px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-sm",
+                            record.status === 'verified' ? "bg-primary-800 text-white" : "bg-red-100 text-red-700"
+                          )}>
+                            {record.status === 'verified' ? 'Verified' : 'Rejected'}
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -530,6 +694,15 @@ export default function StudentProfilePage({ params }: { params: Promise<{ id: s
           </motion.div>
         </div>
       )}
+      <ConfirmModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal(prev => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        type={confirmModal.type}
+        isLoading={isSaving}
+      />
     </div>
   )
 }

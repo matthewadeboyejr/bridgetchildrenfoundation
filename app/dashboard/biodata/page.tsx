@@ -13,11 +13,13 @@ import {
   Map,
   Users,
   Info,
-  ShieldCheck
+  ShieldCheck,
+  GraduationCap
 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
 import { cn } from '@/lib/utils'
 import ChangeRequestModal from '@/components/dashboard/ChangeRequestModal'
+import { getStudentSelfOnboardingData } from '@/app/actions/admin'
 import OnboardingTour from '@/components/shared/OnboardingTour'
 import { studentMasterTour } from '@/constants/platformTours'
 
@@ -45,9 +47,26 @@ export default function BiodataPage() {
         .from('student_biodata')
         .select('*')
         .eq('user_id', user.id)
-        .single()
+        .maybeSingle()
 
-      setBiodata(biodataData)
+      if (biodataData) {
+        let mergedBiodata = { ...biodataData }
+        
+        // If school info is missing, use the server action to get onboarding data (bypasses RLS)
+        if (!mergedBiodata.school_name) {
+          const candidate = await getStudentSelfOnboardingData()
+          if (candidate) {
+            mergedBiodata = {
+              ...mergedBiodata,
+              school_name: mergedBiodata.school_name || candidate.school_name,
+              school_type: mergedBiodata.school_type || candidate.school_type,
+              school_address: mergedBiodata.school_address || candidate.school_address,
+              school_contact_number: mergedBiodata.school_contact_number || candidate.school_contact_number,
+            }
+          }
+        }
+        setBiodata(mergedBiodata)
+      }
 
       // Check for pending requests
       const { data: reqData } = await supabase
@@ -149,6 +168,26 @@ export default function BiodataPage() {
             <DataRow label="Guardian Name" value={biodata?.guardian_name} />
             <DataRow label="Guardian Phone" value={biodata?.guardian_phone} icon={Phone} />
             <DataRow label="Relationship" value={biodata?.guardian_relationship} />
+          </div>
+        </section>
+
+        {/* Educational Background */}
+        <section className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 md:p-12 shadow-sm space-y-10">
+          <div className="flex items-center gap-4 border-b border-primary-50  pb-6">
+            <div className="w-12 h-12 rounded-2xl bg-primary-100  flex items-center justify-center text-primary-800 shadow-sm">
+              <GraduationCap size={24} />
+            </div>
+            <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight italic">Educational Background</h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <DataRow label="Institution Name" value={biodata?.school_name} icon={Building2} />
+            <DataRow label="Institution Type" value={biodata?.school_type} icon={GraduationCap} />
+            <DataRow label="Current Level / Class" value={profile?.current_class} icon={GraduationCap} />
+            <div className="md:col-span-2">
+              <DataRow label="School Address" value={biodata?.school_address} icon={MapPin} />
+            </div>
+            <DataRow label="School Contact" value={biodata?.school_contact_number} icon={Phone} />
           </div>
         </section>
 
