@@ -23,7 +23,7 @@ export const Footer = () => {
                 className="px-10 py-5 bg-white text-primary-800 rounded-2xl font-black uppercase tracking-widest transition-all shadow-xl hover:bg-primary-500 hover:text-white flex items-center gap-2"
               >
                 <User size={18} className="fill-current" />
-                Student Access
+                Access
               </Link>
               <Link
                 href="#scholarships"
