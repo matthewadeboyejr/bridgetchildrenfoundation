@@ -252,6 +252,19 @@ export default function OnboardCandidatePage() {
                         <input required type="tel" name="parent_guardian_phone" value={formData.parent_guardian_phone} onChange={handleChange} placeholder="+234 ..." className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
                       </div>
                       <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Gender Identity</label>
+                        <select required name="gender" value={formData.gender} onChange={handleChange} className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none">
+                          <option value="">Select Gender</option>
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Date of Birth</label>
+                        <input required type="date" name="dob" value={formData.dob} onChange={handleChange} className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all" />
+                      </div>
+                      <div className="space-y-2">
                         <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2">Guardian Relationship</label>
                         <select required name="guardian_relationship" value={formData.guardian_relationship} onChange={handleChange} className="w-full bg-white  border border-primary-100  rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all appearance-none">
                           <option value="">Select Relationship</option>

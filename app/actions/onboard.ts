@@ -47,7 +47,14 @@ export async function submitCandidateDetails(token: string, formData: any, uploa
     'school_type', 'current_class', 'academic_average'
   ]
   for (const field of allowedFields) {
-    if (formData[field] !== undefined) safeUpdate[field] = formData[field]
+    if (formData[field] !== undefined) {
+      // Convert empty strings to null for the 'dob' field to avoid database syntax errors
+      if (field === 'dob' && formData[field] === '') {
+        safeUpdate[field] = null
+      } else {
+        safeUpdate[field] = formData[field]
+      }
+    }
   }
 
   // Update the record with safe fields, document urls, and move status to pending_review
