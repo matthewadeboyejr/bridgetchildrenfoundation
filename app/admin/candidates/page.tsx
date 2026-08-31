@@ -322,9 +322,8 @@ export default function AdminCandidates() {
 
             <form onSubmit={handleInvite} className="p-8 space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-primary-700/50 uppercase tracking-widest ml-1">Full Name</label>
+                <label className="text-[10px] font-black text-primary-700/50 uppercase tracking-widest ml-1">Full Name (Optional)</label>
                 <input
-                  required
                   type="text"
                   placeholder="e.g. John Doe"
                   value={inviteForm.fullName}

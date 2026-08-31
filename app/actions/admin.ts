@@ -487,16 +487,18 @@ export async function updateCandidateStatus(candidateId: string, status: string,
   return { success: true }
 }
 
-export async function inviteCandidate(email: string, fullName: string) {
+export async function inviteCandidate(email: string, fullName?: string | null) {
   await ensureAdmin()
   const supabase = createAdminClient()
+
+  const cleanFullName = fullName?.trim() ? fullName.trim() : null
 
   // 1. Create candidate record
   const { data: candidate, error } = await supabase
     .from('scholarship_candidates')
     .insert({
-      email,
-      full_name: fullName,
+      email: email.trim().toLowerCase(),
+      full_name: cleanFullName,
       status: 'invited'
     })
     .select()
@@ -518,7 +520,7 @@ export async function inviteCandidate(email: string, fullName: string) {
 
   // 3. Send email
   const { sendInviteEmail } = await import('@/app/actions/email')
-  const emailResult = await sendInviteEmail(email, fullName, inviteLink)
+  const emailResult = await sendInviteEmail(email, cleanFullName, inviteLink)
 
   if (!emailResult.success) {
     // We created the record but email failed
