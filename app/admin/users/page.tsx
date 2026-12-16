@@ -9,28 +9,49 @@ import {
   Mail,
   Shield,
   Loader2,
-  X,
   CheckCircle2,
   AlertCircle,
   MoreVertical,
   ShieldCheck,
-  GraduationCap
+  GraduationCap,
+  KeyRound,
+  RefreshCw,
+  Copy,
+  X
 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
-import { inviteUser } from '@/app/actions/user-management'
+import { inviteUser, resendUserInvite, resetUserPassword } from '@/app/actions/user-management'
 import { cn } from '@/lib/utils'
+import ConfirmModal from '@/components/ui/ConfirmModal'
+import { toast } from 'sonner'
 
 import OnboardingTour from '@/components/shared/OnboardingTour'
 import { fullMasterTour } from '@/constants/platformTours'
 
+interface UserProfile {
+  id: string
+  full_name: string | null
+  email: string
+  role: 'admin' | 'student'
+  requires_password_reset?: boolean | null
+  created_at?: string
+}
+
+type RoleFilter = 'all' | 'admin' | 'student'
+
 export default function AdminUsers() {
-  const [users, setUsers] = useState<any[]>([])
+  const [users, setUsers] = useState<UserProfile[]>([])
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>('all')
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false)
   const [inviting, setInviting] = useState(false)
   const [inviteError, setInviteError] = useState<string | null>(null)
   const [inviteSuccess, setInviteSuccess] = useState(false)
+  const [openMenu, setOpenMenu] = useState<{ user: UserProfile; top: number; right: number; openUp: boolean } | null>(null)
+  const [confirmAction, setConfirmAction] = useState<{ type: 'reset' | 'resend'; user: UserProfile } | null>(null)
+  const [actionLoading, setActionLoading] = useState(false)
+  const [fallbackCredentials, setFallbackCredentials] = useState<{ email: string; tempPassword: string; warning: string } | null>(null)
 
   const supabase = createClient()
 
@@ -38,15 +59,82 @@ export default function AdminUsers() {
     fetchUsers()
   }, [])
 
+  useEffect(() => {
+    if (!openMenu) return
+    const closeMenu = () => setOpenMenu(null)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeMenu()
+    }
+    window.addEventListener('scroll', closeMenu, true)
+    window.addEventListener('resize', closeMenu)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('scroll', closeMenu, true)
+      window.removeEventListener('resize', closeMenu)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [openMenu])
+
   async function fetchUsers() {
     setLoading(true)
     const { data } = await supabase
       .from('profiles')
-      .select('*')
+      .select('id, full_name, email, role, requires_password_reset, created_at')
       .order('created_at', { ascending: false })
 
-    if (data) setUsers(data)
+    if (data) setUsers(data as UserProfile[])
     setLoading(false)
+  }
+
+  const handleToggleMenu = (e: React.MouseEvent<HTMLButtonElement>, user: UserProfile) => {
+    if (openMenu?.user.id === user.id) {
+      setOpenMenu(null)
+      return
+    }
+    const rect = e.currentTarget.getBoundingClientRect()
+    const spaceBelow = window.innerHeight - rect.bottom
+    const openUp = spaceBelow < 160
+    setOpenMenu({
+      user,
+      top: openUp ? rect.top - 8 : rect.bottom + 8,
+      right: window.innerWidth - rect.right,
+      openUp
+    })
+  }
+
+  const handleConfirmAction = async () => {
+    if (!confirmAction) return
+    setActionLoading(true)
+    try {
+      const result = confirmAction.type === 'reset'
+        ? await resetUserPassword(confirmAction.user.id)
+        : await resendUserInvite(confirmAction.user.id)
+
+      if (result.error) {
+        toast.error(result.error)
+      } else {
+        if (result.warning && result.tempPassword) {
+          toast.warning(result.warning)
+          setFallbackCredentials({
+            email: result.email || confirmAction.user.email,
+            tempPassword: result.tempPassword,
+            warning: result.warning,
+          })
+        } else {
+          toast.success(
+            confirmAction.type === 'reset'
+              ? `Password reset email sent to ${confirmAction.user.email}`
+              : `Invitation resent to ${confirmAction.user.email}`
+          )
+        }
+        setConfirmAction(null)
+        await fetchUsers()
+      }
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Action failed')
+    } finally {
+      setActionLoading(false)
+    }
   }
 
   const handleInvite = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -60,6 +148,15 @@ export default function AdminUsers() {
 
     if (result.error) {
       setInviteError(result.error)
+    } else if (result.warning && result.tempPassword) {
+      toast.warning(result.warning)
+      setIsInviteModalOpen(false)
+      setFallbackCredentials({
+        email: result.email || (formData.get('email') as string),
+        tempPassword: result.tempPassword,
+        warning: result.warning,
+      })
+      await fetchUsers()
     } else {
       setInviteSuccess(true)
       setTimeout(() => {
@@ -71,10 +168,25 @@ export default function AdminUsers() {
     setInviting(false)
   }
 
-  const filtered = users.filter(u =>
-    u.full_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    u.email?.toLowerCase().includes(searchTerm.toLowerCase())
-  )
+  const roleCounts = {
+    all: users.length,
+    admin: users.filter(u => u.role === 'admin').length,
+    student: users.filter(u => u.role === 'student').length,
+  }
+
+  const filtered = users.filter(u => {
+    const matchesSearch =
+      u.full_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      u.email?.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesRole = roleFilter === 'all' || u.role === roleFilter
+    return matchesSearch && matchesRole
+  })
+
+  const roleTabs: { id: RoleFilter; label: string; count: number; icon: React.ReactNode }[] = [
+    { id: 'all', label: 'All Users', count: roleCounts.all, icon: <Users size={15} /> },
+    { id: 'admin', label: 'Administrators', count: roleCounts.admin, icon: <ShieldCheck size={15} /> },
+    { id: 'student', label: 'Students', count: roleCounts.student, icon: <GraduationCap size={15} /> },
+  ]
 
   return (
     <div className="space-y-8">
@@ -94,15 +206,47 @@ export default function AdminUsers() {
         </button>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" size={20} />
-        <input
-          type="text"
-          placeholder="Search by name or email..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 pr-4 py-4 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
-        />
+      <div className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-primary-100 rounded-2xl shadow-sm w-fit">
+          {roleTabs.map((tab) => {
+            const isActive = roleFilter === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setRoleFilter(tab.id)}
+                className={cn(
+                  "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all",
+                  isActive
+                    ? "bg-primary-800 text-white shadow-md shadow-primary-900/15"
+                    : "text-primary-700/60 hover:text-primary-900 hover:bg-primary-50"
+                )}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+                <span
+                  className={cn(
+                    "px-2 py-0.5 rounded-full text-[10px] font-black tabular-nums",
+                    isActive ? "bg-white/20 text-white" : "bg-primary-50 text-primary-700"
+                  )}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="relative flex-1 lg:max-w-md">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400" size={20} />
+          <input
+            type="text"
+            placeholder="Search by name or email..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-12 pr-4 py-3.5 bg-white  border border-primary-100  rounded-2xl focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all shadow-sm"
+          />
+        </div>
       </div>
 
       <div id="tour-users-list" className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm min-h-[400px]">
@@ -151,11 +295,29 @@ export default function AdminUsers() {
                         {user.role}
                       </span>
                     </td>
-                    <td className="px-8 py-6 text-xs text-primary-700/50  font-bold uppercase tracking-widest italic">
-                      Active
+                    <td className="px-8 py-6">
+                      <span className={cn(
+                        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border",
+                        user.requires_password_reset
+                          ? "bg-amber-50 text-amber-700 border-amber-100"
+                          : "bg-emerald-50 text-emerald-700 border-emerald-100"
+                      )}>
+                        {user.requires_password_reset ? 'Pending Reset' : 'Active'}
+                      </span>
                     </td>
                     <td className="px-8 py-6 text-right">
-                      <button className="p-2 text-primary-300 hover:text-primary-800 transition-colors">
+                      <button
+                        type="button"
+                        onClick={(e) => handleToggleMenu(e, user)}
+                        aria-label={`Actions for ${user.full_name || user.email}`}
+                        aria-expanded={openMenu?.user.id === user.id}
+                        className={cn(
+                          "inline-flex items-center justify-center p-2.5 rounded-xl transition-all ml-auto",
+                          openMenu?.user.id === user.id
+                            ? "bg-primary-800 text-white shadow-sm"
+                            : "text-primary-400 hover:bg-primary-50 hover:text-primary-800"
+                        )}
+                      >
                         <MoreVertical size={18} />
                       </button>
                     </td>
@@ -166,6 +328,149 @@ export default function AdminUsers() {
           </div>
         )}
       </div>
+
+      {/* Row Actions Dropdown */}
+      <AnimatePresence>
+        {openMenu && (
+          <>
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setOpenMenu(null)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: openMenu.openUp ? 6 : -6 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: openMenu.openUp ? 6 : -6 }}
+              transition={{ duration: 0.12 }}
+              style={{
+                position: 'fixed',
+                right: openMenu.right,
+                ...(openMenu.openUp
+                  ? { bottom: window.innerHeight - openMenu.top }
+                  : { top: openMenu.top }),
+              }}
+              className="z-50 w-56 bg-white rounded-2xl border border-primary-100 shadow-2xl p-2 space-y-1"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmAction({ type: 'reset', user: openMenu.user })
+                  setOpenMenu(null)
+                }}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-primary-900 hover:bg-primary-50 transition-colors text-left"
+              >
+                <KeyRound size={15} className="text-amber-600" />
+                Reset Password
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmAction({ type: 'resend', user: openMenu.user })
+                  setOpenMenu(null)
+                }}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-primary-900 hover:bg-primary-50 transition-colors text-left"
+              >
+                <RefreshCw size={15} className="text-emerald-600" />
+                Resend Invite
+              </button>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      <ConfirmModal
+        isOpen={Boolean(confirmAction)}
+        onClose={() => !actionLoading && setConfirmAction(null)}
+        onConfirm={handleConfirmAction}
+        isLoading={actionLoading}
+        type="info"
+        title={confirmAction?.type === 'reset' ? 'Reset User Password' : 'Resend Invitation'}
+        description={
+          confirmAction?.type === 'reset'
+            ? `Generate a new temporary password for ${confirmAction?.user.full_name || confirmAction?.user.email}? An email will be sent and they will be required to set a new password on their next sign-in.`
+            : `Send a new invitation email with fresh temporary login credentials to ${confirmAction?.user.email}?`
+        }
+        confirmText={confirmAction?.type === 'reset' ? 'Reset & Email' : 'Resend Invite'}
+      />
+
+      {/* Fallback Temporary Credentials Modal (shown if email delivery fails) */}
+      <AnimatePresence>
+        {fallbackCredentials && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setFallbackCredentials(null)}
+              className="absolute inset-0 bg-primary-950/50 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              className="relative w-full max-w-md bg-white rounded-[2.5rem] shadow-2xl border border-primary-100 p-8 space-y-6"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <AlertCircle size={22} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-black text-primary-900 uppercase tracking-tight">Email Delivery Failed</h3>
+                    <p className="text-[10px] font-bold text-primary-700/50 uppercase tracking-widest">Manual Credential Share</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFallbackCredentials(null)}
+                  className="p-2 text-primary-400 hover:text-primary-800 rounded-xl"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="p-4 bg-amber-50 border border-amber-100 rounded-2xl text-xs font-medium text-amber-800">
+                {fallbackCredentials.warning}
+              </div>
+
+              <div className="p-5 bg-primary-50/60 border border-primary-100 rounded-2xl space-y-3">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">User Email</p>
+                  <p className="text-sm font-bold text-primary-900">{fallbackCredentials.email}</p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary-400">Temporary Password</p>
+                  <div className="flex items-center justify-between gap-3 mt-1">
+                    <code className="text-base font-black text-primary-900 bg-white px-3 py-1.5 rounded-xl border border-primary-100">
+                      {fallbackCredentials.tempPassword}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await navigator.clipboard.writeText(fallbackCredentials.tempPassword)
+                        toast.success('Temporary password copied')
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-primary-800 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary-900 transition-all"
+                    >
+                      <Copy size={13} />
+                      Copy
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setFallbackCredentials(null)}
+                className="w-full py-3.5 bg-primary-800 text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-primary-900 transition-all"
+              >
+                Done
+              </button>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Invite Modal */}
       <AnimatePresence>
@@ -232,7 +537,6 @@ export default function AdminUsers() {
                       >
                         <option value="student">Student / Scholar</option>
                         <option value="admin">Master Administrator</option>
-                        <option value="staff">Foundation Staff</option>
                       </select>
                     </div>
                   </div>

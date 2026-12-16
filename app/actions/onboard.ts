@@ -44,7 +44,7 @@ export async function submitCandidateDetails(token: string, formData: any, uploa
     'full_name', 'contact_number', 'gender', 'dob', 'home_town', 'state', 'lga',
     'parent_guardian_name', 'parent_guardian_phone', 'guardian_relationship',
     'permanent_address', 'school_name', 'school_address', 'school_contact_number',
-    'school_type', 'current_class', 'academic_average'
+    'school_type', 'current_class'
   ]
   for (const field of allowedFields) {
     if (formData[field] !== undefined) {

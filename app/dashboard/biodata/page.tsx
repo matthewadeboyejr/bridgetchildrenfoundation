@@ -49,24 +49,26 @@ export default function BiodataPage() {
         .eq('user_id', user.id)
         .maybeSingle()
 
-      if (biodataData) {
-        let mergedBiodata = { ...biodataData }
-        
-        // If school info is missing, use the server action to get onboarding data (bypasses RLS)
-        if (!mergedBiodata.school_name) {
-          const candidate = await getStudentSelfOnboardingData()
-          if (candidate) {
-            mergedBiodata = {
-              ...mergedBiodata,
-              school_name: mergedBiodata.school_name || candidate.school_name,
-              school_type: mergedBiodata.school_type || candidate.school_type,
-              school_address: mergedBiodata.school_address || candidate.school_address,
-              school_contact_number: mergedBiodata.school_contact_number || candidate.school_contact_number,
-            }
+      let mergedBiodata: Record<string, any> = {
+        ...(biodataData || {}),
+        school_name: biodataData?.school_name || profileData?.school_name,
+        school_type: biodataData?.school_type || profileData?.school_type,
+      }
+
+      // If school info is missing, use the server action to get onboarding data (bypasses RLS)
+      if (!mergedBiodata.school_name || !mergedBiodata.school_address) {
+        const candidate = await getStudentSelfOnboardingData()
+        if (candidate) {
+          mergedBiodata = {
+            ...mergedBiodata,
+            school_name: mergedBiodata.school_name || candidate.school_name,
+            school_type: mergedBiodata.school_type || candidate.school_type,
+            school_address: mergedBiodata.school_address || candidate.school_address,
+            school_contact_number: mergedBiodata.school_contact_number || candidate.school_contact_number,
           }
         }
-        setBiodata(mergedBiodata)
       }
+      setBiodata(mergedBiodata)
 
       // Check for pending requests
       const { data: reqData } = await supabase
@@ -74,7 +76,7 @@ export default function BiodataPage() {
         .select('*')
         .eq('user_id', user.id)
         .eq('status', 'pending')
-        .single()
+        .maybeSingle()
 
       setPendingRequest(reqData)
       setLoading(false)

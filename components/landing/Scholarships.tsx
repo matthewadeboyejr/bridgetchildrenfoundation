@@ -77,7 +77,7 @@ export const Scholarships = () => {
                   <p className="text-sm font-black text-primary-900  uppercase italic">{item.stats}</p>
                 </div>
                 <Link 
-                  href="/register" 
+                  href="/contact" 
                   className="w-12 h-12 rounded-full border border-primary-200  flex items-center justify-center text-primary-900  hover:bg-primary-900 hover:text-white hover:border-primary-900 transition-all"
                 >
                   <ChevronRight size={20} />
@@ -103,7 +103,7 @@ export const Scholarships = () => {
 
           <div className="relative z-10">
             <Link 
-              href="/register" 
+              href="/contact" 
               className="px-10 py-5 bg-white text-primary-900 rounded-full font-black uppercase tracking-widest text-xs hover:bg-primary-100 transition-all inline-flex items-center gap-3 shadow-xl shadow-black/20"
             >
               Partner With Us

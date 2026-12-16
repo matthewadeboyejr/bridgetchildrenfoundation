@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
@@ -19,6 +19,7 @@ import {
   Clock
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { getCandidateDocumentSignedUrls } from '@/app/actions/admin'
 
 interface CandidateReviewModalProps {
   isOpen: boolean
@@ -37,7 +38,30 @@ export default function CandidateReviewModal({
   candidate,
   isLoading
 }: CandidateReviewModalProps) {
-  const [feedback, setFeedback] = useState('')
+  const [signedDocs, setSignedDocs] = useState<{ path: string; signedUrl: string }[]>([])
+  const [loadingDocs, setLoadingDocs] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    async function loadSignedUrls() {
+      if (!isOpen || !candidate?.documents_url?.length) {
+        setSignedDocs([])
+        return
+      }
+      setLoadingDocs(true)
+      try {
+        const urls = await getCandidateDocumentSignedUrls(candidate.documents_url)
+        if (active) setSignedDocs(urls)
+      } catch (err) {
+        console.error('Failed to load candidate documents:', err)
+        if (active) setSignedDocs([])
+      } finally {
+        if (active) setLoadingDocs(false)
+      }
+    }
+    loadSignedUrls()
+    return () => { active = false }
+  }, [isOpen, candidate])
 
   if (!candidate) return null
 
@@ -154,40 +178,48 @@ export default function CandidateReviewModal({
                       <FileText size={14} className="text-primary-500" />
                       Submitted Documents ({candidate.documents_url.length})
                     </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {candidate.documents_url.map((url: string, idx: number) => {
-                        const isPdf = url.toLowerCase().endsWith('.pdf')
-                        // Resolve the full public URL for the storage object
-                        const publicUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/candidate_documents/${url}`
+                    {loadingDocs ? (
+                      <div className="flex items-center justify-center py-12 gap-3 text-primary-500">
+                        <Loader2 size={20} className="animate-spin" />
+                        <span className="text-xs font-bold uppercase tracking-widest">Decrypting Document Links...</span>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {signedDocs.map((doc, idx) => {
+                          const isPdf = doc.path.split('?')[0].toLowerCase().endsWith('.pdf')
+                          const docUrl = doc.signedUrl
 
-                        return (
-                          <div key={idx} className="group relative bg-white  rounded-3xl border border-primary-100  overflow-hidden shadow-sm hover:shadow-md transition-all h-[240px]">
-                            <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-primary-900/80 backdrop-blur-md text-white rounded-lg text-[10px] font-black uppercase tracking-widest">
-                              {isPdf ? 'PDF' : 'IMAGE'}
-                            </div>
+                          return (
+                            <div key={idx} className="group relative bg-white  rounded-3xl border border-primary-100  overflow-hidden shadow-sm hover:shadow-md transition-all h-[240px]">
+                              <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-primary-900/80 backdrop-blur-md text-white rounded-lg text-[10px] font-black uppercase tracking-widest">
+                                {isPdf ? 'PDF' : 'IMAGE'}
+                              </div>
 
-                            <div className="w-full h-full flex items-center justify-center p-4">
-                              {isPdf ? (
-                                <FileText size={48} className="text-primary-200" />
-                              ) : (
-                                <img src={publicUrl} alt="Document" className="w-full h-full object-contain" />
+                              <div className="w-full h-full flex items-center justify-center p-4">
+                                {isPdf || !docUrl ? (
+                                  <FileText size={48} className="text-primary-200" />
+                                ) : (
+                                  <img src={docUrl} alt="Document" className="w-full h-full object-contain" />
+                                )}
+                              </div>
+
+                              {docUrl && (
+                                <div className="absolute inset-0 bg-primary-900/60 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center backdrop-blur-sm">
+                                  <a
+                                    href={docUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-6 py-3 bg-white text-primary-900 rounded-2xl font-black text-[10px] uppercase tracking-widest flex items-center gap-2 shadow-xl"
+                                  >
+                                    View Full Document <ExternalLink size={14} />
+                                  </a>
+                                </div>
                               )}
                             </div>
-
-                            <div className="absolute inset-0 bg-primary-900/60 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center backdrop-blur-sm">
-                              <a
-                                href={publicUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-6 py-3 bg-white text-primary-900 rounded-2xl font-black text-[10px] uppercase tracking-widest flex items-center gap-2 shadow-xl"
-                              >
-                                View Full Document <ExternalLink size={14} />
-                              </a>
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </div>
+                          )
+                        })}
+                      </div>
+                    )}
                   </section>
                 )}
               </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Navbar } from '@/components/landing/Navbar'
 import { Footer } from '@/components/landing/Footer'
@@ -15,16 +15,22 @@ import {
   EyeOff
 } from 'lucide-react'
 import { updatePasswordAndClearFlag } from '@/app/actions/auth'
-import { useRouter } from 'next/navigation'
 
 export default function ResetPasswordPage() {
-  const router = useRouter()
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
+  const [redirectPath, setRedirectPath] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!redirectPath) return
+    const timer = setTimeout(() => {
+      window.location.assign(redirectPath)
+    }, 1200)
+    return () => clearTimeout(timer)
+  }, [redirectPath])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -43,14 +49,12 @@ export default function ResetPasswordPage() {
     try {
       const result = await updatePasswordAndClearFlag(password)
       if (result.success) {
-        setSuccess(true)
-        setTimeout(() => {
-          router.push('/dashboard')
-        }, 2000)
+        const targetPath = result.role === 'admin' ? '/admin' : '/dashboard'
+        setRedirectPath(targetPath)
       } else {
         setError(result.error || 'Failed to update password')
       }
-    } catch (err: any) {
+    } catch {
       setError('Something went wrong. Please try again.')
     } finally {
       setLoading(false)
@@ -83,14 +87,20 @@ export default function ResetPasswordPage() {
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary-100  rounded-full blur-3xl -mr-16 -mt-16" />
 
-          {success ? (
+          {redirectPath ? (
             <div className="text-center py-8">
               <div className="bg-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg border-4 border-emerald-50">
                 <CheckCircle2 size={36} className="text-emerald-600" />
               </div>
               <h2 className="text-2xl font-black text-emerald-900 mb-4 uppercase tracking-tight">Security Updated!</h2>
-              <p className="text-emerald-800/70 font-medium mb-8">Your password has been securely changed. Redirecting to your dashboard...</p>
-              <Loader2 size={24} className="text-emerald-600 animate-spin mx-auto" />
+              <p className="text-emerald-800/70 font-medium mb-6">Your password has been securely changed. Redirecting to your dashboard...</p>
+              <Loader2 size={24} className="text-emerald-600 animate-spin mx-auto mb-6" />
+              <a
+                href={redirectPath}
+                className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary-800 hover:text-primary-600 underline underline-offset-4"
+              >
+                Continue now <ArrowRight size={14} />
+              </a>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="relative z-10 space-y-6">

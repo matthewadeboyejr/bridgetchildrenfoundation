@@ -47,7 +47,6 @@ export default function AdminStudents() {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false)
   const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false)
   const [selectedStudent, setSelectedStudent] = useState<any>(null)
-  const [reviewFeedback, setReviewFeedback] = useState('')
   const [isPerformanceModalOpen, setIsPerformanceModalOpen] = useState(false)
 
   const supabase = createClient()
@@ -99,7 +98,7 @@ export default function AdminStudents() {
     setSelectedStudent(null)
   }
 
-  const handleVerifyAction = async (isApprove: boolean) => {
+  const handleVerifyAction = async (isApprove: boolean, feedback = '') => {
     if (!selectedStudent) return
     setVerifying(true)
 
@@ -108,14 +107,13 @@ export default function AdminStudents() {
     if (isApprove) {
       await verifyStudent(selectedStudent.id)
     } else {
-      await rejectVerification(selectedStudent.id, reviewFeedback)
+      await rejectVerification(selectedStudent.id, feedback)
     }
 
     await fetchStudents()
     setVerifying(false)
     setIsVerifyModalOpen(false)
     setSelectedStudent(null)
-    setReviewFeedback('')
   }
 
   const handlePerformanceAction = async (isApprove: boolean) => {
@@ -355,10 +353,7 @@ export default function AdminStudents() {
         isOpen={isVerifyModalOpen}
         onClose={() => setIsVerifyModalOpen(false)}
         onApprove={() => handleVerifyAction(true)}
-        onReject={(feedback) => {
-          setReviewFeedback(feedback)
-          handleVerifyAction(false)
-        }}
+        onReject={(feedback) => handleVerifyAction(false, feedback)}
         student={selectedStudent}
         isLoading={verifying}
       />

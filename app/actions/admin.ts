@@ -109,10 +109,11 @@ export async function approveCandidateToStudent(candidateId: string) {
 
   if (profileError) {
     console.error('Profile upsert error:', profileError)
+    await supabase.auth.admin.deleteUser(userId)
     throw new Error(`Failed to initialize student profile: ${profileError.message}`)
   }
 
-  // Initialize Biodata (Personal/Guardian)
+  // Initialize Biodata (Personal/Guardian/School)
   const { error: biodataError } = await supabase
     .from('student_biodata')
     .upsert({
@@ -127,12 +128,17 @@ export async function approveCandidateToStudent(candidateId: string) {
       guardian_name: candidate.parent_guardian_name || null,
       guardian_phone: candidate.parent_guardian_phone || null,
       guardian_relationship: candidate.guardian_relationship || null,
+      school_name: candidate.school_name || null,
+      school_type: candidate.school_type || null,
+      admission_year: currentYear,
       school_address: candidate.school_address || null,
       school_contact_number: candidate.school_contact_number || null,
     }, { onConflict: 'user_id' })
 
   if (biodataError) {
     console.error('Biodata init error:', biodataError)
+    await supabase.auth.admin.deleteUser(userId)
+    throw new Error(`Failed to initialize student biodata: ${biodataError.message}`)
   }
 
   // 5. Update Candidate Status
@@ -487,6 +493,13 @@ export async function updateCandidateStatus(candidateId: string, status: string,
   return { success: true }
 }
 
+async function buildInviteLink(inviteToken: string) {
+  const { headers } = await import('next/headers')
+  const host = (await headers()).get('host')
+  const protocol = host?.includes('localhost') ? 'http' : 'https'
+  return `${protocol}://${host}/onboard/${inviteToken}`
+}
+
 export async function inviteCandidate(email: string, fullName?: string | null) {
   await ensureAdmin()
   const supabase = createAdminClient()
@@ -511,19 +524,12 @@ export async function inviteCandidate(email: string, fullName?: string | null) {
     throw new Error(`Failed to create candidate: ${error.message}`)
   }
 
-  // 2. Construct invite link
-  // Dynamically get the host to support localhost and production
-  const { headers } = await import('next/headers')
-  const host = (await headers()).get('host')
-  const protocol = host?.includes('localhost') ? 'http' : 'https'
-  const inviteLink = `${protocol}://${host}/onboard/${candidate.invite_token}`
-
-  // 3. Send email
+  // 2. Construct invite link and send email
+  const inviteLink = await buildInviteLink(candidate.invite_token)
   const { sendInviteEmail } = await import('@/app/actions/email')
   const emailResult = await sendInviteEmail(email, cleanFullName, inviteLink)
 
   if (!emailResult.success) {
-    // We created the record but email failed
     return {
       success: true,
       warning: 'Candidate record created, but invitation email failed to send. Link: ' + inviteLink
@@ -532,4 +538,90 @@ export async function inviteCandidate(email: string, fullName?: string | null) {
 
   revalidatePath('/admin/candidates')
   return { success: true }
+}
+
+export async function reinviteCandidate(candidateId: string) {
+  await ensureAdmin()
+  const supabase = createAdminClient()
+
+  const { data: candidate, error: fetchError } = await supabase
+    .from('scholarship_candidates')
+    .select('id, email, full_name, status, invite_token')
+    .eq('id', candidateId)
+    .single()
+
+  if (fetchError || !candidate) {
+    throw new Error('Candidate record not found')
+  }
+
+  if (!candidate.email) {
+    throw new Error('Candidate must have an email address to send an invitation')
+  }
+
+  if (candidate.status === 'meets_expectations') {
+    throw new Error('Cannot re-invite an already approved candidate.')
+  }
+
+  // Keep existing token when already invited; rotate token and reset status otherwise
+  const isResend = candidate.status === 'invited' && Boolean(candidate.invite_token)
+  const inviteToken = isResend ? candidate.invite_token : crypto.randomUUID()
+
+  if (!isResend) {
+    const { error: updateError } = await supabase
+      .from('scholarship_candidates')
+      .update({
+        status: 'invited',
+        invite_token: inviteToken,
+      })
+      .eq('id', candidateId)
+
+    if (updateError) {
+      throw new Error(`Failed to reset candidate invitation: ${updateError.message}`)
+    }
+  }
+
+  const inviteLink = await buildInviteLink(inviteToken)
+  const { sendInviteEmail } = await import('@/app/actions/email')
+  const emailResult = await sendInviteEmail(candidate.email, candidate.full_name, inviteLink)
+
+  if (!emailResult.success) {
+    return {
+      success: true,
+      warning: 'Invitation updated, but email failed to send. Link: ' + inviteLink
+    }
+  }
+
+  revalidatePath('/admin/candidates')
+  return { success: true }
+}
+
+export async function getCandidateDocumentSignedUrls(paths: string[]) {
+  await ensureAdmin()
+  if (!paths || paths.length === 0) return []
+
+  const supabase = createAdminClient()
+  const storagePaths = paths.filter((p) => p && !p.startsWith('http'))
+
+  const signedMap = new Map<string, string>()
+  if (storagePaths.length > 0) {
+    const { data, error } = await supabase.storage
+      .from('candidate_documents')
+      .createSignedUrls(storagePaths, 3600)
+
+    if (error) {
+      console.error('Error creating signed URLs:', error)
+      throw new Error('Failed to generate document access URLs')
+    }
+
+    for (const item of data || []) {
+      if (item.path && item.signedUrl) {
+        signedMap.set(item.path, item.signedUrl)
+      }
+    }
+  }
+
+  return paths.map((path) => ({
+    path,
+    signedUrl: path.startsWith('http') ? path : (signedMap.get(path) || '')
+  }))
 }

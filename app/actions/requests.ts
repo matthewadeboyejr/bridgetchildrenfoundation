@@ -4,6 +4,35 @@ import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { revalidatePath } from 'next/cache'
 
+const ALLOWED_BIODATA_CHANGE_FIELDS = new Set([
+  'gender',
+  'dob',
+  'contact_address',
+  'guardian_phone',
+  'home_town',
+  'state',
+  'lga',
+  'guardian_name',
+  'guardian_relationship',
+])
+
+async function ensureAdmin() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) throw new Error('Unauthorized')
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  if (profile?.role !== 'admin') {
+    throw new Error('Permission denied: Administrator role required')
+  }
+}
+
 export async function submitChangeRequest(requestedChanges: Record<string, any>, reason: string, proofUrl?: string) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -18,7 +47,7 @@ export async function submitChangeRequest(requestedChanges: Record<string, any>,
     .select('id')
     .eq('user_id', user.id)
     .eq('status', 'pending')
-    .single()
+    .maybeSingle()
 
   if (existing) {
     return { success: false, error: 'You already have a pending change request. Please wait for admin review.' }
@@ -44,7 +73,8 @@ export async function submitChangeRequest(requestedChanges: Record<string, any>,
 }
 
 export async function getPendingRequests() {
-  const supabase = await createClient()
+  await ensureAdmin()
+  const supabase = createAdminClient()
 
   const { data, error } = await supabase
     .from('change_requests')
@@ -68,16 +98,31 @@ export async function getPendingRequests() {
   return data
 }
 
-export async function processChangeRequest(requestId: string, userId: string, status: 'approved' | 'rejected', changes?: any, feedback?: string) {
-  // Use Admin Client to ensure we have permission to update student records
+export async function processChangeRequest(requestId: string, _userId: string, status: 'approved' | 'rejected', _changes?: any, feedback?: string) {
+  await ensureAdmin()
   const supabase = createAdminClient()
+
+  // Fetch authoritative request from DB rather than trusting client-passed userId or changes
+  const { data: requestRecord, error: fetchError } = await supabase
+    .from('change_requests')
+    .select('id, user_id, requested_changes, status')
+    .eq('id', requestId)
+    .single()
+
+  if (fetchError || !requestRecord) {
+    throw new Error('Change request not found')
+  }
+
+  if (requestRecord.status !== 'pending') {
+    throw new Error(`Change request has already been ${requestRecord.status}`)
+  }
 
   // 1. Update the request status
   const { error: requestError } = await supabase
     .from('change_requests')
     .update({
       status,
-      admin_feedback: feedback,
+      admin_feedback: feedback || null,
       updated_at: new Date().toISOString()
     })
     .eq('id', requestId)
@@ -87,16 +132,25 @@ export async function processChangeRequest(requestId: string, userId: string, st
     throw new Error('Failed to update request status')
   }
 
-  // 2. If approved, apply the changes to student_biodata
-  if (status === 'approved' && changes) {
-    const { error: updateError } = await supabase
-      .from('student_biodata')
-      .update(changes)
-      .eq('user_id', userId)
+  // 2. If approved, apply allowlisted changes to student_biodata
+  if (status === 'approved' && requestRecord.requested_changes && typeof requestRecord.requested_changes === 'object') {
+    const safeChanges: Record<string, any> = {}
+    for (const [key, value] of Object.entries(requestRecord.requested_changes)) {
+      if (ALLOWED_BIODATA_CHANGE_FIELDS.has(key) && value !== undefined) {
+        safeChanges[key] = key === 'dob' && value === '' ? null : value
+      }
+    }
 
-    if (updateError) {
-      console.error('Error applying changes:', updateError)
-      throw new Error('Status updated, but failed to apply changes to bio data')
+    if (Object.keys(safeChanges).length > 0) {
+      const { error: updateError } = await supabase
+        .from('student_biodata')
+        .update(safeChanges)
+        .eq('user_id', requestRecord.user_id)
+
+      if (updateError) {
+        console.error('Error applying changes:', updateError)
+        throw new Error('Status updated, but failed to apply changes to bio data')
+      }
     }
   }
 

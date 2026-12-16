@@ -288,7 +288,7 @@ export async function sendAdminInvitationEmail(recipientEmail: string, recipient
     const apiKey = process.env.BREVO_API_KEY;
     if (!apiKey) return { success: false, error: "BREVO_API_KEY missing" };
 
-    const roleName = role === 'admin' ? 'Administrator' : role === 'staff' ? 'Foundation Staff' : 'Student / Scholar';
+    const roleName = role === 'admin' ? 'Administrator' : 'Student / Scholar';
     const loginUrl = `${getBaseUrl()}/login`;
 
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -361,8 +361,81 @@ export async function sendAdminInvitationEmail(recipientEmail: string, recipient
     }
 
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Invitation Email Error:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send email." };
+  }
+}
+
+export async function sendAdminPasswordResetEmail(recipientEmail: string, recipientName: string, tempPassword: string) {
+  try {
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) return { success: false, error: "BREVO_API_KEY missing" };
+
+    const loginUrl = `${getBaseUrl()}/login`;
+
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'api-key': apiKey
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "Bridget Children Foundation",
+          email: "hello@bridgetchildrenfoundation.org"
+        },
+        to: [
+          {
+            email: recipientEmail,
+            name: recipientName
+          }
+        ],
+        subject: "Your Bridget Foundation Password Has Been Reset",
+        htmlContent: `
+          <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; color: #1e293b; line-height: 1.6; background-color: #ffffff;">
+            <div style="text-align: center; margin-bottom: 36px;">
+              <h2 style="color: #0f172a; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; text-transform: uppercase;">Bridget Foundation</h2>
+              <p style="color: #64748b; margin: 4px 0 0 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Security Credential Reset</p>
+            </div>
+
+            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 24px; padding: 32px; margin-bottom: 28px;">
+              <p style="margin-top: 0; font-size: 16px;">Hello <strong>${recipientName}</strong>,</p>
+              <p style="font-size: 15px; color: #475569;">An administrator has reset your account password on the <strong>Bridget Children Foundation</strong> platform.</p>
+
+              <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin: 24px 0;">
+                <p style="margin: 8px 0; font-size: 14px; color: #64748b;">Email Identifier:</p>
+                <p style="margin: 0 0 16px 0; font-family: monospace; font-size: 15px; color: #0f172a; font-weight: 600;">${recipientEmail}</p>
+
+                <p style="margin: 8px 0; font-size: 14px; color: #64748b;">Temporary Password:</p>
+                <p style="margin: 0; font-family: monospace; font-size: 18px; color: #1e3a8a; font-weight: 800; letter-spacing: 0.05em;">${tempPassword}</p>
+              </div>
+
+              <div style="background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 16px; border-radius: 4px; margin: 24px 0;">
+                <p style="margin: 0; color: #92400e; font-size: 13px; font-weight: 600;"><strong>Security Note:</strong> You will be required to choose a new password immediately after signing in with this temporary credential.</p>
+              </div>
+
+              <div style="text-align: center; margin-top: 28px;">
+                <a href="${loginUrl}" style="background-color: #1e3a8a; color: #ffffff; padding: 16px 32px; text-decoration: none; border-radius: 14px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block;">Sign In &amp; Update Password</a>
+              </div>
+            </div>
+
+            <p style="font-size: 13px; color: #94a3b8; text-align: center;">If you did not request this reset, please contact a platform administrator immediately.</p>
+          </div>
+        `
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error("Brevo API Error:", errorData);
+      return { success: false, error: errorData.message || "Failed to send password reset email." };
+    }
+
+    return { success: true };
+  } catch (error: unknown) {
+    console.error("Password Reset Email Error:", error);
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send password reset email." };
   }
 }

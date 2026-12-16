@@ -56,7 +56,7 @@ export default function PerformancePage() {
         .from('student_biodata')
         .select('*')
         .eq('user_id', user.id)
-        .single()
+        .maybeSingle()
 
       const mergedProfile = { ...profileData, ...biodataData }
       setProfile(mergedProfile)

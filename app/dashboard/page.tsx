@@ -49,7 +49,7 @@ export default function StudentDashboard() {
         .from('student_biodata')
         .select('*')
         .eq('user_id', user.id)
-        .single()
+        .maybeSingle()
 
       setProfile({ ...profileData, ...biodataData })
 
@@ -62,14 +62,26 @@ export default function StudentDashboard() {
         .limit(1)
       if (payments?.[0]) setLastPayment(payments[0])
 
-      // 3. Fetch Latest Academic Record
-      const { data: records } = await supabase
+      // 3. Fetch Latest Verified Academic Record (fallback to latest submitted)
+      const { data: verifiedRecords } = await supabase
         .from('performance_records')
         .select('*')
         .eq('student_id', user.id)
+        .eq('status', 'verified')
         .order('created_at', { ascending: false })
         .limit(1)
-      if (records?.[0]) setLatestRecord(records[0])
+
+      if (verifiedRecords?.[0]) {
+        setLatestRecord(verifiedRecords[0])
+      } else {
+        const { data: records } = await supabase
+          .from('performance_records')
+          .select('*')
+          .eq('student_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(1)
+        if (records?.[0]) setLatestRecord(records[0])
+      }
 
       setLoading(false)
     }
@@ -84,6 +96,8 @@ export default function StudentDashboard() {
   )
 
   const hasMissingBank = !profile?.bank_details?.accountNumber
+  const latestScore = latestRecord?.cgpa ?? latestRecord?.gpa
+  const isPercentage = profile?.school_type === 'Secondary' || (latestScore !== undefined && Number(latestScore) > 5)
 
   return (
     <div className="space-y-10 pb-20">
@@ -182,10 +196,14 @@ export default function StudentDashboard() {
             Academic standing
           </h3>
           <div className="text-center py-6 bg-white  rounded-[2rem] border border-primary-100 ">
-            <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest mb-2 italic">Current Verified CGPA</p>
+            <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest mb-2 italic">
+              {latestRecord?.status === 'verified' ? 'Verified Result' : 'Latest Reported Result'}
+            </p>
             <p className="text-5xl font-black text-primary-900  tracking-tighter italic">
-              {latestRecord?.cgpa || '0.00'}
-              <span className="text-sm text-primary-400">/{latestRecord?.scale || '5.0'}</span>
+              {latestScore ?? '0.00'}
+              <span className="text-sm text-primary-400">
+                {isPercentage ? '%' : `/${latestRecord?.scale || '5.0'}`}
+              </span>
             </p>
           </div>
           <div className="space-y-4">

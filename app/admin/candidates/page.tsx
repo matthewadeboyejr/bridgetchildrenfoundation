@@ -1,49 +1,63 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Users,
   Search,
   Filter,
-  Download,
   Mail,
   Loader2,
-  ChevronRight,
   ShieldCheck,
   FileText,
-  AlertCircle,
   Clock,
   Eye,
   CheckCircle2,
   XCircle,
   Building2,
-  GraduationCap,
   X,
-  Zap,
-  TrendingUp,
-  Info
+  MoreVertical,
+  RefreshCw,
+  Copy
 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
 import { cn } from '@/lib/utils'
-import Link from 'next/link'
 import CandidateReviewModal from '@/components/admin/CandidateReviewModal'
-import { approveCandidateToStudent, updateCandidateStatus, inviteCandidate } from '@/app/actions/admin'
+import ConfirmModal from '@/components/ui/ConfirmModal'
+import { approveCandidateToStudent, updateCandidateStatus, inviteCandidate, reinviteCandidate } from '@/app/actions/admin'
 import { toast } from 'sonner'
 
 import OnboardingTour from '@/components/shared/OnboardingTour'
 import { fullMasterTour } from '@/constants/platformTours'
 
+interface Candidate {
+  id: string
+  invite_token?: string | null
+  email: string | null
+  full_name: string | null
+  contact_number?: string | null
+  school_name?: string | null
+  school_type?: string | null
+  current_class?: string | null
+  status: string
+  documents_url?: string[] | null
+  created_at: string
+  [key: string]: unknown
+}
+
 export default function AdminCandidates() {
-  const [candidates, setCandidates] = useState<any[]>([])
+  const [candidates, setCandidates] = useState<Candidate[]>([])
   const [loading, setLoading] = useState(true)
   const [processing, setProcessing] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
-  const [selectedCandidate, setSelectedCandidate] = useState<any>(null)
+  const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null)
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false)
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false)
   const [inviteForm, setInviteForm] = useState({ email: '', fullName: '' })
+  const [openMenu, setOpenMenu] = useState<{ candidate: Candidate; top: number; right: number; openUp: boolean } | null>(null)
+  const [reinviteTarget, setReinviteTarget] = useState<Candidate | null>(null)
+  const [reinviting, setReinviting] = useState(false)
 
   const supabase = createClient()
 
@@ -67,6 +81,74 @@ export default function AdminCandidates() {
     fetchCandidates()
   }, [])
 
+  useEffect(() => {
+    if (!openMenu) return
+    const closeMenu = () => setOpenMenu(null)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeMenu()
+    }
+    window.addEventListener('scroll', closeMenu, true)
+    window.addEventListener('resize', closeMenu)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('scroll', closeMenu, true)
+      window.removeEventListener('resize', closeMenu)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [openMenu])
+
+  const handleToggleMenu = (e: React.MouseEvent<HTMLButtonElement>, candidate: Candidate) => {
+    if (openMenu?.candidate.id === candidate.id) {
+      setOpenMenu(null)
+      return
+    }
+    const rect = e.currentTarget.getBoundingClientRect()
+    const spaceBelow = window.innerHeight - rect.bottom
+    const openUp = spaceBelow < 180
+    setOpenMenu({
+      candidate,
+      top: openUp ? rect.top - 8 : rect.bottom + 8,
+      right: window.innerWidth - rect.right,
+      openUp
+    })
+  }
+
+  const handleCopyInviteLink = async (candidate: Candidate) => {
+    setOpenMenu(null)
+    if (!candidate.invite_token) {
+      toast.error('No invitation token found for this candidate')
+      return
+    }
+    const link = `${window.location.origin}/onboard/${candidate.invite_token}`
+    try {
+      await navigator.clipboard.writeText(link)
+      toast.success('Invitation link copied to clipboard')
+    } catch {
+      toast.error('Failed to copy link')
+    }
+  }
+
+  const handleReinviteConfirm = async () => {
+    if (!reinviteTarget) return
+    setReinviting(true)
+    try {
+      const result = await reinviteCandidate(reinviteTarget.id)
+      if (result.success) {
+        if (result.warning) {
+          toast.warning(result.warning, { duration: 10000 })
+        } else {
+          toast.success(`Invitation email sent to ${reinviteTarget.email}`)
+        }
+        await fetchCandidates()
+        setReinviteTarget(null)
+      }
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Failed to re-invite candidate')
+    } finally {
+      setReinviting(false)
+    }
+  }
+
   const handleInvite = async (e: React.FormEvent) => {
     e.preventDefault()
     setProcessing(true)
@@ -82,8 +164,8 @@ export default function AdminCandidates() {
         setIsInviteModalOpen(false)
         await fetchCandidates()
       }
-    } catch (error: any) {
-      toast.error(error.message || 'Invitation failed')
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Invitation failed')
     } finally {
       setProcessing(false)
     }
@@ -104,8 +186,8 @@ export default function AdminCandidates() {
         setIsReviewModalOpen(false)
         setSelectedCandidate(null)
       }
-    } catch (error: any) {
-      toast.error(error.message || 'Approval failed')
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Approval failed')
     } finally {
       setProcessing(false)
     }
@@ -120,8 +202,8 @@ export default function AdminCandidates() {
       await fetchCandidates()
       setIsReviewModalOpen(false)
       setSelectedCandidate(null)
-    } catch (error: any) {
-      toast.error(error.message || 'Update failed')
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Update failed')
     } finally {
       setProcessing(false)
     }
@@ -272,14 +354,18 @@ export default function AdminCandidates() {
                     </td>
                     <td className="px-8 py-6 text-right whitespace-nowrap">
                       <button
-                        onClick={() => {
-                          setSelectedCandidate(candidate)
-                          setIsReviewModalOpen(true)
-                        }}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-primary-800 text-white rounded-xl text-[10px] font-black uppercase hover:bg-primary-900 transition-all shadow-sm ml-auto"
+                        type="button"
+                        onClick={(e) => handleToggleMenu(e, candidate)}
+                        aria-label={`Actions for ${candidate.full_name || candidate.email}`}
+                        aria-expanded={openMenu?.candidate.id === candidate.id}
+                        className={cn(
+                          "inline-flex items-center justify-center p-2.5 rounded-xl transition-all ml-auto",
+                          openMenu?.candidate.id === candidate.id
+                            ? "bg-primary-800 text-white shadow-sm"
+                            : "text-primary-400 hover:bg-primary-50 hover:text-primary-800"
+                        )}
                       >
-                        <Eye size={12} />
-                        Review
+                        <MoreVertical size={18} />
                       </button>
                     </td>
                   </motion.tr>
@@ -289,6 +375,85 @@ export default function AdminCandidates() {
           </div>
         )}
       </div>
+
+      {/* Row Actions Dropdown */}
+      <AnimatePresence>
+        {openMenu && (
+          <>
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setOpenMenu(null)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: openMenu.openUp ? 6 : -6 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: openMenu.openUp ? 6 : -6 }}
+              transition={{ duration: 0.12 }}
+              style={{
+                position: 'fixed',
+                right: openMenu.right,
+                ...(openMenu.openUp
+                  ? { bottom: window.innerHeight - openMenu.top }
+                  : { top: openMenu.top }),
+              }}
+              className="z-50 w-56 bg-white rounded-2xl border border-primary-100 shadow-2xl p-2 space-y-1"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCandidate(openMenu.candidate)
+                  setIsReviewModalOpen(true)
+                  setOpenMenu(null)
+                }}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-primary-900 hover:bg-primary-50 transition-colors text-left"
+              >
+                <Eye size={15} className="text-primary-500" />
+                Review Candidate
+              </button>
+
+              {openMenu.candidate.status !== 'meets_expectations' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReinviteTarget(openMenu.candidate)
+                    setOpenMenu(null)
+                  }}
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-primary-900 hover:bg-primary-50 transition-colors text-left"
+                >
+                  <RefreshCw size={15} className="text-emerald-600" />
+                  {openMenu.candidate.status === 'invited' ? 'Resend Invitation' : 'Re-invite Candidate'}
+                </button>
+              )}
+
+              {openMenu.candidate.status === 'invited' && openMenu.candidate.invite_token && (
+                <button
+                  type="button"
+                  onClick={() => handleCopyInviteLink(openMenu.candidate)}
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-primary-900 hover:bg-primary-50 transition-colors text-left"
+                >
+                  <Copy size={15} className="text-primary-400" />
+                  Copy Invite Link
+                </button>
+              )}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      <ConfirmModal
+        isOpen={Boolean(reinviteTarget)}
+        onClose={() => !reinviting && setReinviteTarget(null)}
+        onConfirm={handleReinviteConfirm}
+        isLoading={reinviting}
+        type="info"
+        title={reinviteTarget?.status === 'invited' ? 'Resend Invitation' : 'Re-invite Candidate'}
+        description={
+          reinviteTarget?.status === 'invited'
+            ? `Resend the scholarship onboarding invitation email to ${reinviteTarget?.email}?`
+            : `Reset ${reinviteTarget?.full_name || reinviteTarget?.email}'s status to Invited and send a fresh onboarding link?`
+        }
+        confirmText={reinviteTarget?.status === 'invited' ? 'Resend Email' : 'Send New Invite'}
+      />
 
       <CandidateReviewModal
         isOpen={isReviewModalOpen}
