@@ -207,7 +207,7 @@ export default function AdminUsers() {
       </div>
 
       <div className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
-        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-primary-100 rounded-2xl shadow-sm w-fit">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-primary-100 rounded-2xl shadow-sm w-full sm:w-fit">
           {roleTabs.map((tab) => {
             const isActive = roleFilter === tab.id
             return (
@@ -409,7 +409,7 @@ export default function AdminUsers() {
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              className="relative w-full max-w-md bg-white rounded-[2.5rem] shadow-2xl border border-primary-100 p-8 space-y-6"
+              className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-[2.5rem] shadow-2xl border border-primary-100 p-6 sm:p-8 space-y-6"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -488,7 +488,7 @@ export default function AdminUsers() {
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md bg-white  rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
+              className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white  rounded-[2.5rem] shadow-2xl border border-white/20"
             >
               <div className="p-8 md:p-10 text-center">
                 <div className="inline-flex p-4 bg-primary-50  rounded-2xl mb-6 text-primary-800 ">

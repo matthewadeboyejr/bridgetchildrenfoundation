@@ -102,9 +102,9 @@ export const Recognition = () => {
             viewport={{ once: true }}
             className="max-w-5xl mx-auto"
           >
-            <div className="bg-primary-50  border border-primary-100  rounded-[4rem] overflow-hidden group">
-              <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-                <div className="lg:w-1/2 relative aspect-[4/5] lg:aspect-square overflow-hidden">
+            <div className="bg-primary-50  border border-primary-100  rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden group">
+              <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-20">
+                <div className="w-full lg:w-1/2 relative aspect-[4/5] lg:aspect-square overflow-hidden">
                   <Image
                     src={founder.image}
                     alt={founder.name}

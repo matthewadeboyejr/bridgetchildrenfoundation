@@ -193,11 +193,11 @@ export default function AdminCandidates() {
     }
   }
 
-  const handleReject = async (feedback: string) => {
+  const handleReject = async () => {
     if (!selectedCandidate) return
     setProcessing(true)
     try {
-      await updateCandidateStatus(selectedCandidate.id, 'ineligible', feedback)
+      await updateCandidateStatus(selectedCandidate.id, 'ineligible')
       toast.success('Candidate status updated to ineligible')
       await fetchCandidates()
       setIsReviewModalOpen(false)
@@ -235,11 +235,11 @@ export default function AdminCandidates() {
           <h1 className="text-3xl font-bold text-primary-900  mb-2 uppercase tracking-tighter italic">Candidate Database</h1>
           <p className="text-primary-700/60  font-medium italic">Review scholarship applications and manage the onboarding pipeline.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             id="tour-invite-btn"
             onClick={() => setIsInviteModalOpen(true)}
-            className="flex items-center gap-2 px-6 py-3 bg-primary-800 text-white rounded-xl font-bold shadow-lg shadow-primary-900/20 hover:bg-primary-900 transition-all active:scale-95"
+            className="flex items-center gap-2 px-5 sm:px-6 py-3 bg-primary-800 text-white rounded-xl font-bold shadow-lg shadow-primary-900/20 hover:bg-primary-900 transition-all active:scale-95 text-sm"
           >
             <Mail size={18} />
             Invite Candidate

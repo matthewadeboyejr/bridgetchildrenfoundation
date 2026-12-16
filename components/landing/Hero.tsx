@@ -61,13 +61,13 @@ export const Hero = () => {
         </div>
 
         {/* Right Side: Image */}
-        <div className="lg:flex-1 relative min-h-[400px]">
+        <div className="lg:flex-1 relative min-h-[360px] sm:min-h-[400px] overflow-hidden">
           <div className="absolute inset-0 bg-[url('/heroImg.jpg')] bg-cover bg-center" />
           <div className="absolute inset-0 bg-primary-900/10" />
 
           {/* Brand Mark Overlay */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10">
-            <GraduationCap size={400} className="text-white" />
+            <GraduationCap className="w-64 h-64 sm:w-96 sm:h-96 text-white" />
           </div>
         </div>
       </div>

@@ -144,55 +144,57 @@ export default function AdminDashboard() {
             </Link>
           </div>
 
-          <div className="bg-white  rounded-[3rem] border border-primary-100  overflow-hidden shadow-sm min-h-[350px]">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-primary-100 ">
-                  <th className="px-8 py-6 text-[10px] font-black text-primary-700/50  uppercase tracking-widest">Candidate</th>
-                  <th className="px-8 py-6 text-[10px] font-black text-primary-700/50  uppercase tracking-widest">Institution</th>
-                  <th className="px-8 py-6 text-[10px] font-black text-primary-700/50  uppercase tracking-widest">Status</th>
-                  <th className="px-8 py-6"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-primary-50  text-sm">
-                {loading ? (
-                  <tr>
-                    <td colSpan={4} className="py-20 text-center text-primary-500 font-bold uppercase tracking-widest animate-pulse italic">Fetching real-time updates...</td>
+          <div className="bg-white  rounded-[2rem] sm:rounded-[3rem] border border-primary-100  overflow-hidden shadow-sm min-h-[350px]">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-primary-100 ">
+                    <th className="px-5 sm:px-8 py-5 sm:py-6 text-[10px] font-black text-primary-700/50  uppercase tracking-widest">Candidate</th>
+                    <th className="px-5 sm:px-8 py-5 sm:py-6 text-[10px] font-black text-primary-700/50  uppercase tracking-widest">Institution</th>
+                    <th className="px-5 sm:px-8 py-5 sm:py-6 text-[10px] font-black text-primary-700/50  uppercase tracking-widest">Status</th>
+                    <th className="px-5 sm:px-8 py-5 sm:py-6"></th>
                   </tr>
-                ) : recentCandidates.length === 0 ? (
-                  <tr>
-                    <td colSpan={4} className="py-20 text-center text-primary-500/40 font-black uppercase tracking-widest">No Recent Candidates</td>
-                  </tr>
-                ) : recentCandidates.map((row) => (
-                  <tr key={row.id} className="hover:bg-primary-50/50  transition-colors group">
-                    <td className="px-8 py-5">
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-primary-100  flex items-center justify-center text-sm font-black text-primary-800 uppercase italic">
-                          {row.full_name ? row.full_name.charAt(0) : '?'}
+                </thead>
+                <tbody className="divide-y divide-primary-50  text-sm">
+                  {loading ? (
+                    <tr>
+                      <td colSpan={4} className="py-20 text-center text-primary-500 font-bold uppercase tracking-widest animate-pulse italic">Fetching real-time updates...</td>
+                    </tr>
+                  ) : recentCandidates.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="py-20 text-center text-primary-500/40 font-black uppercase tracking-widest">No Recent Candidates</td>
+                    </tr>
+                  ) : recentCandidates.map((row) => (
+                    <tr key={row.id} className="hover:bg-primary-50/50  transition-colors group">
+                      <td className="px-5 sm:px-8 py-4 sm:py-5 whitespace-nowrap">
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 rounded-xl bg-primary-100  flex items-center justify-center text-sm font-black text-primary-800 uppercase italic shrink-0">
+                            {row.full_name ? row.full_name.charAt(0) : '?'}
+                          </div>
+                          <span className="font-bold text-primary-900  uppercase tracking-tighter">{row.full_name || 'Invited Candidate'}</span>
                         </div>
-                        <span className="font-bold text-primary-900  uppercase tracking-tighter">{row.full_name || 'Invited Candidate'}</span>
-                      </div>
-                    </td>
-                    <td className="px-8 py-5 text-primary-700/70  font-medium italic">
-                      {row.school_name || 'N/A'}
-                    </td>
-                    <td className="px-8 py-5">
-                      <span className={cn(
-                        "px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest",
-                        row.status === 'meets_expectations' ? 'bg-emerald-50 text-emerald-600' : 'bg-primary-50 text-primary-600'
-                      )}>
-                        {row.status.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td className="px-8 py-5 text-right">
-                      <Link href={`/admin/candidates`} className="p-3 bg-white  rounded-xl shadow-sm border border-primary-100  group-hover:bg-primary-800 group-hover:text-white transition-all inline-block">
-                        <ArrowRight size={14} />
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      </td>
+                      <td className="px-5 sm:px-8 py-4 sm:py-5 text-primary-700/70  font-medium italic whitespace-nowrap">
+                        {row.school_name || 'N/A'}
+                      </td>
+                      <td className="px-5 sm:px-8 py-4 sm:py-5 whitespace-nowrap">
+                        <span className={cn(
+                          "px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest",
+                          row.status === 'meets_expectations' ? 'bg-emerald-50 text-emerald-600' : 'bg-primary-50 text-primary-600'
+                        )}>
+                          {row.status.replace('_', ' ')}
+                        </span>
+                      </td>
+                      <td className="px-5 sm:px-8 py-4 sm:py-5 text-right whitespace-nowrap">
+                        <Link href={`/admin/candidates`} className="p-3 bg-white  rounded-xl shadow-sm border border-primary-100  group-hover:bg-primary-800 group-hover:text-white transition-all inline-block">
+                          <ArrowRight size={14} />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 

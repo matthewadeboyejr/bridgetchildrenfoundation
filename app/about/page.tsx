@@ -22,10 +22,10 @@ export default function Home() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="lg:w-1/2 relative"
+                className="w-full lg:w-1/2 relative pb-8 lg:pb-0"
               >
-                <div className="aspect-[4/5] relative rounded-[4rem] overflow-hidden shadow-2xl">
-                  <div className="absolute inset-0 bg-[url('/')] bg-cover bg-center" />
+                <div className="aspect-[4/5] relative rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden shadow-2xl">
+                  <div className="absolute inset-0 bg-[url('/founderImg.jpeg')] bg-cover bg-center" />
                   <div className="absolute inset-0 bg-primary-950/20" />
                 </div>
 
@@ -33,10 +33,10 @@ export default function Home() {
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  className="absolute bottom-10 -left-10 right-10 bg-primary-800 text-white p-12 rounded-[3rem] shadow-2xl"
+                  className="lg:absolute lg:-bottom-8 lg:-left-8 lg:right-12 bg-primary-800 text-white p-6 sm:p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-2xl z-20 -mt-12 lg:mt-0 mx-4 lg:mx-0 relative"
                 >
-                  <ProjectGraduationCap className="mb-6 opacity-20" size={48} />
-                  <p className="text-lg md:text-xl font-medium italic leading-relaxed mb-8">
+                  <ProjectGraduationCap className="mb-4 opacity-20 hidden sm:block" size={40} />
+                  <p className="text-sm sm:text-base md:text-lg font-medium italic leading-relaxed mb-6">
                     &quot;The foundation is named in honor of my grandmother, Bridget, whose deep belief in the transformative power of education continues to inspire our mission.&quot;
                   </p>
                   <div className="flex items-center gap-4">
@@ -84,8 +84,8 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <section className="container mx-auto px-6 pb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 mb-8">
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-4 italic">The Goal</h4>
               <p className="text-sm text-primary-800/70  leading-relaxed italic font-medium">
@@ -101,7 +101,7 @@ export default function Home() {
           </div>
 
           {/* Impact Promise Card */}
-          <div className="p-10 bg-primary-50  rounded-[2.5rem] border border-primary-100 ">
+          <div className="p-6 sm:p-10 bg-primary-50  rounded-[2rem] sm:rounded-[2.5rem] border border-primary-100 ">
             <p className="text-primary-800  italic font-medium leading-relaxed text-sm">
               &quot;Her legacy lives on through the opportunities created for young people whose dreams might otherwise remain out of reach.&quot;
             </p>

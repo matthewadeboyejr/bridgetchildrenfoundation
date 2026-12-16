@@ -74,9 +74,9 @@ export async function sendInviteEmail(candidateEmail: string, candidateName: str
     }
 
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Failed to send email:", error);
-    return { success: false, error: error.message || "Internal server error while sending email." };
+    return { success: false, error: error instanceof Error ? error.message : "Internal server error while sending email." };
   }
 }
 
@@ -177,9 +177,9 @@ export async function sendStatusUpdateEmail(candidateEmail: string, candidateNam
     }
 
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Failed to send status email:", error);
-    return { success: false, error: error.message || "Internal server error while sending email." };
+    return { success: false, error: error instanceof Error ? error.message : "Internal server error while sending email." };
   }
 }
 
@@ -218,9 +218,13 @@ export async function sendPaymentNotificationEmail(studentEmail: string, student
       })
     });
 
-    return { success: response.ok };
-  } catch (error) {
-    return { success: false };
+    if (!response.ok) {
+      const errorData = await response.json();
+      return { success: false, error: errorData.message || "Failed to send payment email." };
+    }
+    return { success: true };
+  } catch (error: unknown) {
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send payment email." };
   }
 }
 
@@ -250,8 +254,14 @@ export async function sendPerformanceRequestEmail(studentEmail: string, studentN
         `
       })
     });
-    return { success: response.ok };
-  } catch (error) { return { success: false }; }
+    if (!response.ok) {
+      const errorData = await response.json();
+      return { success: false, error: errorData.message || "Failed to send performance request email." };
+    }
+    return { success: true };
+  } catch (error: unknown) {
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send performance request email." };
+  }
 }
 
 export async function sendBroadcastEmail(recipients: {email: string, name: string}[], subject: string, message: string) {
@@ -280,8 +290,14 @@ export async function sendBroadcastEmail(recipients: {email: string, name: strin
         `
       })
     });
-    return { success: response.ok };
-  } catch (error) { return { success: false }; }
+    if (!response.ok) {
+      const errorData = await response.json();
+      return { success: false, error: errorData.message || "Failed to send broadcast email." };
+    }
+    return { success: true };
+  } catch (error: unknown) {
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send broadcast email." };
+  }
 }
 export async function sendAdminInvitationEmail(recipientEmail: string, recipientName: string, tempPassword: string, role: string) {
   try {
@@ -437,5 +453,119 @@ export async function sendAdminPasswordResetEmail(recipientEmail: string, recipi
   } catch (error: unknown) {
     console.error("Password Reset Email Error:", error);
     return { success: false, error: error instanceof Error ? error.message : "Failed to send password reset email." };
+  }
+}
+
+export async function sendPerformanceReviewEmail(
+  studentEmail: string,
+  studentName: string,
+  decision: 'verified' | 'rejected',
+  feedback?: string
+) {
+  try {
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) return { success: false, error: "BREVO_API_KEY missing" };
+
+    const isVerified = decision === 'verified';
+    const subject = isVerified
+      ? "Academic Performance Approved"
+      : "Action Required: Academic Performance Re-submission";
+
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': apiKey },
+      body: JSON.stringify({
+        sender: { name: "Bridget Children Foundation", email: "hello@bridgetchildrenfoundation.org" },
+        to: [{ email: studentEmail, name: studentName }],
+        subject,
+        htmlContent: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6;">
+            <h2 style="color: #1e3a8a;">${isVerified ? 'Performance Verified' : 'Performance Update Needed'}</h2>
+            <p>Hello ${studentName},</p>
+            ${
+              isVerified
+                ? '<p>Your latest academic performance submission has been reviewed and <strong>verified</strong> by the foundation team. Keep up the great work!</p>'
+                : `<p>Your latest academic performance submission requires an update before it can be verified.</p>${
+                    feedback
+                      ? `<div style="background-color: #fef2f2; border-left: 4px solid #dc2626; padding: 14px; margin: 16px 0;"><p style="margin: 0; color: #991b1b;"><strong>Reviewer Feedback:</strong> ${feedback}</p></div>`
+                      : ''
+                  }<p>Please log in to your dashboard and re-submit your results.</p>`
+            }
+            <div style="margin: 30px 0; text-align: center;">
+              <a href="${getBaseUrl()}/dashboard/performance" style="background-color: #1e3a8a; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Open Performance Portal</a>
+            </div>
+            <p>Best regards,<br/><strong>The Bridget Children Foundation Team</strong></p>
+          </div>
+        `
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      return { success: false, error: errorData.message || "Failed to send performance review email." };
+    }
+
+    return { success: true };
+  } catch (error: unknown) {
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send performance review email." };
+  }
+}
+
+export async function sendScholarshipStatusEmail(
+  studentEmail: string,
+  studentName: string,
+  status: 'active' | 'grace_period' | 'withdrawn'
+) {
+  try {
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) return { success: false, error: "BREVO_API_KEY missing" };
+
+    const statusCopy = {
+      active: {
+        subject: "Scholarship Status: Active Standing",
+        heading: "Expectations Met — Active Standing",
+        body: "Your academic progress meets foundation expectations and your scholarship status is <strong>active</strong>."
+      },
+      grace_period: {
+        subject: "Scholarship Status Update: Grace Period",
+        heading: "Scholarship Placed on Grace Period",
+        body: "Your scholarship has been placed on a <strong>grace period</strong>. Please ensure you submit your updated academic records and reach out to the foundation team if you need support."
+      },
+      withdrawn: {
+        subject: "Scholarship Status Update: Withdrawn",
+        heading: "Scholarship Withdrawn",
+        body: "We regret to inform you that your scholarship status has been marked as <strong>withdrawn</strong>. If you believe this was in error or would like to discuss next steps, please contact the foundation team."
+      }
+    }[status];
+
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': apiKey },
+      body: JSON.stringify({
+        sender: { name: "Bridget Children Foundation", email: "hello@bridgetchildrenfoundation.org" },
+        to: [{ email: studentEmail, name: studentName }],
+        subject: statusCopy.subject,
+        htmlContent: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6;">
+            <h2 style="color: #1e3a8a;">${statusCopy.heading}</h2>
+            <p>Hello ${studentName},</p>
+            <p>${statusCopy.body}</p>
+            <div style="margin: 30px 0; text-align: center;">
+              <a href="${getBaseUrl()}/dashboard" style="background-color: #1e3a8a; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">View Student Dashboard</a>
+            </div>
+            <p>Best regards,<br/><strong>The Bridget Children Foundation Team</strong></p>
+          </div>
+        `
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      return { success: false, error: errorData.message || "Failed to send status email." };
+    }
+
+    return { success: true };
+  } catch (error: unknown) {
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send status email." };
   }
 }

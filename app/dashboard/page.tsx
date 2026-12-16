@@ -107,9 +107,9 @@ export default function StudentDashboard() {
       {(hasMissingBank || profile?.is_performance_requested) && (
         <div className="space-y-4">
           {hasMissingBank && (
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-6 rounded-3xl bg-amber-50 border border-amber-100 flex items-center justify-between gap-6 shadow-sm">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-5 sm:p-6 rounded-3xl bg-amber-50 border border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 shadow-sm">
+              <div className="flex items-start sm:items-center gap-4">
+                <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 shrink-0">
                   <CreditCard size={24} />
                 </div>
                 <div>
@@ -117,13 +117,13 @@ export default function StudentDashboard() {
                   <p className="text-xs text-amber-800/60 font-medium italic">Please update your banking info to ensure you receive your stipends.</p>
                 </div>
               </div>
-              <Link href="/dashboard/financials" className="px-6 py-2 bg-amber-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-amber-700 transition-all">Update Now</Link>
+              <Link href="/dashboard/financials" className="w-full sm:w-auto text-center px-6 py-2.5 bg-amber-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-amber-700 transition-all shrink-0">Update Now</Link>
             </motion.div>
           )}
           {profile?.is_performance_requested && (
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-6 rounded-3xl bg-primary-800 text-white flex items-center justify-between gap-6 shadow-xl">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-5 sm:p-6 rounded-3xl bg-primary-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 shadow-xl">
+              <div className="flex items-start sm:items-center gap-4">
+                <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
                   <GraduationCap size={24} />
                 </div>
                 <div>
@@ -131,7 +131,7 @@ export default function StudentDashboard() {
                   <p className="text-xs text-white/60 font-medium italic">An administrator has requested your latest results.</p>
                 </div>
               </div>
-              <Link href="/dashboard/performance" className="px-6 py-2 bg-white text-primary-800 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary-50 transition-all">Upload Results</Link>
+              <Link href="/dashboard/performance" className="w-full sm:w-auto text-center px-6 py-2.5 bg-white text-primary-800 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary-50 transition-all shrink-0">Upload Results</Link>
             </motion.div>
           )}
         </div>
@@ -158,19 +158,19 @@ export default function StudentDashboard() {
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Financial Status */}
-        <div id="tour-financials" className="md:col-span-2 bg-white  rounded-[3rem] border border-primary-100  p-10 shadow-sm relative overflow-hidden group">
+        <div id="tour-financials" className="md:col-span-2 bg-white  rounded-[2rem] sm:rounded-[3rem] border border-primary-100  p-6 sm:p-10 shadow-sm relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary-50  rounded-full blur-3xl -mr-16 -mt-16" />
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-10">
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10">
             <div className="space-y-6">
               <h3 className="text-xl font-black text-primary-900  uppercase tracking-tight flex items-center gap-3">
                 <DollarSign size={24} className="text-emerald-600" />
                 Financial Standing
               </h3>
-              <div className="flex items-baseline gap-2">
+              <div className="flex flex-wrap items-baseline gap-2">
                 <span className="text-sm font-black text-primary-700/50 uppercase">Assigned Stipend:</span>
-                <span className="text-3xl font-black text-primary-900  italic">₦{profile?.stipend_amount?.toLocaleString() || '0'}</span>
+                <span className="text-2xl sm:text-3xl font-black text-primary-900  italic">₦{profile?.stipend_amount?.toLocaleString() || '0'}</span>
               </div>
-              <div className="flex items-center gap-6 pt-4 border-t border-primary-50 ">
+              <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-primary-50 ">
                 <div>
                   <p className="text-[10px] font-black text-primary-700/40 uppercase tracking-widest mb-1 italic">Last Received</p>
                   <p className="text-lg font-bold text-emerald-600">{lastPayment ? `₦${lastPayment.amount.toLocaleString()}` : 'No payments yet'}</p>
@@ -183,7 +183,8 @@ export default function StudentDashboard() {
                 )}
               </div>
             </div>
-            <Link href="/dashboard/financials" className="p-4 bg-primary-800 text-white rounded-[2rem] shadow-xl hover:scale-105 transition-all group-hover:bg-primary-900">
+            <Link href="/dashboard/financials" className="self-start md:self-center p-4 bg-primary-800 text-white rounded-[2rem] shadow-xl hover:scale-105 transition-all group-hover:bg-primary-900 inline-flex items-center gap-2">
+              <span className="md:hidden text-[10px] font-black uppercase tracking-widest">Manage Financials</span>
               <ArrowRight size={24} />
             </Link>
           </div>

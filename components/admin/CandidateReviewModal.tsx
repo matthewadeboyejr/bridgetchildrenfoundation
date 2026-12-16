@@ -81,10 +81,10 @@ export default function CandidateReviewModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-6xl max-h-[90vh] bg-white  rounded-[3rem] shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-6xl max-h-[90vh] bg-white  rounded-[2rem] sm:rounded-[3rem] shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="p-8 border-b border-primary-100  flex items-center justify-between bg-primary-50/50 ">
+            <div className="p-6 sm:p-8 border-b border-primary-100  flex items-center justify-between bg-primary-50/50 ">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-primary-800 flex items-center justify-center text-white font-black text-xl shadow-lg">
                   {candidate.full_name?.charAt(0) || 'C'}
@@ -226,13 +226,13 @@ export default function CandidateReviewModal({
             </div>
 
             {/* Footer */}
-            <div className="p-8 border-t border-primary-100  bg-primary-50/50  flex items-center justify-center gap-4">
+            <div className="p-5 sm:p-8 border-t border-primary-100  bg-primary-50/50  flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
               {candidate.status === 'pending_review' ? (
                 <>
                   <button
                     onClick={() => onReject('')}
                     disabled={isLoading}
-                    className="px-10 py-5 bg-white border border-red-100 text-red-600 rounded-[2.5rem] font-black uppercase tracking-widest text-xs hover:bg-red-50 transition-all flex items-center gap-2"
+                    className="w-full sm:w-auto px-6 sm:px-10 py-4 sm:py-5 bg-white border border-red-100 text-red-600 rounded-[2.5rem] font-black uppercase tracking-widest text-xs hover:bg-red-50 transition-all flex items-center justify-center gap-2"
                   >
                     {isLoading ? <Loader2 size={16} className="animate-spin" /> : <XCircle size={16} />}
                     Reject Candidate
@@ -240,7 +240,7 @@ export default function CandidateReviewModal({
                   <button
                     onClick={onApprove}
                     disabled={isLoading}
-                    className="px-12 py-5 bg-primary-800 text-white rounded-[2.5rem] font-black uppercase tracking-widest text-xs hover:bg-primary-900 transition-all flex items-center gap-3 shadow-2xl shadow-primary-900/30 active:scale-95"
+                    className="w-full sm:w-auto px-6 sm:px-12 py-4 sm:py-5 bg-primary-800 text-white rounded-[2.5rem] font-black uppercase tracking-widest text-xs hover:bg-primary-900 transition-all flex items-center justify-center gap-3 shadow-2xl shadow-primary-900/30 active:scale-95"
                   >
                     {isLoading ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
                     Approve & Create Account

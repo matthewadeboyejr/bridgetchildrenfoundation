@@ -141,15 +141,15 @@ export default function ProfilePage() {
 
       <form onSubmit={handleUpdateProfile} className="space-y-8">
         {/* Identity Card */}
-        <div className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm">
-          <div className="p-8 md:p-12 space-y-10">
-            <div className="flex items-center gap-6">
-              <div className="w-24 h-24 rounded-[2rem] bg-primary-100  flex items-center justify-center text-primary-800  text-4xl font-black shadow-inner">
+        <div className="bg-white  rounded-[2rem] sm:rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm">
+          <div className="p-6 sm:p-8 md:p-12 space-y-8 sm:space-y-10">
+            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[2rem] bg-primary-100  flex items-center justify-center text-primary-800  text-3xl sm:text-4xl font-black shadow-inner shrink-0">
                 {profile?.full_name?.substring(0, 1).toUpperCase() || 'S'}
               </div>
-              <div>
-                <h2 className="text-2xl font-black text-primary-900  uppercase tracking-tighter italic">{profile?.full_name}</h2>
-                <p className="text-sm text-primary-700/50 font-bold uppercase tracking-widest flex items-center gap-2">
+              <div className="min-w-0">
+                <h2 className="text-xl sm:text-2xl font-black text-primary-900  uppercase tracking-tighter italic break-words">{profile?.full_name}</h2>
+                <p className="text-sm text-primary-700/50 font-bold uppercase tracking-widest flex items-center justify-center sm:justify-start gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   Active Scholar Account
                 </p>
@@ -202,9 +202,9 @@ export default function ProfilePage() {
         </div>
 
         {/* Security Section */}
-        <div className="bg-white  rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm">
-          <div className="p-8 md:p-12 space-y-8">
-            <div className="flex items-center justify-between">
+        <div className="bg-white  rounded-[2rem] sm:rounded-[2.5rem] border border-primary-100  overflow-hidden shadow-sm">
+          <div className="p-6 sm:p-8 md:p-12 space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-amber-50  flex items-center justify-center text-amber-600">
                   <Lock size={20} />

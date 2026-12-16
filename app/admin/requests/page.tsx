@@ -152,9 +152,9 @@ export default function AdminRequestsPage() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="bg-white  rounded-[2.5rem] border border-primary-100  p-8 md:p-12 shadow-sm space-y-10 sticky top-10"
+                className="bg-white  rounded-[2rem] sm:rounded-[2.5rem] border border-primary-100  p-6 sm:p-8 md:p-12 shadow-sm space-y-8 sm:space-y-10 sticky top-10"
               >
-                <div className="flex items-center justify-between border-b border-primary-50  pb-8">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-primary-50  pb-6 sm:pb-8">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-2xl bg-primary-800 text-white flex items-center justify-center shadow-lg shadow-primary-900/20">
                       <User size={28} />
@@ -181,7 +181,7 @@ export default function AdminRequestsPage() {
                     </h4>
                     <div className="grid grid-cols-1 gap-4">
                       {Object.entries(selectedRequest.requested_changes).map(([field, value]: [string, any]) => (
-                        <div key={field} className="bg-primary-50/50  p-6 rounded-3xl border border-primary-100  flex items-center justify-between group">
+                        <div key={field} className="bg-primary-50/50  p-5 sm:p-6 rounded-3xl border border-primary-100  flex items-center justify-between gap-4 group">
                           <div>
                             <p className="text-[10px] font-black text-primary-400 uppercase tracking-widest mb-2">{field.replace('_', ' ')}</p>
                             <p className="text-sm font-bold text-primary-900  uppercase tracking-tight italic">{value}</p>
@@ -237,7 +237,7 @@ export default function AdminRequestsPage() {
                       className="w-full px-6 py-5 bg-primary-50/50  border border-primary-100  rounded-[2rem] focus:ring-2 focus:ring-primary-800 outline-none text-sm transition-all min-h-[120px] resize-none font-medium italic"
                     />
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <button
                         onClick={() => handleAction('rejected')}
                         disabled={processingId !== null}

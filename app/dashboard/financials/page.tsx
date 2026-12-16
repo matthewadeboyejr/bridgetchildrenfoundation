@@ -202,19 +202,19 @@ export default function FinancialsPage() {
             ) : (
               <div className="space-y-4">
                 {history.map((payment) => (
-                  <div key={payment.id} className="bg-white  rounded-[1.5rem] border border-primary-50  p-6 flex items-center justify-between group hover:shadow-md transition-all">
-                    <div className="flex items-center gap-6">
-                      <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black">
+                  <div key={payment.id} className="bg-white  rounded-[1.5rem] border border-primary-50  p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:shadow-md transition-all">
+                    <div className="flex items-center gap-4 sm:gap-6">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black shrink-0">
                         <DollarSign size={24} />
                       </div>
                       <div>
-                        <h4 className="text-base font-bold text-primary-900  uppercase tracking-tight">{payment.term} - {payment.session}</h4>
+                        <h4 className="text-sm sm:text-base font-bold text-primary-900  uppercase tracking-tight">{payment.term} - {payment.session}</h4>
                         <p className="text-xs font-bold text-primary-700/50 ">{new Date(payment.payment_date).toLocaleDateString()}</p>
                       </div>
                     </div>
                     
-                    <div className="text-right">
-                      <p className="text-2xl font-black text-emerald-600 italic">
+                    <div className="sm:text-right pl-16 sm:pl-0">
+                      <p className="text-xl sm:text-2xl font-black text-emerald-600 italic">
                         ₦{payment.amount.toLocaleString()}
                       </p>
                       <p className="text-[10px] font-black text-emerald-700/50 uppercase tracking-widest">Disbursed</p>

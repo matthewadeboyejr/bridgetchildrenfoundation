@@ -9,25 +9,25 @@ export const Footer = () => {
     <footer id="contact" className="bg-primary-950 text-white selection:bg-primary-500 selection:text-white pb-12">
       {/* Top CTA Section */}
       <div className="container mx-auto px-6 py-20 relative overflow-hidden">
-        <div className="bg-primary-800 rounded-[4rem] p-12 md:p-24 relative overflow-hidden text-center group">
+        <div className="bg-primary-800 rounded-[2.5rem] sm:rounded-[4rem] p-8 sm:p-12 md:p-24 relative overflow-hidden text-center group">
           <div className="relative z-10">
-            <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-400 mb-8 block font-medium opacity-80">Empowering The Next Generation</span>
-            <h2 className="text-4xl md:text-7xl font-bold mb-12 tracking-tighter uppercase leading-[0.9] italic">
+            <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary-400 mb-6 sm:mb-8 block font-medium opacity-80">Empowering The Next Generation</span>
+            <h2 className="text-3xl sm:text-4xl md:text-7xl font-bold mb-8 sm:mb-12 tracking-tighter uppercase leading-[0.9] italic">
               Nurturing Leaders <br />
               Through Scientific <br />
               Excellence.
             </h2>
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4 sm:gap-6">
               <Link
                 href="/login"
-                className="px-10 py-5 bg-white text-primary-800 rounded-2xl font-black uppercase tracking-widest transition-all shadow-xl hover:bg-primary-500 hover:text-white flex items-center gap-2"
+                className="px-8 sm:px-10 py-4 sm:py-5 bg-white text-primary-800 rounded-2xl font-black uppercase tracking-widest transition-all shadow-xl hover:bg-primary-500 hover:text-white flex items-center justify-center gap-2"
               >
                 <User size={18} className="fill-current" />
                 Access
               </Link>
               <Link
                 href="#scholarships"
-                className="px-10 py-5 bg-transparent border-2 border-white/20 text-white rounded-2xl font-black uppercase tracking-widest transition-all hover:border-white flex items-center gap-2"
+                className="px-8 sm:px-10 py-4 sm:py-5 bg-transparent border-2 border-white/20 text-white rounded-2xl font-black uppercase tracking-widest transition-all hover:border-white flex items-center justify-center gap-2"
               >
                 View Programs
                 <ArrowRight size={18} />

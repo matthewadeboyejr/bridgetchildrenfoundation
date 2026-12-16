@@ -32,11 +32,11 @@ export const Impact = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {stats.map((stat, index) => (
-                <div key={index} className="p-8 rounded-4xl bg-primary-50/50  border border-primary-100  transition-all hover:-translate-y-1 hover:shadow-xl group">
-                  <div className="text-primary-500 mb-6 group-hover:scale-110 transition-transform">{stat.icon}</div>
-                  <div className="text-4xl font-black text-primary-900  mb-2 tracking-tighter tabular-nums">{stat.value}</div>
+                <div key={index} className="p-6 sm:p-8 rounded-3xl sm:rounded-4xl bg-primary-50/50  border border-primary-100  transition-all hover:-translate-y-1 hover:shadow-xl group">
+                  <div className="text-primary-500 mb-4 sm:mb-6 group-hover:scale-110 transition-transform">{stat.icon}</div>
+                  <div className="text-3xl sm:text-4xl font-black text-primary-900  mb-2 tracking-tighter tabular-nums">{stat.value}</div>
                   <div className="text-[10px] font-black text-primary-700/50  uppercase tracking-[0.2em]">{stat.label}</div>
                 </div>
               ))}
@@ -49,11 +49,11 @@ export const Impact = () => {
             viewport={{ once: true }}
             className="lg:w-1/2 relative"
           >
-            <div className="aspect-4/5 relative rounded-[4rem] overflow-hidden shadow-2xl">
+            <div className="aspect-4/5 relative rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden shadow-2xl">
               <div className="absolute inset-0 bg-primary-800/20 z-10" />
               <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=2071')] bg-cover bg-center" />
-              <div className="absolute bottom-10 left-10 right-10 z-20 bg-white/90  backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/20 shadow-2xl">
-                <p className="text-primary-900  font-bold text-xl italic mb-6 leading-relaxed">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-10 sm:left-10 sm:right-10 z-20 bg-white/90  backdrop-blur-xl p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] border border-white/20 shadow-2xl">
+                <p className="text-primary-900  font-bold text-base sm:text-xl italic mb-4 sm:mb-6 leading-relaxed">
                   &quot;This scholarship didn&apos;t just pay my fees; it gave me the confidence to aim for the stars.&quot;
                 </p>
                 <div className="flex items-center gap-4">

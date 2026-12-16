@@ -64,9 +64,9 @@ export default function ConfirmModal({
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-md bg-white  rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
+            className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white  rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl border border-white/20"
           >
-            <div className="p-10 text-center space-y-6">
+            <div className="p-6 sm:p-10 text-center space-y-6">
               <div className={`mx-auto w-20 h-20 rounded-3xl ${theme.bg} flex items-center justify-center shadow-inner`}>
                 {theme.icon}
               </div>

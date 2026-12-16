@@ -223,7 +223,7 @@ export default function OnboardCandidatePage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-primary-50  rounded-[4rem] p-8 md:p-16 border border-primary-100  overflow-hidden relative"
+                className="bg-primary-50  rounded-[2rem] sm:rounded-[3rem] md:rounded-[4rem] p-6 sm:p-10 md:p-16 border border-primary-100  overflow-hidden relative"
               >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary-100  rounded-full blur-3xl -mr-32 -mt-32" />
 
@@ -305,12 +305,12 @@ export default function OnboardCandidatePage() {
                       </div>
                       <div className="space-y-2 md:col-span-2">
                         <label className="text-[10px] font-black uppercase tracking-widest text-primary-700/50  ml-2 mb-2 block">School Type</label>
-                        <div className="grid grid-cols-2 gap-4">
-                          <label className={`cursor-pointer border ${formData.school_type === 'Secondary' ? 'border-primary-600 bg-primary-50 text-primary-900' : 'border-primary-100 bg-white text-primary-500'} rounded-2xl py-4 px-6 flex items-center justify-center gap-3 transition-all`}>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <label className={`cursor-pointer border ${formData.school_type === 'Secondary' ? 'border-primary-600 bg-primary-50 text-primary-900' : 'border-primary-100 bg-white text-primary-500'} rounded-2xl py-4 px-4 sm:px-6 flex items-center justify-center gap-3 transition-all`}>
                             <input type="radio" name="school_type" value="Secondary" onChange={handleChange} checked={formData.school_type === 'Secondary'} className="hidden" />
                             <span className="font-bold text-sm uppercase tracking-widest">Secondary</span>
                           </label>
-                          <label className={`cursor-pointer border ${formData.school_type === 'University' ? 'border-primary-600 bg-primary-50 text-primary-900' : 'border-primary-100 bg-white text-primary-500'} rounded-2xl py-4 px-6 flex items-center justify-center gap-3 transition-all`}>
+                          <label className={`cursor-pointer border ${formData.school_type === 'University' ? 'border-primary-600 bg-primary-50 text-primary-900' : 'border-primary-100 bg-white text-primary-500'} rounded-2xl py-4 px-4 sm:px-6 flex items-center justify-center gap-3 transition-all`}>
                             <input type="radio" name="school_type" value="University" onChange={handleChange} checked={formData.school_type === 'University'} className="hidden" />
                             <span className="font-bold text-sm uppercase tracking-widest">University</span>
                           </label>
@@ -350,17 +350,18 @@ export default function OnboardCandidatePage() {
                     </div>
 
                     {files.length > 0 && (
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-4">
                         {files.map((file, idx) => (
-                          <div key={idx} className="bg-white p-3 rounded-xl border border-primary-100 flex items-center justify-between group relative overflow-hidden">
-                            <div className="truncate">
+                          <div key={idx} className="bg-white p-3 rounded-xl border border-primary-100 flex items-center justify-between gap-2 group relative overflow-hidden">
+                            <div className="min-w-0 flex-1">
                               <p className="text-xs font-bold text-primary-900 truncate">{file.name}</p>
                               <p className="text-[9px] font-black uppercase text-primary-400">{(file.size / 1024 / 1024).toFixed(1)} MB</p>
                             </div>
                             <button
                               type="button"
+                              aria-label={`Remove ${file.name}`}
                               onClick={() => removeFile(idx)}
-                              className="text-red-400 hover:text-red-600 bg-red-50 p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity absolute right-2"
+                              className="text-red-500 hover:text-red-600 bg-red-50 p-1.5 rounded-lg opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0"
                             >
                               <X size={14} />
                             </button>
